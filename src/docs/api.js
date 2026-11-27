@@ -26,21 +26,22 @@ export const LIMITS = [
   ['Por empresa', '300 requisições por minuto, somando todas as chaves da empresa.'],
   ['Por chave', '300 requisições por minuto.'],
   ['Por IP', '600 requisições por minuto, antes da autenticação.'],
-  ['Envio de mensagens', '10 mensagens por minuto por token de canal e 60 por IP.'],
+  ['Envio de mensagens', '10 mensagens por minuto por token ou chave e 60 por IP.'],
+  ['Tentativas recusadas', '20 autenticações recusadas em 15 minutos bloqueiam o IP por 15 minutos.'],
 ]
 
 export const AUTH = [
   {
     name: 'Chave de API da empresa',
-    where: 'Agenda, CRM e Catálogo',
-    how: 'Gere em Configurações > Chaves de API (começa com lmf_) e escolha as permissões: agenda:read, agenda:write, crm:read, crm:write, catalog:read e catalog:write. Envie em Authorization: Bearer ou no cabeçalho X-API-Key. A chave vale para toda a empresa, em todas as filiais, e só é exibida uma vez.',
+    where: 'Agenda, CRM, Catálogo e Mensagens',
+    how: 'Gere em Configurações > Chaves de API (começa com lmf_) e escolha as permissões: agenda:read, agenda:write, crm:read, crm:write, catalog:read, catalog:write e messages:send. Envie em Authorization: Bearer ou no cabeçalho X-API-Key. A chave vale para toda a empresa, em todas as filiais, e só é exibida uma vez.',
     sample: 'Authorization: Bearer lmf_SUA_CHAVE',
   },
   {
     name: 'Token do canal',
     where: 'Mensagens',
-    how: 'Encontrado em Configurações > Canais > Conexões > WhatsApp > Token da API. Envie em Authorization: Bearer.',
-    sample: 'Authorization: Bearer TOKEN_DO_CANAL',
+    how: 'Gere em Conexões > editar a conexão WhatsApp > Token da API (começa com lmf_ch_). O sistema mostra o token uma única vez; o canal é o dono dele. Envie em Authorization: Bearer. Tokens antigos, escolhidos no cadastro da conexão, ainda funcionam por um tempo: gere um novo.',
+    sample: 'Authorization: Bearer lmf_ch_SEU_TOKEN',
   },
 ]
 
@@ -55,15 +56,16 @@ export const ENDPOINTS = [
         path: '/v1/messages/send',
         title: 'Enviar mensagem',
         text: 'Envia uma mensagem de WhatsApp a partir de um canal conectado. Com createTicket verdadeiro, a conversa também vira um atendimento.',
-        auth: 'Token do canal',
+        auth: 'Token do canal ou chave de API (messages:send)',
         fields: [
           ['number', 'string', 'obrigatório', 'Telefone com DDI e DDD, só números (ex.: 5511999999999).'],
           ['body', 'string', 'opcional', 'Texto da mensagem.'],
+          ['channelId', 'integer', 'opcional', 'Só com chave de API: canal WhatsApp que envia. Sem ele, usa o canal padrão da empresa.'],
           ['createTicket', 'boolean', 'opcional', 'Cria um atendimento para a conversa.'],
-          ['medias', 'arquivo[]', 'opcional', 'Imagens, vídeos, documentos ou áudios. Envie como multipart/form-data.'],
+          ['medias', 'arquivo[]', 'opcional', 'Imagens, vídeos, documentos ou áudios, como multipart/form-data. Executáveis e scripts são recusados.'],
         ],
         sample: `curl -X POST ${'https://api.lemify.com.br'}/v1/messages/send \\
-  -H "Authorization: Bearer TOKEN_DO_CANAL" \\
+  -H "Authorization: Bearer lmf_ch_SEU_TOKEN" \\
   -H "Content-Type: application/json" \\
   -d '{
     "number": "5511999999999",
