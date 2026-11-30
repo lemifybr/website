@@ -1,0 +1,975 @@
+/* Dobras da home institucional: painéis arredondados, títulos centralizados e cartões em grade. */
+.inst.home {
+  background: #fff;
+}
+
+.inst.home main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.inst.home .wrap {
+  max-width: 1240px;
+}
+
+/* Na home o cabeçalho alinha com as bordas dos painéis */
+.inst.home .nav__inner {
+  width: calc(100% - 2 * clamp(8px, 1.4vw, 20px));
+  max-width: none;
+}
+
+.inst.home .head {
+  margin-bottom: 52px;
+}
+
+.inst.home .head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.inst.home .head--center .head__p {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+@font-face {
+  font-family: 'Jersey 10';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/Jersey10-Regular-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB;
+}
+
+@font-face {
+  font-family: 'Jersey 10';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/Jersey10-Regular.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F;
+}
+
+/* ───── Hero ───── */
+.inst .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  min-height: min(760px, calc(100svh - 78px));
+  padding: clamp(80px, 9vw, 140px) 0;
+  background: #fff;
+}
+
+.hero__copy {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 24px;
+}
+
+.hero__copy .display {
+  /* Largura que acomoda o título em duas linhas com a Newsreader */
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.inst .hero__lead {
+  max-width: 640px;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+  color: var(--brand);
+}
+
+.hero__copy .btn {
+  margin-top: 12px;
+}
+
+/* ───── O problema ───── */
+.problem {
+  padding: clamp(80px, 9vw, 130px) 0;
+}
+
+.lasso {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  margin-inline: 0.2em;
+}
+
+.lasso svg {
+  position: absolute;
+  left: -0.4em;
+  top: -0.14em;
+  width: calc(100% + 0.8em);
+  height: calc(100% + 0.34em);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lasso path {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.lasso.is-drawn path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.35s, opacity 0.01s 0.35s;
+}
+
+.problem__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.problem__card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  border-radius: var(--r);
+  background: var(--panel);
+}
+
+/* Xadrez em quatro colunas */
+.problem__card:nth-child(8n + 1),
+.problem__card:nth-child(8n + 3),
+.problem__card:nth-child(8n + 6),
+.problem__card:nth-child(8n + 8) {
+  background: var(--lime);
+}
+
+.problem__icon {
+  width: 68px;
+  height: 68px;
+  flex: none;
+  color: var(--ink);
+}
+
+.inst .problem__card p {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.018em;
+}
+
+.inst .problem__punch {
+  margin-top: 44px;
+  text-align: center;
+  font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.problem__punch span {
+  color: var(--muted);
+}
+
+.problem__punch strong {
+  color: var(--brand);
+  font-weight: 500;
+}
+
+/* ───── A virada ───── */
+.inst .turn {
+  background: var(--ink);
+  color: #fff;
+  padding: clamp(80px, 10vw, 150px) 0;
+}
+
+.turn__in {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.inst .turn__title {
+  max-width: 19ch;
+  font-size: clamp(36px, 5.6vw, 80px);
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+  font-weight: 300;
+}
+
+.inst .turn__lead {
+  max-width: 760px;
+  margin-top: 40px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ───── Agentes: painel fixo à esquerda, cor de fundo acompanha o agente em foco ───── */
+.agents {
+  margin-top: clamp(8px, 1.4vw, 20px);
+  padding: 120px 0;
+  background: var(--ac, var(--lime));
+  transition: background 0.8s var(--ease);
+}
+
+.agents__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.agents__stick {
+  position: sticky;
+  top: 90px;
+  height: calc(100vh - 110px);
+  min-height: 460px;
+  align-content: center;
+  align-self: start;
+  display: grid;
+  gap: 26px;
+  justify-items: start;
+}
+
+.lemis-mark {
+  display: flex;
+  align-items: baseline;
+  gap: 0.04em;
+  font-family: 'Jersey 10', monospace;
+  font-size: clamp(72px, 9vw, 132px);
+  font-weight: 400;
+  line-height: 0.85;
+  /* A sombra dura mantém as letras legíveis sobre os fundos pastel */
+  text-shadow: 0.04em 0.04em 0 var(--ink);
+  user-select: none;
+}
+
+.agents__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.agent {
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+  opacity: 0.35;
+  transition: opacity 0.5s;
+  border-top: 1.5px solid rgba(14, 36, 33, 0.18);
+}
+
+.agent__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+}
+
+.agent.is-on {
+  opacity: 1;
+}
+
+.agent:last-child {
+  min-height: 50vh;
+}
+
+.agent__img {
+  display: block;
+  width: clamp(120px, 12vw, 180px);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: 50% 30%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+  transform-origin: center top;
+  transition: transform 0.6s var(--ease);
+}
+
+.agent.is-on .agent__img {
+  transform: scale(1.06);
+}
+
+.inst .agent h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(44px, 6vw, 88px);
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  padding-top: 0.14em;
+  font-weight: 600;
+  /* Compensa o respiro lateral da letra grande, para o nome começar na mesma linha do badge */
+  margin-left: -0.01em;
+}
+
+/* "L" (Lemi), "Í" (Íris) e "O" (Otto) têm mais respiro que as outras iniciais */
+.inst .agent:nth-child(1) h3,
+.inst .agent:nth-child(6) h3 {
+  margin-left: -0.019em;
+}
+
+.inst .agent:nth-child(4) h3 {
+  margin-left: -0.029em;
+}
+
+/* Função do agente em badge */
+.agent b {
+  display: inline-block;
+  margin: 12px 0 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--badge, #fff);
+  box-shadow: inset 0 0 0 1px rgba(14, 36, 33, 0.1);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.agent p {
+  font-size: 20px;
+  max-width: 360px;
+  color: rgba(14, 36, 33, 0.78);
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .agents {
+    padding: 90px 0;
+  }
+
+  .agents__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .agents__stick {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+
+  .agent {
+    min-height: 0;
+    padding: 24px 0;
+    opacity: 1;
+  }
+
+  .agent__row {
+    gap: 18px;
+  }
+
+  .agent:last-child {
+    min-height: 0;
+  }
+
+  .agent__img {
+    width: 96px;
+  }
+
+  .inst .agent h3 {
+    font-size: 40px;
+  }
+}
+
+/* ───── Segmentos ───── */
+.segs {
+  padding: clamp(80px, 9vw, 130px) 0;
+}
+
+.segs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.segs__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 12px;
+  padding: 12px;
+  border-radius: 32px;
+  background: var(--panel);
+}
+
+.seg:first-child {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.seg__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 22px 14px 18px 20px;
+}
+
+.seg:first-child .seg__copy {
+  padding: clamp(24px, 3.4vw, 48px);
+}
+
+.seg__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px 6px 10px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--brand);
+}
+
+/* Traço um pouco mais grosso para o ícone em linha não sumir no tamanho da etiqueta */
+.seg__icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  stroke-width: 1.5;
+}
+
+.seg__text {
+  display: grid;
+  gap: 12px;
+}
+
+.inst .seg__text h3 {
+  font-size: clamp(21px, 1.9vw, 27px);
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  font-weight: 500;
+}
+
+.inst .seg:first-child .seg__text h3 {
+  font-size: clamp(26px, 3.2vw, 44px);
+  line-height: 1.1;
+}
+
+.inst .seg__text p {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.inst .seg:first-child .seg__text p {
+  font-size: 17px;
+  max-width: 440px;
+}
+
+.seg__media {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.seg:first-child .seg__media {
+  min-height: 460px;
+}
+
+.inst .seg__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease), filter 0.5s ease;
+}
+
+.seg:hover .seg__media img {
+  transform: scale(1.04);
+}
+
+/* Preto e branco até o mouse passar; em telas de toque, sem hover, as fotos ficam coloridas */
+@media (hover: hover) {
+  .inst .seg__media img {
+    filter: grayscale(1);
+  }
+
+  .inst .seg:hover .seg__media img {
+    filter: grayscale(0);
+  }
+}
+
+/* ───── Integrações ───── */
+.inst .ihub {
+  overflow: hidden;
+  padding: clamp(72px, 8vw, 116px) 0;
+}
+
+.ihub__head {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.inst.home .ihub__head .head__p {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.ihub__stage {
+  position: relative;
+  width: 100%;
+}
+
+.ihub__rows {
+  display: grid;
+  gap: 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.ihub__row {
+  overflow: hidden;
+  padding: 2px 0;
+}
+
+.ihub__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: ihubMarquee var(--dur, 56s) linear infinite;
+}
+
+.ihub__track.is-rev {
+  animation-name: ihubMarqueeRev;
+}
+
+/* O mouse em cima para o carrossel inteiro */
+.ihub__rows:hover .ihub__track {
+  animation-play-state: paused;
+}
+
+/* Logos em preto e branco; a cor volta na que estiver sob o mouse. Em telas de toque ficam coloridas */
+@media (hover: hover) {
+  .inst .ihub__pill .ihub__icon {
+    filter: grayscale(1);
+    transition: filter 0.3s ease;
+  }
+
+  .inst .ihub__pill:hover .ihub__icon {
+    filter: grayscale(0);
+  }
+}
+
+.ihub__pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 58px;
+  margin-right: 14px;
+  padding: 0 24px 0 16px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ihub__icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+}
+
+.inst .ihub__icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.ihub__icon.is-sq {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.inst .ihub__icon.is-sq img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ihub__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--lime);
+  box-shadow: 0 0 0 10px var(--panel), 0 0 0 11px var(--line), 0 24px 44px -18px rgba(14, 36, 33, 0.55);
+  pointer-events: none;
+}
+
+.ihub__foot {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+  margin-top: 48px;
+}
+
+.inst .ihub__foot .btn--lime {
+  background: var(--brand);
+  color: #fff;
+}
+
+.inst .ihub__foot .btn--lime:hover {
+  background: var(--ink);
+}
+
+.inst .ihub__caption {
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+@keyframes ihubMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes ihubMarqueeRev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* ───── Blog na home ───── */
+.inst.home .latest {
+  padding: clamp(80px, 9vw, 130px) 0;
+}
+
+/* ───── Perguntas frequentes na home: 2 colunas minimalista com linhas divisórias ───── */
+.inst.home .faq {
+  background: #fff;
+  padding: clamp(84px, 9vw, 132px) 0;
+}
+
+.inst.home .faq__in {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  justify-items: stretch;
+}
+
+.inst.home .faq__head .h2 {
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  max-width: 11ch;
+  text-align: left;
+  color: var(--ink);
+}
+
+.inst.home .faq__list {
+  display: grid;
+  gap: 0;
+  max-width: none;
+  width: 100%;
+}
+
+.inst.home .faq__item {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-top: 1px solid rgba(14, 36, 33, 0.1);
+}
+
+.inst.home .faq__item:last-child {
+  border-bottom: 1px solid rgba(14, 36, 33, 0.1);
+}
+
+.inst.home .faq__item summary {
+  padding: 24px 0;
+  border-radius: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  gap: 20px;
+}
+
+.inst.home .faq__item summary::after {
+  content: none;
+  display: none;
+}
+
+.inst.home .faq__icon {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(14, 36, 33, 0.12);
+  color: var(--ink);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.inst.home .faq__icon::before,
+.inst.home .faq__icon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 1.75px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.22s var(--ease), opacity 0.2s ease;
+}
+
+.inst.home .faq__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.inst.home .faq__item summary:hover .faq__icon {
+  border-color: rgba(14, 36, 33, 0.28);
+}
+
+.inst.home .faq__item[open] .faq__icon {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--brand);
+}
+
+.inst.home .faq__item[open] .faq__icon::after {
+  transform: translate(-50%, -50%) rotate(0deg) scaleX(0);
+  opacity: 0;
+}
+
+.inst.home .faq__item p {
+  padding: 0 48px 26px 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.inst.home .latest__head .h2 {
+  max-width: 18ch;
+}
+
+.inst.home .latest .bcard {
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+/* ───── Contato ───── */
+.inst .contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-block: clamp(8px, 1.4vw, 20px);
+  padding-top: clamp(72px, 8vw, 116px);
+  background: var(--brand);
+  color: #fff;
+  text-align: center;
+}
+
+.contact::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -35%;
+  width: min(1100px, 130%);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(216, 254, 106, 0.26), transparent 62%);
+  pointer-events: none;
+}
+
+.contact__in {
+  display: grid;
+  justify-items: center;
+  gap: 34px;
+  padding-bottom: 52px;
+}
+
+.contact__in .display--light {
+  text-wrap: balance;
+}
+
+.contact__cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.inst .contact__crew {
+  width: min(900px, 92%);
+  margin: 0 auto -2px;
+}
+
+/* ───── Responsivo ───── */
+@media (max-width: 1100px) {
+  .seg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .seg__media {
+    order: -1;
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .problem__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Xadrez em duas colunas */
+  .problem__card:nth-child(n) {
+    background: var(--panel);
+  }
+
+  .problem__card:nth-child(4n + 1),
+  .problem__card:nth-child(4n + 4) {
+    background: var(--lime);
+  }
+}
+
+@media (max-width: 900px) {
+  .inst.home .faq {
+    padding: 72px 0;
+  }
+
+  .inst.home .faq__in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .inst.home .faq__head .h2 {
+    max-width: none;
+  }
+
+  .inst.home .faq__item summary {
+    padding: 20px 0;
+    font-size: 17px;
+  }
+
+  .inst.home .faq__item p {
+    padding: 0 0 22px;
+    font-size: 15.5px;
+  }
+}
+
+@media (max-width: 760px) {
+  .segs__grid,
+  .seg:first-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .seg,
+  .seg:first-child {
+    border-radius: 24px;
+  }
+
+  .seg:first-child .seg__media,
+  .seg__media {
+    min-height: 300px;
+    border-radius: 16px;
+  }
+
+  .seg__copy,
+  .seg:first-child .seg__copy {
+    gap: 22px;
+    padding: 16px 10px 12px;
+  }
+
+  .ihub__rows {
+    gap: 10px;
+  }
+
+  .ihub__pill {
+    height: 46px;
+    padding: 0 16px 0 11px;
+    margin-right: 10px;
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  .ihub__core {
+    width: 72px;
+    height: 72px;
+  }
+
+  .ihub__core svg {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 600px) {
+  .problem__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .problem__card {
+    gap: 16px;
+    padding: 22px;
+  }
+
+  .problem__card:nth-child(n) {
+    background: var(--panel);
+  }
+
+  .problem__card:nth-child(odd) {
+    background: var(--lime);
+  }
+}
+
+/* ───── Títulos da home: começam em minúscula e com mais peso ───── */
+.inst.home .display,
+.inst.home .h2,
+.inst.home .faq__head .h2,
+.inst.home .turn__title,
+.inst.home .seg__text h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  /* Serifa pede menos aperto entre as letras que a fonte do texto */
+  letter-spacing: -0.015em;
+}
+
+.inst.home .display,
+.inst.home .h2,
+.inst.home .seg__text h3 {
+  font-weight: 600;
+}
+
+.inst.home .turn__title {
+  font-weight: 500;
+}
+
+.inst.home .display::first-letter,
+.inst.home .h2::first-letter,
+.inst.home .turn__title::first-letter,
+.inst.home .seg__text h3::first-letter {
+  text-transform: lowercase;
+}

@@ -117,11 +117,11 @@
 }
 
 .inst .hero__lead {
-  max-width: 440px;
+  max-width: 520px;
   font-size: clamp(14px, 1.05vw, 16px);
   line-height: 1.55;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.84);
 }
 
 .hero__cta {

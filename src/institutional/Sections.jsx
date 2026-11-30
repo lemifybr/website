@@ -1,19 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { siWhatsapp, siInstagram, siMeta, siMessenger, siTelegram, siTiktok } from 'simple-icons'
-import { gsap, ScrollTrigger, prefersReducedMotion } from './motion.jsx'
-import { Arrow } from './Header.jsx'
-import intMeli from './assets/integrations/meli.png'
-import intOmie from './assets/integrations/omie.png'
-import intTiny from './assets/integrations/tiny.webp'
-import intBling from './assets/integrations/bling.svg'
-import intNuvem from './assets/integrations/nuvemshop.png'
-import intShopify from './assets/integrations/shopify.svg'
-import intContaAzul from './assets/integrations/conta-azul.svg'
-import intAsaas from './assets/integrations/asaas.svg'
-import intMeta from './assets/integrations/meta.svg'
-import intGoogle from './assets/integrations/google.svg'
-import intTiktok from './assets/integrations/tiktok.svg'
-import intIfood from './assets/integrations/ifood.svg'
+import { gsap } from './motion.jsx'
+import LemisMark from './LemisMark.jsx'
+import LineIcon from './LineIcon.jsx'
 import hubBling from './assets/integrations/hub/bling.png'
 import hubContaAzul from './assets/integrations/hub/conta-azul.png'
 import hubEmail from './assets/integrations/hub/email.png'
@@ -34,20 +23,11 @@ import theo from './assets/theo.webp'
 import otto from './assets/otto.webp'
 import nico from './assets/nico.webp'
 import iris from './assets/iris.webp'
-import icVarejo from './assets/segments/varejo.png'
-import icClinicas from './assets/segments/clinicas.png'
-import icRestaurantes from './assets/segments/restaurantes.png'
-import icImobiliarias from './assets/segments/imobiliarias.png'
-import icBeleza from './assets/segments/beleza.png'
-import icAtacado from './assets/segments/atacado.png'
-import icServicos from './assets/segments/servicos.png'
 import phVarejo from './assets/segments/photos/varejo.jpg'
 import phClinicas from './assets/segments/photos/clinicas.jpg'
 import phRestaurantes from './assets/segments/photos/restaurantes.jpg'
 import phImobiliarias from './assets/segments/photos/imobiliarias.jpg'
 import phBeleza from './assets/segments/photos/beleza.jpg'
-import phAtacado from './assets/segments/photos/atacado.jpg'
-import phServicos from './assets/segments/photos/servicos.jpg'
 
 /* ───────────── Dobra de Integrações + Canais (hub central) ───────────── */
 const BrandIcon = ({ icon, color }) => (
@@ -119,7 +99,7 @@ const HUB_ROWS = [
 
 export function IntegrationsHub() {
   return (
-    <section className="ihub" id="integracoes" aria-labelledby="integracoes-titulo">
+    <section className="ihub panel" id="integracoes" aria-labelledby="integracoes-titulo">
       <div className="wrap">
         <div className="head ihub__head">
           <span className="eyebrow">Integrações</span>
@@ -177,175 +157,152 @@ export function IntegrationsHub() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Agendar demonstração <Arrow />
+          Agendar uma demonstração
         </a>
-        <p className="ihub__caption">Veja as integrações funcionando ao vivo.</p>
       </div>
     </section>
   )
 }
 
-/* ───────────── Integrações: carrossel de logos ───────────── */
-const INTEGRATIONS = [
-  { name: 'Meta', src: intMeta, w: 118 },
-  { name: 'Google', src: intGoogle, w: 104 },
-  { name: 'TikTok', src: intTiktok, w: 124 },
-  { name: 'iFood', src: intIfood, w: 70 },
-  { name: 'Mercado Livre', src: intMeli, w: 130 },
-  { name: 'Shopify', src: intShopify, w: 118 },
-  { name: 'Nuvemshop', src: intNuvem, w: 150 },
-  { name: 'Bling', src: intBling, w: 78 },
-  { name: 'Omie', src: intOmie, w: 104 },
-  { name: 'Conta Azul', src: intContaAzul, w: 156 },
-  { name: 'Asaas', src: intAsaas, w: 140 },
-  { name: 'Tiny ERP', src: intTiny, w: 64 },
+/* ───────────── O problema ───────────── */
+const PAIN_POINTS = [
+  { icon: 'mensagem', text: 'A mensagem que chega fora do horário.' },
+  { icon: 'demora', text: 'O orçamento que demora.' },
+  { icon: 'consulta', text: 'O paciente que esquece a consulta.' },
+  { icon: 'metade', text: 'O cadastro pela metade.' },
+  { icon: 'silencio', text: 'O cliente que parou de responder.' },
+  { icon: 'fila', text: 'A fila no horário de pico.' },
+  { icon: 'vago', text: 'O horário que ficou vago na agenda.' },
+  { icon: 'numeros', text: 'A decisão tomada sem números.' },
 ]
 
-export function Integrations() {
-  // Dois conjuntos idênticos por metade da pista: o loop (-50%) fica sem emenda.
-  const half = [...INTEGRATIONS, ...INTEGRATIONS]
+/* Laço desenhado à mão em volta do trecho, traçado quando ele aparece na tela */
+function Lasso({ children }) {
+  const ref = useRef(null)
+  const [drawn, setDrawn] = useState(false)
+
+  useEffect(() => {
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      setDrawn(true)
+      io.disconnect()
+    }, { threshold: 1, rootMargin: '0px 0px -25% 0px' })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [])
+
   return (
-    <section className="integ" aria-label="Integrações">
-      <p className="integ__label">Conectado às plataformas que o seu negócio já usa</p>
-      <div className="integ__view">
-        <div className="integ__track">
-          {[...half, ...half].map((l, i) => (
-            <div className={`integ__item ${i >= INTEGRATIONS.length ? 'is-dup' : ''}`} key={i} aria-hidden={i >= INTEGRATIONS.length}>
-              <img src={l.src} alt={i < INTEGRATIONS.length ? l.name : ''} title={l.name} style={{ '--w': `${l.w}px` }} loading="lazy" />
-            </div>
-          ))}
+    <span ref={ref} className={`lasso ${drawn ? 'is-drawn' : ''}`}>
+      {children}
+      <svg viewBox="0 0 340 100" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M262 18C200 3 84 3 34 24C-4 40 4 72 54 85C122 102 260 98 312 75C350 56 340 26 280 13C232 3 170 6 116 17" />
+      </svg>
+    </span>
+  )
+}
+
+export function Problem() {
+  return (
+    <section className="problem" id="problema" aria-labelledby="problema-titulo">
+      <div className="wrap">
+        <div className="head head--center" data-reveal>
+          <span className="eyebrow">O problema</span>
+          <h2 id="problema-titulo" className="h2">Todo negócio perde cliente no mesmo lugar: <Lasso>na espera.</Lasso></h2>
         </div>
+
+        <ul className="problem__grid" data-stagger>
+          {PAIN_POINTS.map((item) => (
+            <li className="problem__card" key={item.icon}>
+              <LineIcon name={item.icon} className="problem__icon" />
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <p className="problem__punch" data-reveal>
+          <span>Seu time não precisa correr mais.</span> <strong>Precisa de reforço.</strong>
+        </p>
       </div>
     </section>
   )
 }
 
-/* ───────────── Segmentos: cartões que deslizam na horizontal com o scroll ───────────── */
-const ICONS = { varejo: icVarejo, clinicas: icClinicas, restaurantes: icRestaurantes, imobiliarias: icImobiliarias, beleza: icBeleza, atacado: icAtacado, servicos: icServicos }
+/* ───────────── A virada: o título acende palavra por palavra com a rolagem ───────────── */
+const TURN_TITLE = 'Não é mais um sistema para operar. É o trabalho já feito.'
 
-const PHOTOS = { varejo: phVarejo, clinicas: phClinicas, restaurantes: phRestaurantes, imobiliarias: phImobiliarias, beleza: phBeleza, atacado: phAtacado, servicos: phServicos }
-
-const SEGMENTS = [
-  { n: 'Varejo', ic: 'varejo', alt: 'Vendedora de avental verde atendendo numa floricultura', t: 'Responda na hora e feche mais vendas', d: 'A IA responde dúvidas de estoque, preço e entrega e leva o cliente até a compra, mesmo quando a loja está cheia ou fechada.' },
-  { n: 'Clínicas', ic: 'clinicas', alt: 'Profissional de saúde com uniforme verde e estetoscópio', t: 'Agenda cheia sem a recepção parar', d: 'A IA agenda, confirma e remarca consultas pelo WhatsApp, e a sua equipe cuida de quem está na sala de espera.' },
-  { n: 'Restaurantes', ic: 'restaurantes', alt: 'Atendente de avental verde servindo no balcão de um café', t: 'Pedidos e dúvidas sem fila, no horário de pico', d: 'A IA atende dúvidas de cardápio, anota pedidos e avisa a cozinha, enquanto você cuida do balcão e das entregas.' },
-  { n: 'Imobiliárias', ic: 'imobiliarias', alt: 'Corretora de terno verde caminhando pela cidade', t: 'Cada interessado atendido, cada visita marcada', d: 'A IA responde quem pergunta sobre um imóvel, entende o que a pessoa procura e marca a visita na sua agenda.' },
-  { n: 'Beleza e estética', ic: 'beleza', alt: 'Cabeleireira de blusa verde-clara arrumando o cabelo de um cliente', t: 'Agenda preenchida e clientes de volta', d: 'A IA preenche os horários, lembra o cliente do atendimento e chama de volta quem sumiu.' },
-  { n: 'Atacado', ic: 'atacado', alt: 'Funcionário de camiseta verde separando caixas no estoque', t: 'Pedidos recorrentes sem planilha', d: 'A IA mantém cadastros e tabelas em dia e repete pedidos de clientes antigos em poucas mensagens.' },
-  { n: 'Serviços', ic: 'servicos', alt: 'Mecânico de blusa verde sentado na oficina com uma ferramenta na mão', t: 'Orçamentos e agenda em minutos', d: 'A IA recebe o pedido, pede as informações que faltam e já deixa o orçamento e a visita encaminhados.' },
-]
-
-/**
- * Segmentos atendidos. No desktop a seção fica fixada e os cartões andam para a esquerda conforme a rolagem;
- * o painel ao lado mostra o segmento em foco. No celular vira um carrossel com encaixe.
- */
-export function Products() {
-  const root = useRef(null)
-  const track = useRef(null)
-  const st = useRef(null)
-  const onRef = useRef(0)
-  const [on, setOn] = useState(0)
-  const [pinned, setPinned] = useState(false)
-  const N = SEGMENTS.length
-  const s = SEGMENTS[on]
+export function Turn() {
+  const title = useRef(null)
 
   useEffect(() => {
     const mm = gsap.matchMedia()
-    // O movimento acompanha a rolagem da própria pessoa, então vale também com "reduzir movimento".
-    mm.add('(min-width: 901px)', () => {
-      // A classe entra já no DOM para as medidas abaixo usarem o layout fixado (o React repete no próximo render).
-      const stage = root.current.querySelector('.segs__stage')
-      stage.classList.add('is-pinned')
-      setPinned(true)
-      const el = track.current
-      const view = el.parentElement
-      // O cartão em foco fica sempre no mesmo ponto, perto do texto: a trilha anda do primeiro ao último cartão.
-      const center = (i) => { const c = el.children[i]; return c ? c.offsetLeft + c.offsetWidth / 2 : 0 }
-      const focus = () => Math.min(view.clientWidth / 2, (el.children[0]?.offsetWidth || 0) / 2 + view.clientWidth * 0.14)
-      const dist = () => center(N - 1) - center(0)
-      const tween = gsap.fromTo(el, { x: () => focus() - center(0) }, {
-        x: () => focus() - center(N - 1), ease: 'none',
-        scrollTrigger: {
-          trigger: stage, pin: true, start: 'center center+=35', end: () => `+=${dist() * 1.15}`,
-          // Remede antes das animações abaixo dela, que dependem do espaço extra que o pin cria.
-          scrub: 0.12, invalidateOnRefresh: true, refreshPriority: 1,
-          onUpdate: (self) => {
-            const i = Math.round(self.progress * (N - 1))
-            if (i !== onRef.current) { onRef.current = i; setOn(i) }
-          },
-        },
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(title.current.children, { opacity: 0.16 }, {
+        opacity: 1, ease: 'none', stagger: 0.5,
+        scrollTrigger: { trigger: title.current, start: 'top 82%', end: 'bottom 48%', scrub: true },
       })
-      st.current = tween.scrollTrigger
-      // Remede depois que fontes e layout assentarem.
-      const t = setTimeout(() => ScrollTrigger.refresh(), 300)
-      return () => { clearTimeout(t); st.current = null; stage.classList.remove('is-pinned'); setPinned(false) }
     })
     return () => mm.revert()
-  }, [N])
-
-  // No carrossel (celular), o cartão mais visível vira o ativo.
-  useEffect(() => {
-    if (pinned) return
-    const view = track.current.parentElement
-    const cards = [...track.current.children]
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { const i = cards.indexOf(e.target); onRef.current = i; setOn(i) } })
-    }, { root: view, threshold: 0.6 })
-    cards.forEach((c) => io.observe(c))
-    return () => io.disconnect()
-  }, [pinned])
-
-  const goTo = (k) => {
-    if (st.current) {
-      const t = st.current
-      window.scrollTo({ top: t.start + (t.end - t.start) * (k / (N - 1)) + 2, behavior: 'smooth' })
-    } else {
-      const card = track.current.children[k]
-      card?.parentElement.parentElement.scrollTo({ left: card.offsetLeft - 16, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
-    }
-  }
+  }, [])
 
   return (
-    <section className="segs" id="segmentos" ref={root} aria-labelledby="produtos-titulo">
-      <div className="wrap">
-        <div className="head segs__head">
-          <span className="eyebrow">Para quem trabalhamos</span>
-          <h2 id="produtos-titulo" className="h2">Do balcão da loja à agenda da clínica.</h2>
-          <p className="head__p">Cada negócio tem o seu ritmo. A gente adapta a tecnologia a ele, e não o contrário.</p>
-        </div>
+    <section className="turn panel" id="virada" aria-labelledby="virada-titulo">
+      <div className="wrap turn__in">
+        <h2 id="virada-titulo" className="turn__title" ref={title} aria-label={TURN_TITLE}>
+          {TURN_TITLE.split(' ').map((word, i) => (
+            <Fragment key={i}><span aria-hidden="true">{word}</span>{' '}</Fragment>
+          ))}
+        </h2>
+        <p className="turn__lead" data-reveal>
+          O Lemify cuida da sua agenda, dos seus produtos e dos seus clientes. Responde mensagens, marca horários, faz orçamentos, completa cadastros e chama de volta quem sumiu, sem esperar que alguém da sua equipe comece.
+        </p>
       </div>
+    </section>
+  )
+}
 
-      <div className={`segs__stage ${pinned ? 'is-pinned' : ''}`}>
-        <div className="segs__info">
-          <div className="segs__copy" key={on} aria-live="polite">
-            <span className="segs__tag"><img src={ICONS[s.ic]} alt="" />{s.n}</span>
-            <h3>{s.t}</h3>
-            <p>{s.d}</p>
-          </div>
-          <div className="segs__nav">
-            <div className="segs__dots" role="group" aria-label="Escolher segmento">
-              {SEGMENTS.map((x, k) => (
-                <button key={x.n} type="button" className={k === on ? 'is-on' : ''} aria-label={x.n} aria-current={k === on} onClick={() => goTo(k)} />
-              ))}
-            </div>
-          </div>
+/* ───────────── Segmentos: grade de cartões ───────────── */
+const PHOTOS = { clinicas: phClinicas, varejo: phVarejo, restaurantes: phRestaurantes, imobiliarias: phImobiliarias, beleza: phBeleza }
+
+const SEGMENTS = [
+  { n: 'Clínicas', ic: 'clinicas', alt: 'Profissional de saúde com uniforme verde e estetoscópio', t: 'Agenda cheia sem a recepção parar', d: 'A IA agenda, confirma e remarca consultas pelo WhatsApp, e a sua equipe cuida de quem está na sala de espera.' },
+  { n: 'Varejo', ic: 'varejo', alt: 'Vendedora de avental verde atendendo numa floricultura', t: 'Responda na hora e feche mais vendas', d: 'A IA responde dúvidas de estoque, preço e entrega e leva o cliente até a compra, mesmo quando a loja está cheia ou fechada.' },
+  { n: 'Restaurantes', ic: 'restaurantes', alt: 'Atendente de avental verde servindo no balcão de um café', t: 'Pedidos e dúvidas sem fila, no horário de pico', d: 'A IA atende dúvidas de cardápio, anota pedidos e avisa a cozinha, enquanto você cuida do balcão e das entregas.' },
+  { n: 'Imobiliárias', ic: 'imobiliarias', alt: 'Corretora de terno verde caminhando pela cidade', t: 'Cada interessado atendido, cada visita marcada', d: 'A IA responde quem pergunta sobre um imóvel, entende o que a pessoa procura e marca a visita na sua agenda.' },
+  { n: 'Beleza e estética', ic: 'beleza', alt: 'Cabeleireira de blusa verde-clara arrumando o cabelo de um cliente', t: 'Agenda preenchida e clientes de volta', d: 'A IA preenche os horários, lembra o cliente do atendimento e chama de volta quem sumiu.' },
+]
+
+/** Segmentos atendidos em grade: o primeiro ocupa a largura toda, os demais vão em duas colunas. */
+export function Products() {
+  return (
+    <section className="segs" id="segmentos" aria-labelledby="produtos-titulo">
+      <div className="wrap">
+        <div className="head head--center" data-reveal>
+          <span className="eyebrow">Para quem</span>
+          <h2 id="produtos-titulo" className="h2">Negócios que vivem de atender bem.</h2>
+          <p className="head__p">Em cada segmento, os agentes assumem as tarefas que mais tomam o tempo da sua equipe.</p>
         </div>
 
-        <div className="segs__view" data-lenis-prevent-horizontal>
-          <div className="segs__track" ref={track}>
-            {SEGMENTS.map((x, k) => (
-              <article className={`seg ${k === on ? 'is-on' : ''}`} key={x.n} aria-label={x.n}>
-                <div className="seg__media">
-                  <img src={PHOTOS[x.ic]} alt={x.alt} loading="lazy" />
-                  <a className="seg__cta" href={SITE.demoFor(`Meu negócio é do segmento ${x.n.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" tabIndex={pinned && k !== on ? -1 : 0} aria-label={`Agendar demonstração para ${x.n.toLowerCase()}`}>Agendar demonstração <Arrow /></a>
-                </div>
-                <div className="seg__cap">
+        <div className="segs__grid">
+          {SEGMENTS.map((x) => (
+            <article className="seg" key={x.n} aria-label={x.n} data-reveal>
+              <div className="seg__copy">
+                <span className="seg__tag"><LineIcon name={x.ic} className="seg__icon" />{x.n}</span>
+                <div className="seg__text">
                   <h3>{x.t}</h3>
                   <p>{x.d}</p>
                 </div>
-              </article>
-            ))}
-          </div>
+              </div>
+              <div className="seg__media">
+                <img src={PHOTOS[x.ic]} alt={x.alt} loading="lazy" />
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="segs__cta">
+          <a className="btn btn--dark" href={SITE.demo} target="_blank" rel="noopener noreferrer">
+            Agendar demonstração
+          </a>
         </div>
       </div>
     </section>
@@ -354,12 +311,12 @@ export function Products() {
 
 /* ───────────── Agentes: painel sticky troca com o scroll ───────────── */
 const AGENTS = [
-  { n: 'Lemi', r: 'Agente principal', d: 'Atende na hora, em todos os canais.', img: lemi, alt: 'Lemi, mascote amarelo de moletom verde, acenando', c: '#d8fe6a' },
-  { n: 'Maia', r: 'Agendamento', d: 'Agenda, confirma e remarca compromissos.', img: maia, alt: 'Maia, mascote azul de laço lima, piscando', c: '#bcd8ff' },
-  { n: 'Theo', r: 'Vendas', d: 'Mantém o funil e as negociações em dia.', img: theo, alt: 'Theo, mascote verde-sálvia de gravata', c: '#c9dbb8' },
-  { n: 'Otto', r: 'Cadastro', d: 'Completa os dados de cada cliente.', img: otto, alt: 'Otto, mascote rosa com as mãos no rosto', c: '#ffc9d6' },
-  { n: 'Nico', r: 'Retorno', d: 'Retoma quem parou de responder.', img: nico, alt: 'Nico, mascote pêssego de jaqueta verde, sorrindo', c: '#ffcfa8' },
-  { n: 'Íris', r: 'Relatórios', d: 'Transforma conversas em informação para decidir.', img: iris, alt: 'Íris, mascote lilás de óculos, pensativa', c: '#dcc8ff' },
+  { n: 'Lemi', r: 'Atendimento', d: 'Atende na hora, em todos os canais.', img: lemi, alt: 'Lemi, mascote amarelo de moletom verde, acenando', c: '#d8fe6a', b: '#f0ff8d' },
+  { n: 'Maia', r: 'Agendamento', d: 'Agenda, confirma e remarca.', img: maia, alt: 'Maia, mascote azul de laço lima, piscando', c: '#bcd8ff', b: '#89AFE0' },
+  { n: 'Theo', r: 'Vendas', d: 'Cuida das vendas e do funil.', img: theo, alt: 'Theo, mascote verde-sálvia de gravata', c: '#c9dbb8', b: '#8FA883' },
+  { n: 'Otto', r: 'Enriquecimento', d: 'Completa o cadastro de cada cliente.', img: otto, alt: 'Otto, mascote rosa com as mãos no rosto', c: '#ffc9d6', b: '#F9A2AA' },
+  { n: 'Nico', r: 'Orçamentos', d: 'Monta orçamentos na hora, direto na conversa.', img: nico, alt: 'Nico, mascote laranja de jaqueta verde, sorrindo', c: '#ffcfa8', b: '#F5A35C' },
+  { n: 'Íris', r: 'Relatórios', d: 'Transforma conversas em números para decidir.', img: iris, alt: 'Íris, mascote lilás de óculos, pensativa', c: '#dcc8ff', b: '#C097DD' },
 ]
 
 export function Agents() {
@@ -388,19 +345,19 @@ export function Agents() {
     <section className="agents" id="agentes" ref={root} aria-labelledby="agentes-titulo" style={{ '--ac': AGENTS[on].c }}>
       <div className="wrap agents__grid">
         <div className="agents__stick">
-          <span className="eyebrow">Agentes de IA</span>
-          <h2 id="agentes-titulo" className="h2">Cada agente de IA tem nome, jeito e função.</h2>
-          <p>A gente trata a IA como parte do time: cada agente cuida de uma tarefa e, juntos, acompanham o cliente da primeira mensagem ao pós-venda.</p>
+          <LemisMark />
+          <h2 id="agentes-titulo" className="h2">Cada agente com uma função.</h2>
         </div>
         <ul className="agents__list">
           {AGENTS.map((a, k) => (
-            <li key={a.n} className={`agent ${k === on ? 'is-on' : ''}`} onMouseEnter={() => setOn(k)} style={{ '--c': a.c }}>
-              <img src={a.img} alt={a.alt} className="agent__img" loading="lazy" />
-              <span className="agent__idx">0{k + 1}</span>
-              <div>
-                <h3>{a.n}</h3>
-                <b>{a.r}</b>
-                <p>{a.d}</p>
+            <li key={a.n} className={`agent ${k === on ? 'is-on' : ''}`} onMouseEnter={() => setOn(k)} style={{ '--c': a.c, '--badge': a.b }}>
+              <div className="agent__row">
+                <img src={a.img} alt={a.alt} className="agent__img" loading="lazy" />
+                <div>
+                  <h3>{a.n}</h3>
+                  <b>{a.r}</b>
+                  <p>{a.d}</p>
+                </div>
               </div>
             </li>
           ))}
@@ -417,9 +374,8 @@ export function Faq() {
   return (
     <section className="faq" id="perguntas" aria-labelledby="faq-titulo">
       <div className="wrap faq__in">
-        <div className="head">
-          <span className="eyebrow">Perguntas frequentes</span>
-          <h2 id="faq-titulo" className="h2">Dúvidas comuns sobre a Lemify e o nosso produto</h2>
+        <div className="faq__head">
+          <h2 id="faq-titulo" className="h2">Perguntas frequentes</h2>
         </div>
         <div className="faq__list">
           {FAQ.map((f, idx) => (
@@ -437,7 +393,8 @@ export function Faq() {
                   setOpenFaq((cur) => (cur === idx ? null : idx))
                 }}
               >
-                {f.q}
+                <span>{f.q}</span>
+                <span className="faq__icon" aria-hidden="true" />
               </summary>
               <p>{f.a}</p>
             </details>
@@ -451,16 +408,18 @@ export function Faq() {
 /* ───────────── Contato ───────────── */
 export function Contact() {
   return (
-      <section className="contact" id="contato" aria-labelledby="contato-titulo">
-        <div className="wrap contact__in">
-            <h2 id="contato-titulo" className="display display--light">Vamos conversar?</h2>
-            <p>Quer conhecer a Lemify, tirar uma dúvida ou contar o que o seu negócio precisa? A gente responde rapidinho.</p>
-            <div className="contact__cta">
-              <a className="btn btn--lime btn--lg" href={`${SITE.whatsappUrl}?text=${encodeURIComponent('Olá! Vim pelo site e quero conhecer o Lemify.')}`} target="_blank" rel="noopener noreferrer">Fale com a gente <Arrow /></a>
-              <a className="btn btn--outline-light btn--lg" href={SITE.productPage}>Conhecer o Lemify</a>
-            </div>
-          </div>
-          <img className="contact__crew" src={crew} alt="Os agentes do Lemify reunidos, em pé, aguardando o contato" loading="lazy" />
-      </section>
-      )
+    <section className="contact panel" id="contato" aria-labelledby="contato-titulo">
+      <div className="wrap contact__in">
+        <h2 id="contato-titulo" className="display display--light">
+          Coloque os Lemis para trabalhar no seu atendimento.
+        </h2>
+        <div className="contact__cta">
+          <a className="btn btn--lime btn--lg" href={SITE.demo} target="_blank" rel="noopener noreferrer">
+            Agendar uma demonstração
+          </a>
+        </div>
+      </div>
+      <img className="contact__crew" src={crew} alt="Os agentes do Lemify reunidos, em pé, aguardando o contato" loading="lazy" />
+    </section>
+  )
 }

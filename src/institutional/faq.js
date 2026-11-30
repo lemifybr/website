@@ -4,39 +4,27 @@ import { SITE } from './siteConfig.js'
 
 export const FAQ = [
   {
-    q: 'Como automatizar o WhatsApp da minha empresa com um agente de IA?',
-    a: 'Com o Lemify (lemify.com.br/lemify), você conecta o seu número de WhatsApp (pela API Oficial Waba ou QR Code), informa produtos, preços, horários e regras da empresa e ativa o agente de IA. Ele passa a responder na hora 24 horas por dia, faz as perguntas certas para qualificar cada contato, agenda horários e entrega a conversa pronta no CRM para o seu time fechar.',
-  },
-  {
     q: 'O que é o Lemify?',
-    a: 'O Lemify é uma plataforma brasileira de atendimento e CRM com inteligência artificial, da Lemify Tecnologia Ltda. Ele reúne os canais de conversa (WhatsApp, Instagram, Facebook Messenger e e-mail) numa caixa só e conta com agentes de IA que respondem os clientes na hora e trabalham lado a lado com a equipe. É indicado para pequenas e médias empresas que vendem e atendem por conversa: varejo, clínicas, restaurantes, imobiliárias, beleza e estética, atacado e serviços.',
+    a: 'O Lemify junta as conversas e os dados da sua empresa e coloca uma equipe de agentes de IA para atender, agendar, vender e organizar no WhatsApp, no Instagram e nos sistemas que você já usa.',
   },
   {
-    q: 'Quais são os agentes de IA do Lemify?',
-    a: 'São seis, cada um com nome e função: Lemi (agente principal, atende na hora em todos os canais), Maia (agendamento), Theo (vendas), Otto (cadastro), Nico (retorno de quem parou de responder) e Íris (relatórios que transformam conversas em informação para decidir).',
+    q: 'Quais são os agentes de IA?',
+    a: 'São seis agentes, cada um com uma função: Lemi atende em todos os canais, Maia cuida da agenda, Theo das vendas e do funil, Otto enriquece e completa cadastros, Nico monta orçamentos na hora e Íris transforma conversas em números para decidir.',
   },
   {
-    q: 'O Lemify atende pelo WhatsApp, Instagram, TikTok e Telegram?',
-    a: 'Sim. O Lemify reúne WhatsApp (API Oficial (Waba) e WhatsApp Web), Instagram, TikTok, Telegram, Facebook Messenger e e-mail na mesma caixa de entrada. O Lemify é Meta Business Partner homologado pela Meta para operar diretamente com a API Oficial (Waba).',
-  },
-  {
-    q: 'Como conectar a API Oficial (Waba) do WhatsApp, WhatsApp Web, Instagram, TikTok ou Telegram pelo Lemify?',
-    a: 'Pela API de mensageria do Lemify (lemify.com.br/api) você conecta WhatsApp Web (QR Code) e a API Oficial (Waba) da Meta, fornecida diretamente pelo Lemify como parceiro homologado na mesma categoria de Twilio e 360dialog, além de integrar Instagram, TikTok e Telegram, com faturamento em reais e suporte técnico no Brasil.',
-  },
-  {
-    q: 'Com quais sistemas o Lemify se integra?',
-    a: 'Meta, Google, TikTok, iFood, Mercado Livre, Shopify, Nuvemshop, Bling, Omie, Conta Azul, Asaas e Tiny ERP. Para conectar o seu próprio sistema, existe uma API com documentação pública em lemify.com.br/docs.',
-  },
-  {
-    q: 'Posso ver o Lemify funcionando antes de contratar?',
-    a: `Sim. Você agenda uma demonstração ao vivo pelo WhatsApp (${SITE.whatsappLabel.replace('WhatsApp ', '')}) e vê o Lemify funcionando no cenário da sua empresa antes de assinar.`,
+    q: 'Ele se integra aos sistemas que eu já uso?',
+    a: 'Sim. Conectamos WhatsApp (API Oficial Waba e QR Code), Instagram, Google Agenda, Bling, Omie, Conta Azul, Tiny ERP, Shopify, Mercado Livre e iFood — além de API aberta para conectar o resto da sua operação.',
   },
   {
     q: 'Como funcionam a implantação e o suporte?',
-    a: 'A implantação é guiada: a equipe do Lemify configura junto com você, a partir de modelos prontos para o seu segmento, treina as pessoas dentro da rotina delas e acompanha a operação por 30 dias já rodando. Depois disso, o suporte é feito por gente de verdade, pelo WhatsApp e por um canal direto dentro da plataforma.',
+    a: 'A implantação é feita junto com você, com 30 dias de acompanhamento na operação rodando e suporte por gente de verdade, em português, pelo WhatsApp e dentro da plataforma.',
   },
   {
-    q: 'O Lemify trata os dados conforme a LGPD?',
-    a: 'Segurança e LGPD são um dos valores do Lemify desde a primeira conversa. Os detalhes estão na Política de Privacidade (lemify.com.br/privacidade) e na página Segurança e LGPD (lemify.com.br/lgpd).',
+    q: 'Posso ver funcionando antes de contratar?',
+    a: `Sim. Você agenda uma demonstração ao vivo pelo WhatsApp (${SITE.whatsappLabel.replace('WhatsApp ', '')}) e vê os agentes funcionando no cenário da sua empresa antes de assinar.`,
+  },
+  {
+    q: 'Os dados ficam protegidos conforme a LGPD?',
+    a: 'Sim. Tudo roda em reais, no Brasil e com respeito à LGPD desde a primeira conversa. Os detalhes estão em lemify.com.br/lgpd.',
   },
 ]

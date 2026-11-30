@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
-import '@fontsource-variable/bricolage-grotesque'
 import './site.css'
+import './home.css'
 import { useScrollMotion, useSmoothScroll, ScrollTrigger } from './motion.jsx'
 import Header from './Header.jsx'
 import Hero from './Hero.jsx'
-import { IntegrationsHub, Integrations, Products, Agents, Faq, Contact } from './Sections.jsx'
+import { IntegrationsHub, Problem, Turn, Products, Agents, Faq, Contact } from './Sections.jsx'
 import Footer from './Footer.jsx'
 import LatestPosts from '../blog/LatestPosts.jsx'
 
@@ -19,14 +19,15 @@ export default function Site() {
   }, [])
 
   return (
-    <div className="inst" ref={root}>
+    <div className="inst home" ref={root}>
       <a className="skip" href="#conteudo">Ir para o conteúdo</a>
       <Header />
       <main id="conteudo">
         <Hero />
-        <Integrations />
-        <Products />
+        <Problem />
+        <Turn />
         <Agents />
+        <Products />
         <IntegrationsHub />
         <LatestPosts />
         <Faq />

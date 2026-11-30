@@ -7,7 +7,7 @@
   max-width: 100%;
   max-height: calc(100dvh - 32px);
   overflow: visible;
-  font-family: 'Bricolage Grotesque Variable', 'Poppins', system-ui, sans-serif;
+  font-family: 'Inter Tight', 'Poppins', system-ui, sans-serif;
   color: #0e2421;
 }
 

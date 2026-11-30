@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import './blog.css'
-import { Arrow } from '../institutional/Header.jsx'
 import { fetchPosts, formatDate } from './api.js'
 
 /** Posts recém-publicados na home. Se o blog estiver vazio ou indisponível, a seção some. */
@@ -25,7 +24,7 @@ export default function LatestPosts() {
             <span className="eyebrow">Blog</span>
             <h2 id="blog-titulo" className="h2">Novidades e ideias do Lemify</h2>
           </div>
-          <a className="btn btn--outline btn--sm" href="/blog">Ver todos os posts <Arrow /></a>
+          <a className="btn btn--outline btn--sm" href="/blog">Ver todos os posts</a>
         </div>
 
         <div className="blog__grid">

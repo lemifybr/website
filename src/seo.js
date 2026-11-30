@@ -12,8 +12,8 @@ export const SITE_URL = 'https://lemify.com.br'
 
 export const SEO = {
   '/': {
-    title: 'Lemify · Agente de IA no WhatsApp para Automatizar Atendimento',
-    description: 'Automatize o WhatsApp com agentes de IA que respondem na hora, qualificam leads e entregam a conversa pronta pro seu time fechar. CRM e API Oficial Meta.',
+    title: 'Lemify · Equipe de agentes de IA para atender, agendar e vender no WhatsApp',
+    description: 'O Lemify junta as conversas e os dados da sua empresa e coloca uma equipe de agentes de IA para atender, agendar, vender e organizar. Seu time cuida do que importa.',
   },
   ...Object.fromEntries(LEGAL.map((d) => [d.path, { title: d.title, description: d.description }])),
   '/blog': {

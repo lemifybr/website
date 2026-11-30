@@ -3,7 +3,7 @@ import '@fontsource-variable/bricolage-grotesque'
 import '../institutional/site.css'
 import './apiPage.css'
 import { useScrollMotion, useSmoothScroll, ScrollTrigger } from '../institutional/motion.jsx'
-import Header, { Arrow } from '../institutional/Header.jsx'
+import Header from '../institutional/Header.jsx'
 import Footer from '../institutional/Footer.jsx'
 import { SITE } from '../institutional/siteConfig.js'
 import { API_FULL_REFERENCE } from '../docs/api.js'
@@ -72,7 +72,7 @@ export default function ApiPage() {
               <p className="ap-hero__lead">{API_HERO.lead}</p>
               <div className="ap-hero__cta">
                 <a className="btn btn--lime" href={SITE.apiContact} target="_blank" rel="noopener noreferrer">
-                  Falar sobre a API <Arrow />
+                  Falar sobre a API
                 </a>
                 <a className="btn btn--glass" href="/docs/api">
                   Documentação da API
@@ -112,7 +112,7 @@ export default function ApiPage() {
                   </div>
                   <div className="ap-chan__foot">
                     <a className="btn btn--lime" href={SITE.apiFor(API_CHANNELS.waba.extra)} target="_blank" rel="noopener noreferrer">
-                      {API_CHANNELS.waba.cta} <Arrow />
+                      {API_CHANNELS.waba.cta}
                     </a>
                   </div>
                 </div>
@@ -140,7 +140,7 @@ export default function ApiPage() {
                   <div className="ap-chan__foot">
                     <p className="ap-chan__note">{API_CHANNELS.web.note}</p>
                     <a className="btn btn--dark" href={SITE.apiFor(API_CHANNELS.web.extra)} target="_blank" rel="noopener noreferrer">
-                      {API_CHANNELS.web.cta} <Arrow />
+                      {API_CHANNELS.web.cta}
                     </a>
                   </div>
                 </div>
@@ -201,7 +201,7 @@ export default function ApiPage() {
               </div>
 
                 <div className="ap-dev__links">
-                  <a className="btn btn--dark btn--sm" href="/docs/api">Docs da API <Arrow /></a>
+                  <a className="btn btn--dark btn--sm" href="/docs/api">Docs da API</a>
                   <a className="btn btn--ghost btn--sm" href={API_FULL_REFERENCE} target="_blank" rel="noopener noreferrer">OpenAPI / Swagger</a>
                   <a className="btn btn--ghost btn--sm" href="/api-llms/lemify-api-llms.txt" download="lemify-api-llms.txt">llms.txt</a>
                 </div>
@@ -283,7 +283,7 @@ export default function ApiPage() {
               </p>
                 <div className="ap-cta__actions">
                   <a className="btn btn--lime btn--lg" href={SITE.apiContact} target="_blank" rel="noopener noreferrer">
-                    Falar sobre a API <Arrow />
+                    Falar sobre a API
                   </a>
                   <a className="btn btn--outline-light btn--lg" href="/docs/api">
                     Ver documentação

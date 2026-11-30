@@ -46,7 +46,7 @@ export function DocsHeader({ query, setQuery, searchRef, placeholder, tabs, acti
           <a href={API_FULL_REFERENCE} target="_blank" rel="noopener noreferrer">Swagger</a>
           <a href={SITE.customerArea}>Login</a>
           {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
-          <a className="btn btn--sm btn--dark" href={SITE.demo} target="_blank" rel="noopener noreferrer">Cadastre-se</a>
+          <a className="btn btn--sm btn--dark" href={SITE.demo} target="_blank" rel="noopener noreferrer">Demonstração</a>
         </nav>
       </div>
       <nav className="docs__tabs" aria-label="Seções da documentação">

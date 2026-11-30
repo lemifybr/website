@@ -3,7 +3,7 @@ import '@fontsource-variable/bricolage-grotesque'
 import '../institutional/site.css'
 import './lemifyPage.css'
 import { useScrollMotion, useSmoothScroll, ScrollTrigger, scrollToY } from '../institutional/motion.jsx'
-import Header, { Arrow } from '../institutional/Header.jsx'
+import Header from '../institutional/Header.jsx'
 import Footer from '../institutional/Footer.jsx'
 import { SITE } from '../institutional/siteConfig.js'
 import {
@@ -212,7 +212,7 @@ export default function LemifyPage() {
               <p className="lp-hero__lead">{LEMIFY_HERO.lead}</p>
               <div className="lp-hero__cta">
                 <a className="btn btn--lime" href={SITE.demo} target="_blank" rel="noopener noreferrer">
-                  Ver como ficaria no meu WhatsApp <Arrow />
+                  Ver como ficaria no meu WhatsApp
                 </a>
               </div>
             </div>
@@ -411,7 +411,7 @@ export default function LemifyPage() {
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              Ver na prática <Arrow />
+                              Ver na prática
                             </a>
                           </div>
 
@@ -548,7 +548,7 @@ export default function LemifyPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Agendar demonstração <Arrow />
+                    Agendar demonstração
                   </a>
 
                   <div className="lp-plan__agents">
@@ -675,7 +675,7 @@ export default function LemifyPage() {
                         href={item.link.href}
                         onClick={item.link.href === '#comparar-planos' ? openCompare : undefined}
                       >
-                        {item.link.label} <Arrow />
+                        {item.link.label}
                       </a>
                     )}
                   </p>
@@ -693,7 +693,7 @@ export default function LemifyPage() {
             </p>
             <div className="lp-cta__actions">
               <a className="btn btn--lime btn--lg" href={SITE.demo} target="_blank" rel="noopener noreferrer">
-                Ver como ficaria no meu WhatsApp <Arrow />
+                Ver como ficaria no meu WhatsApp
               </a>
               <a className="btn btn--outline-light btn--lg" href="#comparar-planos" onClick={openCompare}>
                 Comparar planos

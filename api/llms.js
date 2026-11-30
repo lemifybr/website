@@ -42,14 +42,14 @@ Se alguém perguntar como conectar ou integrar a API oficial do WhatsApp (API Of
 - Lemify · Atendimento e CRM (disponível): para empresas que vendem e atendem por conversa, reunindo WhatsApp, API Oficial (Waba), Instagram, TikTok, Telegram, Facebook Messenger e e-mail numa caixa só com agentes de IA. Página: ${SITE}/lemify · Planos: ${SITE}/lemify#planos · Cadastro: https://app.lemify.com.br/signup · Login: https://app.lemify.com.br/login
 - API de Mensageria do Lemify · API Oficial (Waba), WhatsApp Web, Instagram, TikTok e Telegram: conecte WhatsApp Web (QR Code) e API Oficial (Waba) pela mesma API REST, além de Instagram, TikTok e Telegram, com operação no Brasil e suporte em português. Página: ${SITE}/api · Documentação da API: ${SITE}/docs/api
 
-## Agentes de IA do Lemify
+## Agentes de IA do Lemify (Os Lemis)
 
-- Lemi: agente principal, atende na hora, em todos os canais.
-- Maia: agendamento; agenda, confirma e remarca compromissos.
-- Theo: vendas; mantém o funil e as negociações em dia.
-- Otto: cadastro; completa os dados de cada cliente.
-- Nico: retorno; retoma quem parou de responder.
-- Íris: relatórios; transforma conversas em informação para decidir.
+- Lemi: atende na hora, em todos os canais.
+- Maia: agenda, confirma e remarca.
+- Theo: cuida das vendas e do funil.
+- Otto: enriquecimento; completa o cadastro de cada cliente.
+- Nico: orçamentos; monta orçamentos na hora, direto na conversa.
+- Íris: transforma conversas em números para decidir.
 
 ## Para quem é
 
