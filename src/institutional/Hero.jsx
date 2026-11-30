@@ -1,5 +1,11 @@
 import Particles from './Particles.jsx'
+import Typewriter from './Typewriter.jsx'
+import Rotator from './Rotator.jsx'
 import { SITE } from './siteConfig.js'
+import { tr } from './i18n.js'
+
+/* Do que os agentes cuidam: o título passa por estas opções, nesta ordem, e para no CRM */
+const CARE = [tr('do atendimento'), tr('do agendamento'), tr('do orçamento'), tr('do CRM')]
 
 export default function Hero() {
   return (
@@ -7,17 +13,20 @@ export default function Hero() {
       <Particles />
 
       <div className="wrap hero__copy">
-        <h1 className="display">Todo o trabalho do seu atendimento, feito por nós.</h1>
+        <h1 className="display">
+          {tr('Você foca no seu negócio. Nossos agentes cuidam')}{' '}
+          <Rotator phrases={CARE} />
+        </h1>
         <p className="hero__lead">
-          O Lemify junta as conversas e os dados da sua empresa e coloca uma equipe de agentes de IA para atender, agendar, vender e organizar. Seu time cuida do que importa.
+          <Typewriter text={tr('O Lemify conecta seus canais e dados para responder na hora, agendar, montar orçamentos e organizar o funil, com seu time entrando só quando precisa.')} />
         </p>
         <a
           className="btn btn--dark"
-          href={`${SITE.whatsappUrl}?text=${encodeURIComponent('Olá! Vim pelo site e quero conhecer o Lemify.')}`}
+          href={`${SITE.whatsappUrl}?text=${encodeURIComponent(tr('Olá! Vim pelo site e quero conhecer o Lemify.'))}`}
           target="_blank"
           rel="noopener noreferrer"
         >
-          Veja funcionando
+          {tr('Veja funcionando')}
         </a>
       </div>
     </section>

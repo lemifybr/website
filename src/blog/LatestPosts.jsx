@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './blog.css'
 import { fetchPosts, formatDate } from './api.js'
+import { tr } from '../institutional/i18n.js'
 
 /** Posts recém-publicados na home. Se o blog estiver vazio ou indisponível, a seção some. */
 export default function LatestPosts() {
@@ -22,9 +23,9 @@ export default function LatestPosts() {
         <div className="latest__head">
           <div>
             <span className="eyebrow">Blog</span>
-            <h2 id="blog-titulo" className="h2">Novidades e ideias do Lemify</h2>
+            <h2 id="blog-titulo" className="h2">{tr('Novidades e ideias do Lemify')}</h2>
           </div>
-          <a className="btn btn--outline btn--sm" href="/blog">Ver todos os posts</a>
+          <a className="btn btn--outline btn--sm" href="/blog">{tr('Ver todos os posts')}</a>
         </div>
 
         <div className="blog__grid">
@@ -38,7 +39,7 @@ export default function LatestPosts() {
                 {p.category && <span className="badge">{p.category}</span>}
                 <h3>{p.title}</h3>
                 {p.excerpt && <p>{p.excerpt}</p>}
-                <small>{formatDate(p.publishedAt)} · {p.readingTime} min de leitura</small>
+                <small>{formatDate(p.publishedAt)} · {p.readingTime} {tr('min de leitura')}</small>
               </div>
             </article>
           ))}

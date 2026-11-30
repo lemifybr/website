@@ -16,6 +16,7 @@ import hubShopify from './assets/integrations/hub/shopify.png'
 import hubTiny from './assets/integrations/hub/tiny.webp'
 import { SITE } from './siteConfig.js'
 import { FAQ } from './faq.js'
+import { tr } from './i18n.js'
 import crew from './assets/crew.webp'
 import lemi from './assets/lemi.webp'
 import maia from './assets/maia.webp'
@@ -102,10 +103,10 @@ export function IntegrationsHub() {
     <section className="ihub panel" id="integracoes" aria-labelledby="integracoes-titulo">
       <div className="wrap">
         <div className="head ihub__head">
-          <span className="eyebrow">Integrações</span>
-          <h2 id="integracoes-titulo" className="h2">Conectado aos canais e sistemas que você já usa.</h2>
+          <span className="eyebrow">{tr('Integrações')}</span>
+          <h2 id="integracoes-titulo" className="h2">{tr('Conectado aos canais e sistemas que você já usa.')}</h2>
           <p className="head__p">
-            WhatsApp, redes sociais, agenda, e-commerce, CRM e ERP trabalhando juntos com os agentes de IA — além de API aberta para conectar o resto da sua operação.
+            {tr('WhatsApp, redes sociais, agenda, e-commerce, CRM e ERP trabalhando juntos com os agentes de IA — além de API aberta para conectar o resto da sua operação.')}
           </p>
         </div>
       </div>
@@ -130,12 +131,12 @@ export function IntegrationsHub() {
                       >
                         <span className={`ihub__icon ${item.square ? 'is-sq' : ''}`}>
                           {item.img ? (
-                            <img src={item.img} alt={isDup ? '' : item.name} loading="lazy" />
+                            <img src={item.img} alt={isDup ? '' : tr(item.name)} loading="lazy" />
                           ) : (
                             item.svg
                           )}
                         </span>
-                        <span>{item.name}</span>
+                        <span>{tr(item.name)}</span>
                       </span>
                     )
                   })}
@@ -157,7 +158,7 @@ export function IntegrationsHub() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Agendar uma demonstração
+          {tr('Agendar uma demonstração')}
         </a>
       </div>
     </section>
@@ -206,21 +207,21 @@ export function Problem() {
     <section className="problem" id="problema" aria-labelledby="problema-titulo">
       <div className="wrap">
         <div className="head head--center" data-reveal>
-          <span className="eyebrow">O problema</span>
-          <h2 id="problema-titulo" className="h2">Todo negócio perde cliente no mesmo lugar: <Lasso>na espera.</Lasso></h2>
+          <span className="eyebrow">{tr('O problema')}</span>
+          <h2 id="problema-titulo" className="h2">{tr('Todo negócio perde cliente no mesmo lugar:')} <Lasso>{tr('na espera.')}</Lasso></h2>
         </div>
 
         <ul className="problem__grid" data-stagger>
           {PAIN_POINTS.map((item) => (
             <li className="problem__card" key={item.icon}>
               <LineIcon name={item.icon} className="problem__icon" />
-              <p>{item.text}</p>
+              <p>{tr(item.text)}</p>
             </li>
           ))}
         </ul>
 
         <p className="problem__punch" data-reveal>
-          <span>Seu time não precisa correr mais.</span> <strong>Precisa de reforço.</strong>
+          <span>{tr('Seu time não precisa correr mais.')}</span> <strong>{tr('Precisa de reforço.')}</strong>
         </p>
       </div>
     </section>
@@ -228,7 +229,7 @@ export function Problem() {
 }
 
 /* ───────────── A virada: o título acende palavra por palavra com a rolagem ───────────── */
-const TURN_TITLE = 'Não é mais um sistema para operar. É o trabalho já feito.'
+const TURN_TITLE = tr('Não é mais um sistema para operar. É o trabalho já feito.')
 
 export function Turn() {
   const title = useRef(null)
@@ -253,7 +254,7 @@ export function Turn() {
           ))}
         </h2>
         <p className="turn__lead" data-reveal>
-          O Lemify cuida da sua agenda, dos seus produtos e dos seus clientes. Responde mensagens, marca horários, faz orçamentos, completa cadastros e chama de volta quem sumiu, sem esperar que alguém da sua equipe comece.
+          {tr('O Lemify cuida da sua agenda, dos seus produtos e dos seus clientes. Responde mensagens, marca horários, faz orçamentos, completa cadastros e chama de volta quem sumiu, sem esperar que alguém da sua equipe comece.')}
         </p>
       </div>
     </section>
@@ -277,23 +278,23 @@ export function Products() {
     <section className="segs" id="segmentos" aria-labelledby="produtos-titulo">
       <div className="wrap">
         <div className="head head--center" data-reveal>
-          <span className="eyebrow">Para quem</span>
-          <h2 id="produtos-titulo" className="h2">Negócios que vivem de atender bem.</h2>
-          <p className="head__p">Em cada segmento, os agentes assumem as tarefas que mais tomam o tempo da sua equipe.</p>
+          <span className="eyebrow">{tr('Para quem')}</span>
+          <h2 id="produtos-titulo" className="h2">{tr('Negócios que vivem de atender bem.')}</h2>
+          <p className="head__p">{tr('Em cada segmento, os agentes assumem as tarefas que mais tomam o tempo da sua equipe.')}</p>
         </div>
 
         <div className="segs__grid">
           {SEGMENTS.map((x) => (
-            <article className="seg" key={x.n} aria-label={x.n} data-reveal>
+            <article className="seg" key={x.n} aria-label={tr(x.n)} data-reveal>
               <div className="seg__copy">
-                <span className="seg__tag"><LineIcon name={x.ic} className="seg__icon" />{x.n}</span>
+                <span className="seg__tag"><LineIcon name={x.ic} className="seg__icon" />{tr(x.n)}</span>
                 <div className="seg__text">
-                  <h3>{x.t}</h3>
-                  <p>{x.d}</p>
+                  <h3>{tr(x.t)}</h3>
+                  <p>{tr(x.d)}</p>
                 </div>
               </div>
               <div className="seg__media">
-                <img src={PHOTOS[x.ic]} alt={x.alt} loading="lazy" />
+                <img src={PHOTOS[x.ic]} alt={tr(x.alt)} loading="lazy" />
               </div>
             </article>
           ))}
@@ -301,7 +302,7 @@ export function Products() {
 
         <div className="segs__cta">
           <a className="btn btn--dark" href={SITE.demo} target="_blank" rel="noopener noreferrer">
-            Agendar demonstração
+            {tr('Agendar demonstração')}
           </a>
         </div>
       </div>
@@ -346,17 +347,17 @@ export function Agents() {
       <div className="wrap agents__grid">
         <div className="agents__stick">
           <LemisMark />
-          <h2 id="agentes-titulo" className="h2">Cada agente com uma função.</h2>
+          <h2 id="agentes-titulo" className="h2">{tr('Cada agente com uma função.')}</h2>
         </div>
         <ul className="agents__list">
           {AGENTS.map((a, k) => (
             <li key={a.n} className={`agent ${k === on ? 'is-on' : ''}`} onMouseEnter={() => setOn(k)} style={{ '--c': a.c, '--badge': a.b }}>
               <div className="agent__row">
-                <img src={a.img} alt={a.alt} className="agent__img" loading="lazy" />
+                <img src={a.img} alt={tr(a.alt)} className="agent__img" loading="lazy" />
                 <div>
                   <h3>{a.n}</h3>
-                  <b>{a.r}</b>
-                  <p>{a.d}</p>
+                  <b>{tr(a.r)}</b>
+                  <p>{tr(a.d)}</p>
                 </div>
               </div>
             </li>
@@ -375,7 +376,7 @@ export function Faq() {
     <section className="faq" id="perguntas" aria-labelledby="faq-titulo">
       <div className="wrap faq__in">
         <div className="faq__head">
-          <h2 id="faq-titulo" className="h2">Perguntas frequentes</h2>
+          <h2 id="faq-titulo" className="h2">{tr('Perguntas frequentes')}</h2>
         </div>
         <div className="faq__list">
           {FAQ.map((f, idx) => (
@@ -393,10 +394,10 @@ export function Faq() {
                   setOpenFaq((cur) => (cur === idx ? null : idx))
                 }}
               >
-                <span>{f.q}</span>
+                <span>{tr(f.q)}</span>
                 <span className="faq__icon" aria-hidden="true" />
               </summary>
-              <p>{f.a}</p>
+              <p>{tr(f.a)}</p>
             </details>
           ))}
         </div>
@@ -411,15 +412,15 @@ export function Contact() {
     <section className="contact panel" id="contato" aria-labelledby="contato-titulo">
       <div className="wrap contact__in">
         <h2 id="contato-titulo" className="display display--light">
-          Coloque os Lemis para trabalhar no seu atendimento.
+          {tr('Coloque os Lemis para trabalhar no seu atendimento.')}
         </h2>
         <div className="contact__cta">
           <a className="btn btn--lime btn--lg" href={SITE.demo} target="_blank" rel="noopener noreferrer">
-            Agendar uma demonstração
+            {tr('Agendar uma demonstração')}
           </a>
         </div>
       </div>
-      <img className="contact__crew" src={crew} alt="Os agentes do Lemify reunidos, em pé, aguardando o contato" loading="lazy" />
+      <img className="contact__crew" src={crew} alt={tr('Os agentes do Lemify reunidos, em pé, aguardando o contato')} loading="lazy" />
     </section>
   )
 }

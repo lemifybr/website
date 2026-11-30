@@ -1,13 +1,17 @@
 // PostHog do site institucional: mesmo projeto do Lemify (app.lemify.com.br), para medir a jornada
 // do visitante até o cadastro. A chave "phc_" é pública por definição (só envia eventos).
-// A biblioteca é carregada depois da página pronta, fora do caminho crítico.
+// A biblioteca é carregada depois da página pronta, fora do caminho crítico, e só para quem aceitou
+// os cookies: sem o "Aceitar", nada é baixado nem enviado.
+import { getConsent } from './consent.js'
+
 const KEY = import.meta.env.VITE_POSTHOG_KEY || 'phc_tTB8AGnT5ZuVJHDrSgEaBLh2ZwAfw9pVECMLo64nytFT'
 const HOST = import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com'
 
 const isLocal = () => ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) || window.location.hostname.endsWith('.local')
 
+// Chamado ao abrir a página (quem já aceitou) e no clique em "Aceitar".
 export function initPostHog() {
-  if (typeof window === 'undefined' || !KEY) return
+  if (typeof window === 'undefined' || !KEY || getConsent() !== 'aceito') return
   // Não suja os dados com acessos de desenvolvimento.
   if (isLocal() && import.meta.env.VITE_POSTHOG_FORCE_LOCAL !== 'true') return
 

@@ -1,8 +1,46 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SITE } from './siteConfig.js'
+import { LANG, LANGUAGES, tr } from './i18n.js'
 
 /* Dobras observadas na home, na ordem da página. "perguntas" não tem item no menu: ali nada fica marcado. */
-const SPY = ['inicio', 'agentes', 'segmentos', 'blog', 'perguntas', 'contato']
+const SPY = ['inicio', 'agentes', 'segmentos', 'integracoes', 'blog', 'perguntas', 'contato']
+
+/* Dropdown de idioma: cada opção recarrega a home já no idioma escolhido. */
+function LangMenu({ className }) {
+  const [open, setOpen] = useState(false)
+  const box = useRef(null)
+  const current = LANGUAGES.find((l) => l.code === LANG)
+
+  // Aberto, fecha ao clicar fora ou apertar Esc
+  useEffect(() => {
+    if (!open) return
+    const outside = (e) => { if (!box.current.contains(e.target)) setOpen(false) }
+    const escape = (e) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [open])
+
+  return (
+    <div className={`lang ${className}`} ref={box}>
+      <button type="button" className="lang__btn" aria-expanded={open} aria-label={`${tr('Idioma')}: ${current.name}`} onClick={() => setOpen(!open)}>
+        {current.label}<i aria-hidden="true" />
+      </button>
+      {open && (
+        <ul className="lang__menu">
+          {LANGUAGES.map((l) => (
+            <li key={l.code}>
+              <a href={`/?lang=${l.code}`} hrefLang={l.locale} lang={l.locale} aria-current={l.code === LANG ? 'true' : undefined}>{l.name}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -41,17 +79,19 @@ export default function Header() {
             <img src="/logo.png" alt="Lemify" width="130" height="30" />
           </a>
 
-          <nav className="nav__links" aria-label="Principal">
-            <a href="/#inicio" aria-current={here('inicio')}>Início</a>
-            <a href="/#agentes" aria-current={here('agentes')}>Agentes de IA</a>
-            <a href="/#segmentos" aria-current={here('segmentos')}>Segmentos</a>
+          <nav className="nav__links" aria-label={tr('Principal')}>
+            <a href="/#inicio" aria-current={here('inicio')}>{tr('Início')}</a>
+            <a href="/#agentes" aria-current={here('agentes')}>{tr('Agentes de IA')}</a>
+            <a href="/#segmentos" aria-current={here('segmentos')}>{tr('Segmentos')}</a>
+            <a href="/#integracoes" aria-current={here('integracoes')}>{tr('Integrações')}</a>
             <a href="/blog" aria-current={pathname === '/blog' || pathname.startsWith('/blog/') ? 'page' : here('blog')}>Blog</a>
-            <a href="/#contato" aria-current={here('contato')}>Contato</a>
+            <a href="/#contato" aria-current={here('contato')}>{tr('Contato')}</a>
           </nav>
 
           <div className="nav__actions">
-            <a className="btn btn--sm btn--outline btn--still" href={SITE.demo} target="_blank" rel="noopener noreferrer">Demonstração</a>
-            <a className="btn btn--sm btn--dark" href={SITE.customerArea}>Login</a>
+            {pathname === '/' && <LangMenu className="lang--bar" />}
+            <a className="btn btn--sm btn--outline btn--still" href={SITE.demo} target="_blank" rel="noopener noreferrer">{tr('Demonstração')}</a>
+            <a className="btn btn--sm btn--dark" href={SITE.customerArea}>{tr('Login')}</a>
             <button type="button" className={`burger ${open ? 'is-open' : ''}`} aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
               <span /><span />
             </button>
@@ -62,11 +102,12 @@ export default function Header() {
       <div data-lenis-prevent className={`drawer ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         {[
           ['Início', '/#inicio'], ['Agentes de IA', '/#agentes'],
-          ['Segmentos', '/#segmentos'], ['Blog', '/blog'], ['Contato', '/#contato'],
-        ].map(([t, h]) => <a key={t} href={h} onClick={close}>{t}</a>)}
+          ['Segmentos', '/#segmentos'], ['Integrações', '/#integracoes'], ['Blog', '/blog'], ['Contato', '/#contato'],
+        ].map(([label, href]) => <a key={href} href={href} onClick={close}>{tr(label)}</a>)}
+        {pathname === '/' && <LangMenu className="lang--drawer" />}
         <div className="drawer__auth">
-          <a className="btn btn--outline-light" href={SITE.demo} target="_blank" rel="noopener noreferrer">Demonstração</a>
-          <a className="btn btn--lime" href={SITE.customerArea}>Login</a>
+          <a className="btn btn--outline-light" href={SITE.demo} target="_blank" rel="noopener noreferrer">{tr('Demonstração')}</a>
+          <a className="btn btn--lime" href={SITE.customerArea}>{tr('Login')}</a>
         </div>
       </div>
     </>

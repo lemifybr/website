@@ -16,6 +16,7 @@ import lgpd from './legal/lgpd.js'
 import LemifyPage from './product/LemifyPage.jsx'
 import ApiPage from './api-page/ApiPage.jsx'
 import { applySeo, SEO } from './seo.js'
+import { tr } from './institutional/i18n.js'
 
 const LEGAL_DOCS = [termos, privacidade, reembolso, termosIa, google, lgpd]
 
@@ -31,7 +32,8 @@ function App() {
       window.location.replace('/lemify#planos')
       return
     }
-    applySeo(known ? SEO[path.startsWith('/blog/') ? '/blog' : path] : SEO['/'], known ? path : '/')
+    const home = { title: tr(SEO['/'].title), description: tr(SEO['/'].description) }
+    applySeo(known ? SEO[path.startsWith('/blog/') ? '/blog' : path] : home, known ? path : '/')
     // Páginas com useSmoothScroll (/, /lemify, /api) já cuidam da âncora; nas demais, rola até o #hash montado.
     if (!window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' })

@@ -4,14 +4,23 @@
 <head>
   <meta charset="UTF-8" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18547869447"></script>
+  <!-- Google tag (gtag.js): só é carregado depois do "Aceitar" no aviso de cookies (ver src/consent.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'AW-18547869447');
+    window.loadGoogleTag = function () {
+      if (window.googleTagLoaded) return;
+      window.googleTagLoaded = true;
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18547869447';
+      document.head.appendChild(tag);
+      gtag('js', new Date());
+      gtag('config', 'AW-18547869447');
+    };
+    try {
+      if (localStorage.getItem('lemify:cookies') === 'aceito') window.loadGoogleTag();
+    } catch (e) { }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -21,7 +30,7 @@
 
   <title>Lemify · Equipe de agentes de IA para atender, agendar e vender no WhatsApp</title>
   <meta name="description"
-    content="O Lemify junta as conversas e os dados da sua empresa e coloca uma equipe de agentes de IA para atender, agendar, vender e organizar. Seu time cuida do que importa." />
+    content="O Lemify conecta seus canais e dados para responder na hora, agendar, montar orçamentos e organizar o funil, com seu time entrando só quando precisa." />
   <link rel="canonical" href="https://lemify.com.br/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#1c403b" />
@@ -41,13 +50,13 @@
   <meta property="og:url" content="https://lemify.com.br/" />
   <meta property="og:title" content="Lemify · Equipe de agentes de IA para atender, agendar e vender no WhatsApp" />
   <meta property="og:description"
-    content="O Lemify junta as conversas e os dados da sua empresa e coloca uma equipe de agentes de IA para atender, agendar, vender e organizar. Seu time cuida do que importa." />
+    content="O Lemify conecta seus canais e dados para responder na hora, agendar, montar orçamentos e organizar o funil, com seu time entrando só quando precisa." />
   <meta property="og:image" content="https://lemify.com.br/og-image.jpg" />
   <meta property="og:image:alt" content="Equipe comercial utilizando agentes de IA no WhatsApp com o Lemify" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lemify · Equipe de agentes de IA para atender, agendar e vender no WhatsApp" />
   <meta name="twitter:description"
-    content="O Lemify junta as conversas e os dados da sua empresa e coloca uma equipe de agentes de IA para atender, agendar, vender e organizar. Seu time cuida do que importa." />
+    content="O Lemify conecta seus canais e dados para responder na hora, agendar, montar orçamentos e organizar o funil, com seu time entrando só quando precisa." />
   <meta name="twitter:image" content="https://lemify.com.br/og-image.jpg" />
 
   <!-- Para buscadores e agentes de IA: resumo em texto simples -->
@@ -140,8 +149,8 @@
     <div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">
       <header><a href="/">Lemify</a></header>
       <main>
-        <h1>Todo o trabalho do seu atendimento, feito por nós.</h1>
-        <p>O Lemify junta as conversas e os dados da sua empresa e coloca uma equipe de agentes de IA para atender, agendar, vender e organizar. Seu time cuida do que importa.</p>
+        <h1>Você foca no seu negócio. Nossos agentes cuidam do atendimento, do agendamento, do orçamento e do CRM.</h1>
+        <p>O Lemify conecta seus canais e dados para responder na hora, agendar, montar orçamentos e organizar o funil, com seu time entrando só quando precisa.</p>
 
         <h2>Todo negócio perde cliente no mesmo lugar: na espera.</h2>
         <p>A mensagem que chega fora do horário. O orçamento que demora. O paciente que esquece a consulta. O cadastro pela metade. O cliente que parou de responder. A fila no horário de pico. O horário que ficou vago na agenda. A decisão tomada sem números. Seu time não precisa correr mais. Precisa de reforço.</p>

@@ -267,6 +267,26 @@ html.lenis:has(.inst) {
   box-shadow: inset 0 0 0 1px var(--line), 0 18px 40px -26px rgba(14, 36, 33, 0.4);
 }
 
+/* Com o menu visível: laterais iguais deixam os itens no centro da página, e não entre o logo e os botões.
+   Em telas apertadas a lateral dos botões cresce o necessário e o menu se desloca em vez de sobrepor. */
+@media (min-width: 1101px) {
+  .nav__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    /* Respiro igual dos dois lados; o recuo extra do logo vai nele mesmo, para não puxar o centro */
+    padding-inline: 9px;
+  }
+
+  .nav__logo {
+    justify-self: start;
+    margin-left: 15px;
+  }
+
+  .nav__actions {
+    justify-self: end;
+  }
+}
+
     .nav__logo img {
       height: 28px;
       width: auto;
@@ -446,6 +466,104 @@ html.lenis:has(.inst) {
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    /* Seletor de idioma (dropdown) */
+    .lang {
+      position: relative;
+    }
+
+    .lang__btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .lang--bar .lang__btn:hover {
+      background: rgba(28, 64, 59, 0.06);
+    }
+
+    .lang__btn i {
+      width: 6px;
+      height: 6px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translate(-1px, -1px);
+      transition: transform 0.2s ease;
+    }
+
+    .lang__btn[aria-expanded="true"] i {
+      transform: rotate(225deg) translate(-1px, -1px);
+    }
+
+    .lang__menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 5;
+      min-width: 150px;
+      margin: 0;
+      padding: 6px;
+      display: grid;
+      gap: 4px;
+      list-style: none;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 0 0 1px var(--line), 0 18px 40px -20px rgba(14, 36, 33, 0.35);
+    }
+
+    .lang__menu a {
+      display: block;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .lang__menu a:hover,
+    .lang__menu a[aria-current] {
+      background: var(--panel);
+      color: var(--ink);
+    }
+
+    /* No celular não cabe no topo: o seletor vai para dentro do menu */
+    .lang--drawer {
+      display: none;
+      align-self: flex-start;
+      flex: none;
+      margin-top: 18px;
+    }
+
+    .lang--drawer .lang__btn {
+      color: #fff;
+      padding: 0;
+    }
+
+    .lang--drawer .lang__menu {
+      position: static;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .lang--bar {
+        display: none;
+      }
+
+      .lang--drawer {
+        display: block;
+      }
     }
 
     .burger {

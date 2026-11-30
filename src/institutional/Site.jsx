@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import './site.css'
 import './home.css'
+import { tr } from './i18n.js'
 import { useScrollMotion, useSmoothScroll, ScrollTrigger } from './motion.jsx'
 import Header from './Header.jsx'
 import Hero from './Hero.jsx'
@@ -20,7 +21,7 @@ export default function Site() {
 
   return (
     <div className="inst home" ref={root}>
-      <a className="skip" href="#conteudo">Ir para o conteúdo</a>
+      <a className="skip" href="#conteudo">{tr('Ir para o conteúdo')}</a>
       <Header />
       <main id="conteudo">
         <Hero />

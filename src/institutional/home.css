@@ -86,6 +86,86 @@
   margin-top: 12px;
 }
 
+/* Efeito de digitação (Typewriter.jsx). O cursor não ocupa largura, para não mudar a quebra de linha. */
+.caret {
+  position: relative;
+}
+
+.caret::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: -0.05em;
+  width: 2px;
+  height: 1.15em;
+  background: var(--brand);
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+/* Terminou de digitar: pisca mais um pouco e some */
+.caret.is-done::after {
+  animation: caret-blink 1s steps(1) 2, caret-out 0s 2s forwards;
+}
+
+.caret__rest {
+  visibility: hidden;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes caret-out {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Cursor no lugar do ponto final do título; a última palavra e ele não se separam na quebra de linha */
+.title-end {
+  white-space: nowrap;
+}
+
+.title-cursor {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.72em;
+  margin-left: 0.08em;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+/* Final do título que se alterna (Rotator.jsx): as frases ocupam a mesma célula, numa linha própria */
+.rotator {
+  display: grid;
+  justify-items: center;
+}
+
+.rotator > :not(.sr) {
+  grid-area: 1 / 1;
+}
+
+.rotator__ghost {
+  visibility: hidden;
+  padding-right: 0.16em;
+}
+
+.rotator__ghost::before {
+  content: attr(data-text);
+}
+
+/* O cursor pisca também com "reduzir movimento": não desloca nada na tela */
+@media (prefers-reduced-motion: reduce) {
+
+  .inst .title-cursor,
+  .inst .caret:not(.is-done)::after {
+    animation-duration: 1s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
 /* ───── O problema ───── */
 .problem {
   padding: clamp(80px, 9vw, 130px) 0;
@@ -211,7 +291,9 @@
 
 /* ───── Agentes: painel fixo à esquerda, cor de fundo acompanha o agente em foco ───── */
 .agents {
-  margin-top: clamp(8px, 1.4vw, 20px);
+  /* Mesmas margens e cantos dos painéis (.panel), para as bordas se alinharem */
+  margin: clamp(8px, 1.4vw, 20px) clamp(8px, 1.4vw, 20px) 0;
+  border-radius: clamp(24px, 3vw, 40px);
   padding: 120px 0;
   background: var(--ac, var(--lime));
   transition: background 0.8s var(--ease);

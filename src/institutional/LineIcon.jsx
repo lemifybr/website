@@ -61,6 +61,19 @@ const DRAWINGS = {
     </>
   ),
 
+  /* Aviso de cookies */
+  // biscoito com espessura, uma mordida e gotas de chocolate
+  biscoito: (
+    <>
+      <path d="M25.400 7.600a4.200 4.200 0 0 0 3.600 6.400 4.200 4.200 0 0 0 4.600 5 4 4 0 0 0 4.100 2.050A17 17 0 1 1 25.400 7.600z" />
+      <path d="M25.400 7.600c1.700-.5 3.400-.5 5 0M37.700 21.050c1.700.6 3.400.7 5 .4.200.8.300 1.650.3 2.550a17 17 0 0 1-17 17h-5" />
+      <circle cx="15" cy="17.500" r="2.400" />
+      <circle cx="16.500" cy="31" r="3" />
+      <circle cx="28" cy="28.500" r="2.200" />
+      <circle cx="22" cy="22.500" r="1.100" />
+    </>
+  ),
+
   /* Segmentos */
   // cruz com volume
   clinicas: (

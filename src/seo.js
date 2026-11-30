@@ -13,7 +13,7 @@ export const SITE_URL = 'https://lemify.com.br'
 export const SEO = {
   '/': {
     title: 'Lemify · Equipe de agentes de IA para atender, agendar e vender no WhatsApp',
-    description: 'O Lemify junta as conversas e os dados da sua empresa e coloca uma equipe de agentes de IA para atender, agendar, vender e organizar. Seu time cuida do que importa.',
+    description: 'O Lemify conecta seus canais e dados para responder na hora, agendar, montar orçamentos e organizar o funil, com seu time entrando só quando precisa.',
   },
   ...Object.fromEntries(LEGAL.map((d) => [d.path, { title: d.title, description: d.description }])),
   '/blog': {

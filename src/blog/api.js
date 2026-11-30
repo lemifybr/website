@@ -1,4 +1,6 @@
 // Cliente do blog: fala com as funções do próprio site (/api/blog), nunca direto com o backend.
+import { LOCALE } from '../institutional/i18n.js'
+
 export async function fetchPosts({ page = 1, category = '', limit = 0 } = {}) {
   const qs = new URLSearchParams({ page: String(page) })
   if (limit) qs.set('limit', String(limit))
@@ -16,4 +18,4 @@ export async function fetchPost(slug) {
 }
 
 export const formatDate = (iso) =>
-  iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }) : ''
+  iso ? new Date(iso).toLocaleDateString(LOCALE, { day: '2-digit', month: 'long', year: 'numeric' }) : ''
