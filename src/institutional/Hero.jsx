@@ -14,7 +14,7 @@ export default function Hero() {
 
       <div className="wrap hero__copy">
         <h1 className="display">
-          {tr('Você foca no seu negócio. Nossos agentes cuidam')}{' '}
+          {tr('Você foca no seu negócio, nossos agentes cuidam')}{' '}
           <Rotator phrases={CARE} />
         </h1>
         <p className="hero__lead">

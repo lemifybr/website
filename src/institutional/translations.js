@@ -15,7 +15,7 @@ export const TRANSLATIONS = [
   ['Login', 'Log in', 'Ingresar'],
 
   /* Hero */
-  ['Você foca no seu negócio. Nossos agentes cuidam', 'You focus on your business. Our agents take care', 'Tú te enfocas en tu negocio. Nuestros agentes se encargan'],
+  ['Você foca no seu negócio, nossos agentes cuidam', 'You focus on your business. Our agents take care', 'Tú te enfocas en tu negocio, nuestros agentes se encargan'],
   ['do atendimento', 'of customer service', 'de la atención'],
   ['do CRM', 'of your CRM', 'del CRM'],
   ['do agendamento', 'of your bookings', 'de la agenda'],
