@@ -4,8 +4,8 @@ import Rotator from './Rotator.jsx'
 import { SITE } from './siteConfig.js'
 import { tr } from './i18n.js'
 
-/* Do que os agentes cuidam: o título passa por estas opções, nesta ordem, e para no CRM */
-const CARE = [tr('do atendimento'), tr('do agendamento'), tr('do orçamento'), tr('do CRM')]
+/* Do que os agentes cuidam: o título passa por estas opções, nesta ordem, e para em "de tudo" */
+const CARE = [tr('do atendimento'), tr('do agendamento'), tr('do orçamento'), tr('do CRM'), tr('de tudo')]
 
 export default function Hero() {
   return (

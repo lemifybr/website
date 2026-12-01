@@ -18,6 +18,7 @@ export const TRANSLATIONS = [
   ['Você foca no seu negócio, nossos agentes cuidam', 'You focus on your business. Our agents take care', 'Tú te enfocas en tu negocio, nuestros agentes se encargan'],
   ['do atendimento', 'of customer service', 'de la atención'],
   ['do CRM', 'of your CRM', 'del CRM'],
+  ['de tudo', 'of everything', 'de todo'],
   ['do agendamento', 'of your bookings', 'de la agenda'],
   ['do orçamento', 'of your quotes', 'de las cotizaciones'],
   ['O Lemify conecta seus canais e dados para responder na hora, agendar, montar orçamentos e organizar o funil, com seu time entrando só quando precisa.', 'Lemify connects your channels and data to reply right away, book appointments, build quotes and keep your pipeline organized, with your team stepping in only when needed.', 'Lemify conecta tus canales y datos para responder al instante, agendar citas, armar cotizaciones y organizar tu embudo de ventas, con tu equipo interviniendo solo cuando hace falta.'],
