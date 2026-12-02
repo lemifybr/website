@@ -119,8 +119,8 @@ export const AI_AGENTS_SECTION = {
       gradient: 'linear-gradient(125deg, #d8fe6a 0%, #e9ffa3 100%)',
     },
     {
-      id: 'maia',
-      name: 'Maia',
+      id: 'Sofia',
+      name: 'Sofia',
       role: 'Agendamento',
       task: 'Marca horários sem ninguém no telefone',
       description:

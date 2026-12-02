@@ -11,7 +11,7 @@ export default {
     {
       title: '1. O que são os Agentes de IA',
       blocks: [
-        'Os Agentes de IA são assistentes virtuais da plataforma, como Lemi (atendimento), Maia (agendamento), Theo (vendas), Otto (cadastro), Nico (retorno) e Íris (relatórios). Eles podem responder mensagens, qualificar contatos, preencher dados no CRM, sugerir ou criar agendamentos e orçamentos, retomar conversas e gerar resumos e relatórios, de acordo com as instruções e a base de conhecimento configuradas pelo cliente.',
+        'Os Agentes de IA são assistentes virtuais da plataforma, como Lemi (atendimento), Sofia (agendamento), Theo (vendas), Otto (cadastro), Nico (retorno) e Íris (relatórios). Eles podem responder mensagens, qualificar contatos, preencher dados no CRM, sugerir ou criar agendamentos e orçamentos, retomar conversas e gerar resumos e relatórios, de acordo com as instruções e a base de conhecimento configuradas pelo cliente.',
         'Esses recursos usam modelos de linguagem e serviços de terceiros, e podem incluir transcrição de áudio e busca em documentos do cliente (base de conhecimento).',
       ],
     },

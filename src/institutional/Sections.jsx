@@ -19,7 +19,7 @@ import { FAQ } from './faq.js'
 import { tr } from './i18n.js'
 import crew from './assets/crew.webp'
 import lemi from './assets/lemi.webp'
-import maia from './assets/maia.webp'
+import Sofia from './assets/Sofia.webp'
 import theo from './assets/theo.webp'
 import otto from './assets/otto.webp'
 import nico from './assets/nico.webp'
@@ -313,7 +313,7 @@ export function Products() {
 /* ───────────── Agentes: painel sticky troca com o scroll ───────────── */
 const AGENTS = [
   { n: 'Lemi', r: 'Atendimento', d: 'Atende na hora, em todos os canais.', img: lemi, alt: 'Lemi, mascote amarelo de moletom verde, acenando', c: '#d8fe6a', b: '#f0ff8d' },
-  { n: 'Maia', r: 'Agendamento', d: 'Agenda, confirma e remarca.', img: maia, alt: 'Maia, mascote azul de laço lima, piscando', c: '#bcd8ff', b: '#89AFE0' },
+  { n: 'Sofia', r: 'Agendamento', d: 'Agenda, confirma e remarca.', img: Sofia, alt: 'Sofia, mascote azul de laço lima, piscando', c: '#bcd8ff', b: '#89AFE0' },
   { n: 'Theo', r: 'Vendas', d: 'Cuida das vendas e do funil.', img: theo, alt: 'Theo, mascote verde-sálvia de gravata', c: '#c9dbb8', b: '#8FA883' },
   { n: 'Otto', r: 'Enriquecimento', d: 'Completa o cadastro de cada cliente.', img: otto, alt: 'Otto, mascote rosa com as mãos no rosto', c: '#ffc9d6', b: '#F9A2AA' },
   { n: 'Nico', r: 'Orçamentos', d: 'Monta orçamentos na hora, direto na conversa.', img: nico, alt: 'Nico, mascote laranja de jaqueta verde, sorrindo', c: '#ffcfa8', b: '#F5A35C' },

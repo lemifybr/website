@@ -109,7 +109,7 @@ export const MODULES = [
     group: 'Operação',
     summary: 'Agendamentos, horários livres e videoconferência.',
     description:
-      'A Agenda reúne os compromissos da empresa. Os agendamentos podem ser criados pela equipe, pelos Agentes de IA (como a Maia) ou pela API, com verificação de conflito de horário e geração de link de Google Meet.',
+      'A Agenda reúne os compromissos da empresa. Os agendamentos podem ser criados pela equipe, pelos Agentes de IA (como a Sofia) ou pela API, com verificação de conflito de horário e geração de link de Google Meet.',
     features: [
       'Agendamentos por profissional e por filial.',
       'Consulta de horários disponíveis e verificação de conflitos.',
@@ -165,12 +165,12 @@ export const MODULES = [
     id: 'agentes-ia',
     title: 'Agentes de IA',
     group: 'Automação',
-    summary: 'Lemi, Maia, Theo, Otto, Nico e Íris trabalhando com a sua equipe.',
+    summary: 'Lemi, Sofia, Theo, Otto, Nico e Íris trabalhando com a sua equipe.',
     description:
       'Os Agentes de IA atendem, qualificam, agendam, preenchem cadastros, retomam conversas e geram relatórios, cada um com sua função. Eles usam a base de conhecimento e as instruções definidas pela empresa e podem passar a conversa para uma pessoa a qualquer momento.',
     features: [
       'Lemi: agente principal, atende na hora em todos os canais.',
-      'Maia (agendamento), Theo (vendas), Otto (cadastro), Nico (retorno) e Íris (relatórios).',
+      'Sofia (agendamento), Theo (vendas), Otto (cadastro), Nico (retorno) e Íris (relatórios).',
       'Base de conhecimento com os documentos da empresa.',
       'Créditos de IA por plano, com recarga avulsa.',
       'Supervisão humana e transferência para a equipe.',

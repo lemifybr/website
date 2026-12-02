@@ -9,7 +9,7 @@ export const FAQ = [
   },
   {
     q: 'Quais são os agentes de IA?',
-    a: 'São seis agentes, cada um com uma função: Lemi atende em todos os canais, Maia cuida da agenda, Theo das vendas e do funil, Otto enriquece e completa cadastros, Nico monta orçamentos na hora e Íris transforma conversas em números para decidir.',
+    a: 'São seis agentes, cada um com uma função: Lemi atende em todos os canais, Sofia cuida da agenda, Theo das vendas e do funil, Otto enriquece e completa cadastros, Nico monta orçamentos na hora e Íris transforma conversas em números para decidir.',
   },
   {
     q: 'Ele se integra aos sistemas que eu já uso?',

@@ -29,7 +29,7 @@ export default {
       title: '3. Como a integração funciona',
       blocks: [
         'A conexão é configurada pelo próprio cliente, na área de Configurações da plataforma, fornecendo as credenciais de uma conta de serviço do Google (service account) e o identificador da agenda. A conta de serviço só acessa as agendas que o cliente compartilhar com ela (ou, em ambientes Google Workspace, as agendas para as quais o administrador do cliente conceder delegação de domínio, a seu critério).',
-        'Quando o cliente ou os Agentes de IA (como a Maia, de agendamento) precisam agendar, remarcar ou cancelar um compromisso, a plataforma usa essa credencial para falar com a API do Google Calendar em nome do cliente.',
+        'Quando o cliente ou os Agentes de IA (como a Sofia, de agendamento) precisam agendar, remarcar ou cancelar um compromisso, a plataforma usa essa credencial para falar com a API do Google Calendar em nome do cliente.',
       ],
     },
     {

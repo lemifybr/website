@@ -17,7 +17,7 @@ export default {
           '"Contatos": as pessoas que se comunicam com o Cliente por meio da Plataforma (leads, clientes finais, pacientes, fornecedores etc.).',
           '"Conteúdo do Cliente": todos os dados, mensagens, arquivos, áudios, bases de conhecimento, configurações e instruções inseridos, sincronizados ou gerados na conta do Cliente.',
           '"Canais": os meios de comunicação conectados à Plataforma, como WhatsApp, Instagram, Facebook Messenger, e-mail e chat do site.',
-          '"Agentes de IA": os recursos de inteligência artificial da Plataforma (como Lemi, Maia, Theo, Otto, Nico e Íris), regidos também pelos Termos de IA.',
+          '"Agentes de IA": os recursos de inteligência artificial da Plataforma (como Lemi, Sofia, Theo, Otto, Nico e Íris), regidos também pelos Termos de IA.',
           '"Integrações": conexões com serviços de terceiros, como Google, Meta, marketplaces, ERPs, gateways de pagamento e provedores de IA.',
         ] },
       ],
@@ -116,7 +116,7 @@ export default {
     {
       title: '12. Propriedade intelectual',
       blocks: [
-        'A Plataforma, o software, as marcas Lemify, Lemi, Maia, Theo, Otto, Nico e Íris, o design, os textos e os personagens são de propriedade do Lemify ou de seus licenciantes. Estes Termos concedem ao Cliente apenas uma licença limitada, revogável, não exclusiva e intransferível de uso da Plataforma durante a vigência do contrato.',
+        'A Plataforma, o software, as marcas Lemify, Lemi, Sofia, Theo, Otto, Nico e Íris, o design, os textos e os personagens são de propriedade do Lemify ou de seus licenciantes. Estes Termos concedem ao Cliente apenas uma licença limitada, revogável, não exclusiva e intransferível de uso da Plataforma durante a vigência do contrato.',
         'O Conteúdo do Cliente continua pertencendo ao Cliente. O Cliente concede à Lemify licença para hospedar, processar, copiar e exibir esse conteúdo na medida necessária para prestar o serviço, inclusive por meio de operadores e provedores de IA.',
         'Sugestões e feedbacks enviados podem ser usados pelo Lemify sem obrigação de pagamento ou atribuição.',
       ],
