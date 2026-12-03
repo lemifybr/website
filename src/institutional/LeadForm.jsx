@@ -5,7 +5,7 @@ import { SITE } from './siteConfig.js'
 const TEAM_OPTIONS = ['1', '2 a 4', '5 a 15', 'Mais de 15']
 const TIMELINE_OPTIONS = ['Agora', 'Este mês', 'Próximo mês', 'Sem prazo definido']
 
-const TURNSTILE_SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim()
+const TURNSTILE_SITE_KEY = (import.meta.env.TURNSTILE_SITE_KEY || '').trim()
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
 
 let turnstileLoader = null
