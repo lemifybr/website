@@ -3,6 +3,7 @@ import { siWhatsapp, siInstagram, siMeta, siMessenger, siTelegram, siTiktok } fr
 import { gsap } from './motion.jsx'
 import LemisMark from './LemisMark.jsx'
 import LineIcon from './LineIcon.jsx'
+import LeadForm from './LeadForm.jsx'
 import hubBling from './assets/integrations/hub/bling.png'
 import hubContaAzul from './assets/integrations/hub/conta-azul.png'
 import hubEmail from './assets/integrations/hub/email.png'
@@ -19,7 +20,7 @@ import { FAQ } from './faq.js'
 import { tr } from './i18n.js'
 import crew from './assets/crew.webp'
 import lemi from './assets/lemi.webp'
-import Sofia from './assets/Sofia.webp'
+import sofia from './assets/sofia.webp'
 import theo from './assets/theo.webp'
 import otto from './assets/otto.webp'
 import nico from './assets/nico.webp'
@@ -232,6 +233,7 @@ export function Problem() {
 const TURN_TITLE = tr('Não é mais um sistema para operar. É o trabalho já feito.')
 
 export function Turn() {
+  const section = useRef(null)
   const title = useRef(null)
 
   useEffect(() => {
@@ -239,23 +241,31 @@ export function Turn() {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo(title.current.children, { opacity: 0.16 }, {
         opacity: 1, ease: 'none', stagger: 0.5,
-        scrollTrigger: { trigger: title.current, start: 'top 82%', end: 'bottom 48%', scrub: true },
+        scrollTrigger: {
+          trigger: section.current,
+          start: 'top 60%',
+          end: 'bottom 108%',
+          scrub: 0.35,
+          invalidateOnRefresh: true,
+        },
       })
     })
     return () => mm.revert()
   }, [])
 
   return (
-    <section className="turn panel" id="virada" aria-labelledby="virada-titulo">
-      <div className="wrap turn__in">
-        <h2 id="virada-titulo" className="turn__title" ref={title} aria-label={TURN_TITLE}>
-          {TURN_TITLE.split(' ').map((word, i) => (
-            <Fragment key={i}><span aria-hidden="true">{word}</span>{' '}</Fragment>
-          ))}
-        </h2>
-        <p className="turn__lead" data-reveal>
-          {tr('O Lemify cuida da sua agenda, dos seus produtos e dos seus clientes. Responde mensagens, marca horários, faz orçamentos, completa cadastros e chama de volta quem sumiu, sem esperar que alguém da sua equipe comece.')}
-        </p>
+    <section className="turn panel" id="virada" ref={section} aria-labelledby="virada-titulo">
+      <div className="turn__sticky">
+        <div className="wrap turn__in">
+          <h2 id="virada-titulo" className="turn__title" ref={title} aria-label={TURN_TITLE}>
+            {TURN_TITLE.split(' ').map((word, i) => (
+              <Fragment key={i}><span aria-hidden="true">{word}</span>{' '}</Fragment>
+            ))}
+          </h2>
+          <p className="turn__lead" data-reveal>
+            {tr('O Lemify cuida da sua agenda, dos seus produtos e dos seus clientes. Responde mensagens, marca horários, faz orçamentos, completa cadastros e chama de volta quem sumiu, sem esperar que alguém da sua equipe comece.')}
+          </p>
+        </div>
       </div>
     </section>
   )
@@ -313,7 +323,7 @@ export function Products() {
 /* ───────────── Agentes: painel sticky troca com o scroll ───────────── */
 const AGENTS = [
   { n: 'Lemi', r: 'Atendimento', d: 'Atende na hora, em todos os canais.', img: lemi, alt: 'Lemi, mascote amarelo de moletom verde, acenando', c: '#d8fe6a', b: '#f0ff8d' },
-  { n: 'Sofia', r: 'Agendamento', d: 'Agenda, confirma e remarca.', img: Sofia, alt: 'Sofia, mascote azul de laço lima, piscando', c: '#bcd8ff', b: '#89AFE0' },
+  { n: 'Sofia', r: 'Agendamento', d: 'Agenda, confirma e remarca.', img: sofia, alt: 'Sofia, mascote azul de laço lima, piscando', c: '#bcd8ff', b: '#89AFE0' },
   { n: 'Theo', r: 'Vendas', d: 'Cuida das vendas e do funil.', img: theo, alt: 'Theo, mascote verde-sálvia de gravata', c: '#c9dbb8', b: '#8FA883' },
   { n: 'Otto', r: 'Enriquecimento', d: 'Completa o cadastro de cada cliente.', img: otto, alt: 'Otto, mascote rosa com as mãos no rosto', c: '#ffc9d6', b: '#F9A2AA' },
   { n: 'Nico', r: 'Orçamentos', d: 'Monta orçamentos na hora, direto na conversa.', img: nico, alt: 'Nico, mascote laranja de jaqueta verde, sorrindo', c: '#ffcfa8', b: '#F5A35C' },
@@ -410,17 +420,20 @@ export function Faq() {
 export function Contact() {
   return (
     <section className="contact panel" id="contato" aria-labelledby="contato-titulo">
-      <div className="wrap contact__in">
-        <h2 id="contato-titulo" className="display display--light">
-          {tr('Coloque os Lemis para trabalhar no seu atendimento.')}
-        </h2>
-        <div className="contact__cta">
-          <a className="btn btn--lime btn--lg" href={SITE.demo} target="_blank" rel="noopener noreferrer">
-            {tr('Agendar uma demonstração')}
-          </a>
+      <div className="wrap contact__grid">
+        <div className="contact__copy">
+          <div className="contact__head">
+            <h2 id="contato-titulo" className="display display--light">
+              {tr('Coloque os Lemis para trabalhar no seu atendimento.')}
+            </h2>
+            <p className="contact__lead">
+              {tr('Um especialista chama você no WhatsApp para marcar a demonstração.')}
+            </p>
+          </div>
+          <img className="contact__crew" src={crew} alt={tr('Os agentes do Lemify reunidos, em pé, aguardando o contato')} loading="lazy" />
         </div>
+        <LeadForm />
       </div>
-      <img className="contact__crew" src={crew} alt={tr('Os agentes do Lemify reunidos, em pé, aguardando o contato')} loading="lazy" />
     </section>
   )
 }

@@ -4,9 +4,9 @@
 import { TRANSLATIONS } from './translations.js'
 
 export const LANGUAGES = [
-  { code: 'pt', label: 'PT', name: 'Português', locale: 'pt-BR' },
-  { code: 'en', label: 'EN', name: 'English', locale: 'en-US' },
-  { code: 'es', label: 'ES', name: 'Español', locale: 'es-419' },
+  { code: 'pt', name: 'Português', locale: 'pt-BR' },
+  { code: 'en', name: 'English', locale: 'en-US' },
+  { code: 'es', name: 'Español', locale: 'es-419' },
 ]
 
 const STORE = 'lemify:lang'

@@ -1,22 +1,24 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 
 import Site from './institutional/Site.jsx'
-import BlingManual from './components/Terms/BlingManual.jsx'
-import LegalPage from './legal/LegalPage.jsx'
-import DocsPage from './docs/DocsPage.jsx'
-import ApiDocsPage from './docs/ApiDocsPage.jsx'
-import BlogList from './blog/BlogList.jsx'
-import BlogPost from './blog/BlogPost.jsx'
 import termos from './legal/termos.js'
 import privacidade from './legal/privacidade.js'
 import reembolso from './legal/reembolso.js'
 import termosIa from './legal/termosIa.js'
 import google from './legal/google.js'
 import lgpd from './legal/lgpd.js'
-import LemifyPage from './product/LemifyPage.jsx'
-import ApiPage from './api-page/ApiPage.jsx'
 import { applySeo, SEO } from './seo.js'
 import { tr } from './institutional/i18n.js'
+
+// Só a home vai no pacote inicial; as demais páginas são baixadas quando a rota é aberta
+const BlingManual = lazy(() => import('./components/Terms/BlingManual.jsx'))
+const LegalPage = lazy(() => import('./legal/LegalPage.jsx'))
+const DocsPage = lazy(() => import('./docs/DocsPage.jsx'))
+const ApiDocsPage = lazy(() => import('./docs/ApiDocsPage.jsx'))
+const BlogList = lazy(() => import('./blog/BlogList.jsx'))
+const BlogPost = lazy(() => import('./blog/BlogPost.jsx'))
+const LemifyPage = lazy(() => import('./product/LemifyPage.jsx'))
+const ApiPage = lazy(() => import('./api-page/ApiPage.jsx'))
 
 const LEGAL_DOCS = [termos, privacidade, reembolso, termosIa, google, lgpd]
 
@@ -53,15 +55,20 @@ function App() {
     return () => cancelAnimationFrame(raf)
   }, [isLegacyPlans, known, path])
 
-  if (doc) return <LegalPage doc={doc} />
-  if (path === '/manual/bling') return <BlingManual />
-  if (path === '/docs') return <DocsPage />
-  if (path === '/docs/api') return <ApiDocsPage />
-  if (path === '/lemify' || isLegacyPlans) return <LemifyPage />
-  if (path === '/api') return <ApiPage />
-  if (path === '/blog') return <BlogList />
-  if (post) return <BlogPost slug={decodeURIComponent(post[1])} />
-  return <Site />
+  const page = (() => {
+    if (doc) return <LegalPage doc={doc} />
+    if (path === '/manual/bling') return <BlingManual />
+    if (path === '/docs') return <DocsPage />
+    if (path === '/docs/api') return <ApiDocsPage />
+    if (path === '/lemify' || isLegacyPlans) return <LemifyPage />
+    if (path === '/api') return <ApiPage />
+    if (path === '/blog') return <BlogList />
+    if (post) return <BlogPost slug={decodeURIComponent(post[1])} />
+    return null
+  })()
+
+  if (!page) return <Site />
+  return <Suspense fallback={null}>{page}</Suspense>
 }
 
 export default App

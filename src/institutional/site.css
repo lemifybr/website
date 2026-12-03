@@ -476,7 +476,7 @@ html.lenis:has(.inst) {
     .lang__btn {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       height: 42px;
       padding: 0 10px;
       border: 0;
@@ -488,6 +488,14 @@ html.lenis:has(.inst) {
       font-weight: 600;
       cursor: pointer;
       transition: background-color 0.15s ease;
+    }
+
+    .lang__flag {
+      width: 24px;
+      height: 24px;
+      flex: none;
+      object-fit: contain;
+      filter: grayscale(1);
     }
 
     .lang--bar .lang__btn:hover {
@@ -524,12 +532,19 @@ html.lenis:has(.inst) {
     }
 
     .lang__menu a {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       padding: 9px 12px;
       border-radius: 8px;
       font-size: 14px;
       color: var(--muted);
       white-space: nowrap;
+    }
+
+    .lang__menu .lang__flag {
+      width: 20px;
+      height: 20px;
     }
 
     .lang__menu a:hover,

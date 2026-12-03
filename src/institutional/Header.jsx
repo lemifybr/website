@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { SITE } from './siteConfig.js'
 import { LANG, LANGUAGES, tr } from './i18n.js'
+import flagPt from './assets/flags/pt.png'
+import flagEn from './assets/flags/en.png'
+import flagEs from './assets/flags/es.png'
+
+const FLAGS = { pt: flagPt, en: flagEn, es: flagEs }
 
 /* Dobras observadas na home, na ordem da página. "perguntas" não tem item no menu: ali nada fica marcado. */
 const SPY = ['inicio', 'agentes', 'segmentos', 'integracoes', 'blog', 'perguntas', 'contato']
@@ -27,13 +32,17 @@ function LangMenu({ className }) {
   return (
     <div className={`lang ${className}`} ref={box}>
       <button type="button" className="lang__btn" aria-expanded={open} aria-label={`${tr('Idioma')}: ${current.name}`} onClick={() => setOpen(!open)}>
-        {current.label}<i aria-hidden="true" />
+        <img className="lang__flag" src={FLAGS[current.code]} alt="" aria-hidden="true" width="24" height="24" />
+        <i aria-hidden="true" />
       </button>
       {open && (
         <ul className="lang__menu">
           {LANGUAGES.map((l) => (
             <li key={l.code}>
-              <a href={`/?lang=${l.code}`} hrefLang={l.locale} lang={l.locale} aria-current={l.code === LANG ? 'true' : undefined}>{l.name}</a>
+              <a href={`/?lang=${l.code}`} hrefLang={l.locale} lang={l.locale} aria-current={l.code === LANG ? 'true' : undefined}>
+                <img className="lang__flag" src={FLAGS[l.code]} alt="" aria-hidden="true" width="20" height="20" />
+                {l.name}
+              </a>
             </li>
           ))}
         </ul>

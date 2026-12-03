@@ -1,21 +1,41 @@
 import { useEffect, useRef } from 'react'
 
-/* Campo de pontos do hero: um anel de traços que acompanha o mouse. */
-const STOPS = [[93, 128, 114], [112, 148, 130], [149, 184, 128], [196, 222, 135], [149, 184, 128], [112, 148, 130]]
-const COLORS = Array.from({ length: 24 }, (_, i) => {
-  const p = (i / 24) * STOPS.length
-  const from = STOPS[Math.floor(p)]
-  const to = STOPS[(Math.floor(p) + 1) % STOPS.length]
-  return `rgb(${from.map((v, k) => Math.round(v + (to[k] - v) * (p % 1))).join(',')})`
-})
-// Intensidade em degraus, para desenhar os traços de mesma cor e força de uma vez só
-const LEVELS = [
-  { alpha: 0.2, width: 1.4 },
-  { alpha: 0.36, width: 1.9 },
-  { alpha: 0.54, width: 2.4 },
-  { alpha: 0.72, width: 2.9 },
+/* Escamas sutis no fundo do hero: malha sobreposta com contraste leve que reage suavemente ao mouse. */
+const R = 38
+const LAM = 0.58
+const STEP_X = R * 2
+const STEP_Y = R * LAM
+
+// Ângulos exatos de encontro entre uma escama e as duas escamas da fileira de cima
+const THETA0 = Math.acos(Math.hypot(1, LAM) / 2) - Math.atan(LAM)
+const THETA1 = Math.PI - THETA0
+const IX = R * Math.cos(THETA0)
+const IY = R * Math.sin(THETA0)
+const UR_START = Math.atan2(IY + STEP_Y, IX - R)
+const UL_END = Math.PI - UR_START
+
+function buildScalePath() {
+  const p = new Path2D()
+  p.arc(0, 0, R, THETA0, THETA1, false)
+  p.arc(-R, -STEP_Y, R, UL_END, 0, true)
+  p.arc(R, -STEP_Y, R, Math.PI, UR_START, true)
+  p.closePath()
+  return p
+}
+
+function buildRimPath() {
+  const p = new Path2D()
+  p.arc(0, 0, R, THETA0, THETA1, false)
+  return p
+}
+
+// Degraus leves de brilho na onda que acompanha o cursor (contraste bem suave)
+const SHIMMER = [
+  { fill: 'rgba(94, 157, 118, 0.022)', stroke: 'rgba(28, 64, 59, 0.032)' },
+  { fill: 'rgba(130, 182, 116, 0.038)', stroke: 'rgba(28, 64, 59, 0.052)' },
+  { fill: 'rgba(176, 214, 108, 0.056)', stroke: 'rgba(28, 64, 59, 0.072)' },
+  { fill: 'rgba(206, 240, 106, 0.074)', stroke: 'rgba(28, 64, 59, 0.092)' },
 ]
-const GAP = 24
 
 export default function Particles() {
   const ref = useRef(null)
@@ -24,12 +44,17 @@ export default function Particles() {
     const canvas = ref.current
     const host = canvas.parentElement
     const ctx = canvas.getContext('2d')
-    // Com "reduzir movimento" o anel segue o mouse, mas ondula bem mais devagar
-    const pace = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.35 : 1
+    const base = document.createElement('canvas')
+    const bctx = base.getContext('2d')
+    const scalePath = buildScalePath()
+    const rimPath = buildRimPath()
+
+    // Com "reduzir movimento" a onda continua suave, mas bem mais lenta
+    const pace = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.25 : 1
     const center = { x: 0, y: 0 }
     let width = 0
     let height = 0
-    let dots = []
+    let scales = []
     let pointer = null
     let frame = 0
 
@@ -37,77 +62,77 @@ export default function Particles() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       width = host.clientWidth
       height = host.clientHeight
-      canvas.width = width * dpr
-      canvas.height = height * dpr
+      canvas.width = base.width = width * dpr
+      canvas.height = base.height = height * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      dots = []
-      for (let y = GAP / 2; y < height; y += GAP) {
-        for (let x = GAP / 2; x < width; x += GAP) {
-          dots.push({
-            x: x + (Math.random() - 0.5) * GAP * 0.8,
-            y: y + (Math.random() - 0.5) * GAP * 0.8,
-            phase: Math.random() * Math.PI * 2,
-          })
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+      scales = []
+      const rows = Math.ceil(height / STEP_Y) + 2
+      const cols = Math.ceil(width / STEP_X) + 2
+
+      // Desenha a malha base de escamas uma única vez no canvas auxiliar (contraste bem leve)
+      bctx.clearRect(0, 0, width, height)
+      const grad = bctx.createLinearGradient(0, -STEP_Y, 0, R)
+      grad.addColorStop(0, 'rgba(28, 64, 59, 0)')
+      grad.addColorStop(1, 'rgba(28, 64, 59, 0.026)')
+      bctx.fillStyle = grad
+      bctx.strokeStyle = 'rgba(28, 64, 59, 0.055)'
+      bctx.lineWidth = 1
+
+      for (let row = -1; row <= rows; row++) {
+        const offsetX = row % 2 !== 0 ? R : 0
+        const y = row * STEP_Y
+        for (let col = -1; col <= cols; col++) {
+          const x = col * STEP_X + offsetX
+          scales.push({ x, y, phase: (row * 0.45 + col * 0.3) % (Math.PI * 2) })
+          bctx.save()
+          bctx.translate(x, y)
+          bctx.fill(scalePath)
+          bctx.stroke(rimPath)
+          bctx.restore()
         }
       }
-      center.x = width / 2
-      center.y = height / 2
+
+      center.x = width * 0.56
+      center.y = height * 0.46
     }
 
     const draw = (ms) => {
       const t = (ms / 1000) * pace
-      // Sem mouse em cima, o anel passeia sozinho em volta do meio
-      const goalX = pointer ? pointer.x : width / 2 + Math.sin(t * 0.35) * width * 0.12
-      const goalY = pointer ? pointer.y : height / 2 + Math.cos(t * 0.27) * height * 0.1
-      center.x += (goalX - center.x) * 0.06
-      center.y += (goalY - center.y) * 0.06
-
-      // Raio grande e faixa estreita deixam um vazio amplo em volta do cursor
-      const radius = Math.max(260, Math.min(width, height) * 0.62)
-      const band = radius * 0.24
-      const dust = new Path2D()
-      const strokes = new Map()
-
-      for (const dot of dots) {
-        const dx = dot.x - center.x
-        const dy = dot.y - center.y
-        const dist = Math.hypot(dx, dy) || 1
-        const angle = Math.atan2(dy, dx)
-        const wave = Math.sin(angle * 3 + t * 1.4) * 22 + Math.sin(angle * 5 - t * 0.9) * 10
-        const k = Math.exp(-(((dist - radius - wave) / band) ** 2))
-
-        if (k < 0.08) {
-          dust.rect(dot.x, dot.y, 1.4, 1.4)
-          continue
-        }
-
-        const ux = dx / dist
-        const uy = dy / dist
-        const push = Math.sin(t * 2.2 + dot.phase + dist * 0.025) * 7 * k
-        const x = dot.x + ux * push
-        const y = dot.y + uy * push
-        const half = k * 3.6
-        const color = Math.floor(((angle / (Math.PI * 2) + 0.5 + t * 0.04) % 1) * COLORS.length)
-        const level = Math.min(LEVELS.length - 1, Math.floor(k * LEVELS.length))
-        const key = color * LEVELS.length + level
-        let path = strokes.get(key)
-        if (!path) strokes.set(key, (path = new Path2D()))
-        path.moveTo(x - ux * half, y - uy * half)
-        path.lineTo(x + ux * half, y + uy * half)
-      }
+      // Sem mouse em cima, um brilho suave passeia devagar pelas escamas
+      const goalX = pointer ? pointer.x : width * 0.5 + Math.sin(t * 0.32) * width * 0.16
+      const goalY = pointer ? pointer.y : height * 0.48 + Math.cos(t * 0.24) * height * 0.14
+      center.x += (goalX - center.x) * 0.055
+      center.y += (goalY - center.y) * 0.055
 
       ctx.clearRect(0, 0, width, height)
-      ctx.globalAlpha = 0.18
-      ctx.fillStyle = COLORS[0]
-      ctx.fill(dust)
-      ctx.lineCap = 'round'
-      strokes.forEach((path, key) => {
-        const level = LEVELS[key % LEVELS.length]
-        ctx.globalAlpha = level.alpha
-        ctx.lineWidth = level.width
-        ctx.strokeStyle = COLORS[Math.floor(key / LEVELS.length)]
-        ctx.stroke(path)
-      })
+      ctx.drawImage(base, 0, 0, width, height)
+
+      const radius = Math.max(220, Math.min(width, height) * 0.46)
+      const band = radius * 0.42
+      ctx.lineWidth = 1.1
+
+      for (const s of scales) {
+        const dx = s.x - center.x
+        const dy = s.y - center.y
+        const dist = Math.hypot(dx, dy) || 1
+        if (dist > radius + band * 2.1) continue
+
+        const angle = Math.atan2(dy, dx)
+        const ripple = Math.sin(angle * 3 + t * 1.1) * 18 + Math.sin(s.phase + t * 1.4) * 8
+        const k = Math.exp(-(((dist - radius * 0.65 - ripple) / band) ** 2))
+        if (k < 0.12) continue
+
+        const level = SHIMMER[Math.min(SHIMMER.length - 1, Math.floor(k * SHIMMER.length))]
+        ctx.save()
+        ctx.translate(s.x, s.y - k * 1.5)
+        ctx.fillStyle = level.fill
+        ctx.fill(scalePath)
+        ctx.strokeStyle = level.stroke
+        ctx.stroke(rimPath)
+        ctx.restore()
+      }
 
       frame = requestAnimationFrame(draw)
     }
