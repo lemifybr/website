@@ -171,7 +171,7 @@ export const TRANSLATIONS = [
   ['Complete a verificação de segurança antes de enviar.', 'Complete the security check before submitting.', 'Completa la verificación de seguridad antes de enviar.'],
   ['Não foi possível enviar agora. Tente novamente ou chame no WhatsApp.', 'Could not send right now. Please try again or reach us on WhatsApp.', 'No fue posible enviar ahora. Intenta nuevamente o escríbenos por WhatsApp.'],
   ['Falha de conexão ao enviar. Tente novamente ou chame no WhatsApp.', 'Connection error while sending. Please try again or reach us on WhatsApp.', 'Error de conexión al enviar. Intenta nuevamente o escríbenos por WhatsApp.'],
-  ['Configure VITE_TURNSTILE_SITE_KEY para exibir o captcha da Cloudflare.', 'Set VITE_TURNSTILE_SITE_KEY to display the Cloudflare captcha.', 'Configura VITE_TURNSTILE_SITE_KEY para mostrar el captcha de Cloudflare.'],
+  ['Configure VITE_TURNSTILE_SITE_KEY para exibir o captcha da Cloudflare.', 'Set VITE_TURNSTILE_SITE_KEY to display the Cloudflare captcha.', 'Configura TURNSTILE_SITE_KEY para mostrar el captcha de Cloudflare.'],
   ['Não foi possível carregar o captcha. Recarregue a página e tente novamente.', 'Could not load the captcha. Reload the page and try again.', 'No se pudo cargar el captcha. Recarga la página e intenta nuevamente.'],
 
   /* Aviso de cookies */
