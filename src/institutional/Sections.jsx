@@ -3,7 +3,6 @@ import { siWhatsapp, siInstagram, siMeta, siMessenger, siTelegram, siTiktok } fr
 import { gsap } from './motion.jsx'
 import LemisMark from './LemisMark.jsx'
 import LineIcon from './LineIcon.jsx'
-import LeadForm from './LeadForm.jsx'
 import hubBling from './assets/integrations/hub/bling.png'
 import hubContaAzul from './assets/integrations/hub/conta-azul.png'
 import hubEmail from './assets/integrations/hub/email.png'
@@ -430,9 +429,11 @@ export function Contact() {
               {tr('Um especialista chama você no WhatsApp para marcar a demonstração.')}
             </p>
           </div>
-          <img className="contact__crew" src={crew} alt={tr('Os agentes do Lemify reunidos, em pé, aguardando o contato')} loading="lazy" />
+          <a className="btn btn--lime" href={SITE.demo} target="_blank" rel="noopener noreferrer">
+            {tr('Agendar demonstração')}
+          </a>
         </div>
-        <LeadForm />
+        <img className="contact__crew" src={crew} alt={tr('Os agentes do Lemify reunidos, em pé, aguardando o contato')} loading="lazy" />
       </div>
     </section>
   )

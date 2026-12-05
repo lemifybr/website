@@ -8,7 +8,6 @@ function apiDev(env) {
   const routes = [
     [/^\/api\/blog\/?$/, '/api/blog/index.js'],
     [/^\/api\/blog\/[^/]+\/?$/, '/api/blog/[slug].js'],
-    [/^\/api\/lead\/?$/, '/api/lead.js'],
     [/^\/api\/sitemap\/?$/, '/api/sitemap.js'],
     [/^\/llms(-full)?\.txt$/, '/api/llms.js'],
   ]
