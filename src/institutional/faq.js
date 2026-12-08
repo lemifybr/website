@@ -13,7 +13,7 @@ export const FAQ = [
   },
   {
     q: 'Ele se integra aos sistemas que eu já uso?',
-    a: 'Sim. Conectamos WhatsApp (API Oficial Waba e QR Code), Instagram, Google Agenda, Bling, Omie, Conta Azul, Tiny ERP, Shopify, Mercado Livre e iFood — além de API aberta para conectar o resto da sua operação.',
+    a: 'Sim. Conectamos WhatsApp (API Oficial Waba e QR Code), Instagram, Google Agenda, Bling, Omie, Conta Azul, Tiny ERP, Shopify, Mercado Livre e iFood, além de API aberta para conectar o resto da sua operação.',
   },
   {
     q: 'Como funcionam a implantação e o suporte?',

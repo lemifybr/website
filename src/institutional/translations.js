@@ -15,13 +15,12 @@ export const TRANSLATIONS = [
   ['Login', 'Log in', 'Ingresar'],
 
   /* Hero */
-  ['Você foca no seu negócio, nossos agentes cuidam', 'You focus on your business. Our agents take care', 'Tú te enfocas en tu negocio, nuestros agentes se encargan'],
-  ['do atendimento', 'of customer service', 'de la atención'],
-  ['do CRM', 'of your CRM', 'del CRM'],
-  ['de tudo', 'of everything', 'de todo'],
-  ['do agendamento', 'of your bookings', 'de la agenda'],
-  ['do orçamento', 'of your quotes', 'de las cotizaciones'],
-  ['O Lemify conecta seus canais e dados para responder na hora, agendar, montar orçamentos e organizar o funil, com seu time entrando só quando precisa.', 'Lemify connects your channels and data to reply right away, book appointments, build quotes and keep your pipeline organized, with your team stepping in only when needed.', 'Lemify conecta tus canales y datos para responder al instante, agendar citas, armar cotizaciones y organizar tu embudo de ventas, con tu equipo interviniendo solo cuando hace falta.'],
+  ['Canais', 'Channels', 'Canales'],
+  ['Setores', 'Departments', 'Áreas'],
+  ['CRM', 'CRM', 'CRM'],
+  ['Agenda', 'Calendar', 'Agenda'],
+  ['Organize seu atendimento e venda mais sem aumentar o time.', 'Organize your customer service and sell more without growing your team.', 'Organiza tu atención y vende más sin aumentar tu equipo.'],
+  ['Centralize WhatsApp, Instagram e outros canais em uma única caixa, distribua conversas por setor e conte com agentes de IA no ritmo da sua equipe.', 'Centralize WhatsApp, Instagram and other channels in a single inbox, route conversations by department and count on AI agents working at your team’s pace.', 'Centraliza WhatsApp, Instagram y otros canales en una única bandeja, distribuye conversaciones por área y cuenta con agentes de IA al ritmo de tu equipo.'],
   ['Olá! Vim pelo site e quero conhecer o Lemify.', 'Hi! I found you through your website and I’d like to learn more about Lemify.', '¡Hola! Vengo desde el sitio web y quiero conocer Lemify.'],
   ['Veja funcionando', 'See it in action', 'Míralo en acción'],
   ['Vendas pela IA', 'AI-assisted sales', 'Ventas por IA'],
@@ -34,7 +33,15 @@ export const TRANSLATIONS = [
   ['R$ 124.800', '$124,800', '$124.800'],
   ['Agendamentos', 'Bookings', 'Citas agendadas'],
   ['esta semana', 'this week', 'esta semana'],
-  ['Sofia · confirmados na hora', 'Sofia · confirmed live', 'Sofia · confirmadas al instante'],
+  ['Confirmados na hora', 'Confirmed live', 'Confirmadas al instante'],
+
+  /* Centralização de canais */
+  ['Centralização de canais', 'Channel centralization', 'Centralización de canales'],
+  ['Seus canais de atendimento em um único lugar', 'Your customer service channels in one place', 'Tus canales de atención en un solo lugar'],
+  ['zero caos', 'zero chaos', 'cero caos'],
+  ['Chega de abas abertas, mensagens perdidas e clientes esperando.', 'No more endless tabs, lost messages and waiting customers.', 'Basta de pestañas abiertas, mensajes perdidos y clientes esperando.'],
+  ['O Lemify organiza tudo para você!', 'Lemify organizes it all for you!', '¡Lemify organiza todo para ti!'],
+  ['Tela da caixa de entrada unificada do Lemify', 'Lemify unified inbox screen preview', 'Vista previa de la bandeja unificada de Lemify'],
 
   /* O problema */
   ['O problema', 'The problem', 'El problema'],
@@ -52,7 +59,7 @@ export const TRANSLATIONS = [
   ['Precisa de reforço.', 'It needs backup.', 'Necesita refuerzos.'],
 
   /* A virada */
-  ['Não é mais um sistema para operar. É o trabalho já feito.', 'It’s not another system to operate. It’s the work, already done.', 'No es un sistema más para operar. Es el trabajo ya hecho.'],
+  ['Não é mais um sistema para operar. É o trabalho já feito!', 'It’s not another system to operate. It’s the work, already done.', 'No es un sistema más para operar. Es el trabajo ya hecho.'],
   ['O Lemify cuida da sua agenda, dos seus produtos e dos seus clientes. Responde mensagens, marca horários, faz orçamentos, completa cadastros e chama de volta quem sumiu, sem esperar que alguém da sua equipe comece.', 'Lemify takes care of your calendar, your products and your customers. It replies to messages, books appointments, prepares quotes, completes customer records and follows up with those who went quiet, without waiting for someone on your team to start.', 'Lemify se encarga de tu agenda, tus productos y tus clientes. Responde mensajes, agenda citas, hace cotizaciones, completa registros y vuelve a contactar a quienes dejaron de responder, sin esperar a que alguien de tu equipo empiece.'],
 
   /* Agentes */
@@ -105,7 +112,7 @@ export const TRANSLATIONS = [
   /* Integrações */
   ['Integrações', 'Integrations', 'Integraciones'],
   ['Conectado aos canais e sistemas que você já usa.', 'Connected to the channels and systems you already use.', 'Conectado con los canales y sistemas que ya usas.'],
-  ['WhatsApp, redes sociais, agenda, e-commerce, CRM e ERP trabalhando juntos com os agentes de IA — além de API aberta para conectar o resto da sua operação.', 'WhatsApp, social media, calendar, e-commerce, CRM and ERP working together with the AI agents — plus an open API to connect the rest of your operation.', 'WhatsApp, redes sociales, agenda, e-commerce, CRM y ERP trabajando junto con los agentes de IA — además de una API abierta para conectar el resto de tu operación.'],
+  ['WhatsApp, redes sociais, agenda, e-commerce, CRM e ERP trabalhando juntos com os agentes de IA, além de API aberta para conectar o resto da sua operação.', 'WhatsApp, social media, calendar, e-commerce, CRM and ERP working together with the AI agents, plus an open API to connect the rest of your operation.', 'WhatsApp, redes sociales, agenda, e-commerce, CRM y ERP trabajando junto con los agentes de IA, además de una API abierta para conectar el resto de tu operación.'],
   ['Chat do site', 'Website chat', 'Chat del sitio web'],
   ['E-mail', 'Email', 'Correo'],
   ['Google Agenda', 'Google Calendar', 'Google Calendar'],
@@ -126,7 +133,7 @@ export const TRANSLATIONS = [
   ['Quais são os agentes de IA?', 'Which AI agents are there?', '¿Cuáles son los agentes de IA?'],
   ['São seis agentes, cada um com uma função: Lemi atende em todos os canais, Sofia cuida da agenda, Theo das vendas e do funil, Otto enriquece e completa cadastros, Nico monta orçamentos na hora e Íris transforma conversas em números para decidir.', 'There are six agents, each with a role: Lemi serves every channel, Sofia manages the calendar, Theo handles sales and the pipeline, Otto enriches and completes customer records, Nico creates quotes on the spot and Íris turns conversations into numbers for decision-making.', 'Son seis agentes, cada uno con una función: Lemi atiende en todos los canales, Sofia se encarga de la agenda, Theo de las ventas y del embudo, Otto enriquece y completa registros, Nico arma cotizaciones al momento e Íris convierte las conversaciones en números para tomar decisiones.'],
   ['Ele se integra aos sistemas que eu já uso?', 'Does it integrate with the systems I already use?', '¿Se integra con los sistemas que ya uso?'],
-  ['Sim. Conectamos WhatsApp (API Oficial Waba e QR Code), Instagram, Google Agenda, Bling, Omie, Conta Azul, Tiny ERP, Shopify, Mercado Livre e iFood — além de API aberta para conectar o resto da sua operação.', 'Yes. We connect WhatsApp (official WABA API and QR Code), Instagram, Google Calendar, Bling, Omie, Conta Azul, Tiny ERP, Shopify, Mercado Livre and iFood — plus an open API to connect the rest of your operation.', 'Sí. Conectamos WhatsApp (API oficial WABA y código QR), Instagram, Google Calendar, Bling, Omie, Conta Azul, Tiny ERP, Shopify, Mercado Libre e iFood — además de una API abierta para conectar el resto de tu operación.'],
+  ['Sim. Conectamos WhatsApp (API Oficial Waba e QR Code), Instagram, Google Agenda, Bling, Omie, Conta Azul, Tiny ERP, Shopify, Mercado Livre e iFood, além de API aberta para conectar o resto da sua operação.', 'Yes. We connect WhatsApp (official WABA API and QR Code), Instagram, Google Calendar, Bling, Omie, Conta Azul, Tiny ERP, Shopify, Mercado Livre and iFood, plus an open API to connect the rest of your operation.', 'Sí. Conectamos WhatsApp (API oficial WABA y código QR), Instagram, Google Calendar, Bling, Omie, Conta Azul, Tiny ERP, Shopify, Mercado Libre e iFood, además de una API abierta para conectar el resto de tu operación.'],
   ['Como funcionam a implantação e o suporte?', 'How do onboarding and support work?', '¿Cómo funcionan la implementación y el soporte?'],
   ['A implantação é feita junto com você, com 30 dias de acompanhamento na operação rodando e suporte por gente de verdade, em português, pelo WhatsApp e dentro da plataforma.', 'We set it up together with you, with 30 days of follow-up while your operation is running, plus support from real people, in Portuguese, on WhatsApp and inside the platform.', 'La implementación se hace junto contigo, con 30 días de acompañamiento ya en operación y soporte de personas reales, en portugués, por WhatsApp y dentro de la plataforma.'],
   ['Posso ver funcionando antes de contratar?', 'Can I see it working before I sign up?', '¿Puedo verlo funcionando antes de contratar?'],

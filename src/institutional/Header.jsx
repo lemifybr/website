@@ -8,7 +8,7 @@ import flagEs from './assets/flags/es.png'
 const FLAGS = { pt: flagPt, en: flagEn, es: flagEs }
 
 /* Dobras observadas na home, na ordem da página. "perguntas" não tem item no menu: ali nada fica marcado. */
-const SPY = ['inicio', 'agentes', 'segmentos', 'integracoes', 'blog', 'perguntas', 'contato']
+const SPY = ['inicio', 'canais', 'agentes', 'segmentos', 'integracoes', 'blog', 'perguntas', 'contato']
 
 /* Dropdown de idioma: cada opção recarrega a home já no idioma escolhido. */
 function LangMenu({ className }) {
@@ -57,18 +57,26 @@ export default function Header() {
   const [section, setSection] = useState('inicio')
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24)
+    let raf = 0
+    const measure = () => {
+      raf = 0
+      const nextScrolled = window.scrollY > 24
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled))
       // A dobra atual é a última cujo topo já passou de 40% da altura da tela
       const line = window.innerHeight * 0.4
-      setSection(SPY.reduce((current, id) => {
+      const nextSection = SPY.reduce((current, id) => {
         const el = document.getElementById(id)
         return el && el.getBoundingClientRect().top <= line ? id : current
-      }, 'inicio'))
+      }, 'inicio')
+      setSection((prev) => (prev === nextSection ? prev : nextSection))
     }
-    onScroll()
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(measure) }
+    measure()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   useEffect(() => {
@@ -90,6 +98,7 @@ export default function Header() {
 
           <nav className="nav__links" aria-label={tr('Principal')}>
             <a href="/#inicio" aria-current={here('inicio')}>{tr('Início')}</a>
+            <a href="/#canais" aria-current={here('canais')}>{tr('Canais')}</a>
             <a href="/#agentes" aria-current={here('agentes')}>{tr('Agentes de IA')}</a>
             <a href="/#segmentos" aria-current={here('segmentos')}>{tr('Segmentos')}</a>
             <a href="/#integracoes" aria-current={here('integracoes')}>{tr('Integrações')}</a>
@@ -110,7 +119,7 @@ export default function Header() {
 
       <div data-lenis-prevent className={`drawer ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         {[
-          ['Início', '/#inicio'], ['Agentes de IA', '/#agentes'],
+          ['Início', '/#inicio'], ['Canais', '/#canais'], ['Agentes de IA', '/#agentes'],
           ['Segmentos', '/#segmentos'], ['Integrações', '/#integracoes'], ['Blog', '/blog'], ['Contato', '/#contato'],
         ].map(([label, href]) => <a key={href} href={href} onClick={close}>{tr(label)}</a>)}
         {pathname === '/' && <LangMenu className="lang--drawer" />}

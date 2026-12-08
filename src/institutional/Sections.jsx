@@ -99,14 +99,27 @@ const HUB_ROWS = [
 ]
 
 export function IntegrationsHub() {
+  const sectionRef = useRef(null)
+  const [paused, setPaused] = useState(true)
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    const io = new IntersectionObserver(([entry]) => {
+      setPaused(!entry.isIntersecting)
+    })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   return (
-    <section className="ihub panel" id="integracoes" aria-labelledby="integracoes-titulo">
+    <section ref={sectionRef} className={`ihub panel ${paused ? 'is-paused' : ''}`} id="integracoes" aria-labelledby="integracoes-titulo">
       <div className="wrap">
         <div className="head ihub__head">
           <span className="eyebrow">{tr('Integrações')}</span>
           <h2 id="integracoes-titulo" className="h2">{tr('Conectado aos canais e sistemas que você já usa.')}</h2>
           <p className="head__p">
-            {tr('WhatsApp, redes sociais, agenda, e-commerce, CRM e ERP trabalhando juntos com os agentes de IA — além de API aberta para conectar o resto da sua operação.')}
+            {tr('WhatsApp, redes sociais, agenda, e-commerce, CRM e ERP trabalhando juntos com os agentes de IA, além de API aberta para conectar o resto da sua operação.')}
           </p>
         </div>
       </div>
@@ -131,7 +144,7 @@ export function IntegrationsHub() {
                       >
                         <span className={`ihub__icon ${item.square ? 'is-sq' : ''}`}>
                           {item.img ? (
-                            <img src={item.img} alt={isDup ? '' : tr(item.name)} loading="lazy" />
+                            <img src={item.img} alt={isDup ? '' : tr(item.name)} loading="lazy" decoding="async" />
                           ) : (
                             item.svg
                           )}
@@ -228,43 +241,117 @@ export function Problem() {
   )
 }
 
-/* ───────────── A virada: o título acende palavra por palavra com a rolagem ───────────── */
-const TURN_TITLE = tr('Não é mais um sistema para operar. É o trabalho já feito.')
+/* ───────────── A virada: entrada suave palavra por palavra ───────────── */
+const TURN_TITLE = tr('Não é mais um sistema para operar. É o trabalho já feito!')
+const [TURN_HEAD, TURN_HIGHLIGHT] = (() => {
+  const idx = TURN_TITLE.indexOf('. ')
+  return idx >= 0 ? [TURN_TITLE.slice(0, idx + 1), TURN_TITLE.slice(idx + 2)] : [TURN_TITLE, '']
+})()
 
 export function Turn() {
   const section = useRef(null)
   const title = useRef(null)
+  const lead = useRef(null)
 
   useEffect(() => {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(title.current.children, { opacity: 0.16 }, {
-        opacity: 1, ease: 'none', stagger: 0.5,
+      const words = title.current.querySelectorAll('.turn__word')
+      const arcs = title.current.querySelectorAll('.turn__underline path')
+      const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section.current,
-          start: 'top 60%',
-          end: 'bottom 108%',
-          scrub: 0.35,
+          start: 'top 76%',
+          once: true,
           invalidateOnRefresh: true,
         },
       })
+      tl.fromTo(
+        words,
+        { yPercent: 110, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.68,
+          ease: 'power3.out',
+          stagger: 0.045,
+          clearProps: 'transform,opacity',
+        },
+      )
+      if (arcs.length) {
+        tl.fromTo(
+          arcs,
+          { strokeDashoffset: 1, opacity: 0 },
+          {
+            strokeDashoffset: 0,
+            opacity: (i) => (i === 0 ? 1 : 0.78),
+            duration: 0.62,
+            stagger: 0.14,
+            ease: 'power3.out',
+          },
+          '-=0.22',
+        )
+      }
+      tl.fromTo(
+        lead.current,
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        },
+        '-=0.45',
+      )
     })
     return () => mm.revert()
   }, [])
 
   return (
     <section className="turn panel" id="virada" ref={section} aria-labelledby="virada-titulo">
-      <div className="turn__sticky">
-        <div className="wrap turn__in">
-          <h2 id="virada-titulo" className="turn__title" ref={title} aria-label={TURN_TITLE}>
-            {TURN_TITLE.split(' ').map((word, i) => (
-              <Fragment key={i}><span aria-hidden="true">{word}</span>{' '}</Fragment>
-            ))}
-          </h2>
-          <p className="turn__lead" data-reveal>
-            {tr('O Lemify cuida da sua agenda, dos seus produtos e dos seus clientes. Responde mensagens, marca horários, faz orçamentos, completa cadastros e chama de volta quem sumiu, sem esperar que alguém da sua equipe comece.')}
-          </p>
-        </div>
+      <div className="wrap turn__in">
+        <h2 id="virada-titulo" className="turn__title" ref={title} aria-label={TURN_TITLE}>
+          {TURN_HEAD.split(' ').map((word, i) => (
+            <Fragment key={i}>
+              <span className="turn__mask" aria-hidden="true">
+                <span className="turn__word">{word}</span>
+              </span>{' '}
+            </Fragment>
+          ))}
+          {TURN_HIGHLIGHT && (
+            <>
+              <br />
+              <span className="turn__underline" aria-hidden="true">
+                {TURN_HIGHLIGHT.split(' ').map((word, i, arr) => (
+                  <Fragment key={i}>
+                    <span className="turn__mask">
+                      <span className="turn__word">{word}</span>
+                    </span>
+                    {i < arr.length - 1 ? ' ' : ''}
+                  </Fragment>
+                ))}
+                <svg viewBox="0 0 420 34" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    className="turn__arc-a"
+                    pathLength="1"
+                    vectorEffect="non-scaling-stroke"
+                    d="M4 22C112 5 294 3 416 14"
+                  />
+                  <path
+                    className="turn__arc-b"
+                    pathLength="1"
+                    vectorEffect="non-scaling-stroke"
+                    d="M44 30C156 16 296 14 392 22"
+                  />
+                </svg>
+              </span>
+            </>
+          )}
+        </h2>
+        <p className="turn__lead" ref={lead}>
+          {tr('O Lemify cuida da sua agenda, dos seus produtos e dos seus clientes. Responde mensagens, marca horários, faz orçamentos, completa cadastros e chama de volta quem sumiu, sem esperar que alguém da sua equipe comece.')}
+        </p>
       </div>
     </section>
   )
@@ -303,7 +390,7 @@ export function Products() {
                 </div>
               </div>
               <div className="seg__media">
-                <img src={PHOTOS[x.ic]} alt={tr(x.alt)} loading="lazy" />
+                <img src={PHOTOS[x.ic]} alt={tr(x.alt)} loading="lazy" decoding="async" />
               </div>
             </article>
           ))}
@@ -342,7 +429,7 @@ export function Agents() {
       const line = window.innerHeight * 0.55
       let k = rows.findIndex((r) => { const b = r.getBoundingClientRect(); return b.top <= line && b.bottom > line })
       if (k < 0) k = rows[0].getBoundingClientRect().top > line ? 0 : rows.length - 1
-      setOn(k)
+      setOn((prev) => (prev === k ? prev : k))
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(pick) }
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -362,7 +449,7 @@ export function Agents() {
           {AGENTS.map((a, k) => (
             <li key={a.n} className={`agent ${k === on ? 'is-on' : ''}`} onMouseEnter={() => setOn(k)} style={{ '--c': a.c, '--badge': a.b }}>
               <div className="agent__row">
-                <img src={a.img} alt={tr(a.alt)} className="agent__img" loading="lazy" />
+                <img src={a.img} alt={tr(a.alt)} className="agent__img" loading="lazy" decoding="async" />
                 <div>
                   <h3>{a.n}</h3>
                   <b>{tr(a.r)}</b>
@@ -433,7 +520,7 @@ export function Contact() {
             {tr('Agendar demonstração')}
           </a>
         </div>
-        <img className="contact__crew" src={crew} alt={tr('Os agentes do Lemify reunidos, em pé, aguardando o contato')} loading="lazy" />
+        <img className="contact__crew" src={crew} alt={tr('Os agentes do Lemify reunidos, em pé, aguardando o contato')} loading="lazy" decoding="async" />
       </div>
     </section>
   )

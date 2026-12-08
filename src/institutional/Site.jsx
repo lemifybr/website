@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
+import '@fontsource-variable/bricolage-grotesque'
 import './site.css'
 import './home.css'
 import { tr } from './i18n.js'
@@ -8,6 +9,8 @@ import Hero from './Hero.jsx'
 import { IntegrationsHub, Problem, Turn, Products, Agents, Faq, Contact } from './Sections.jsx'
 import Footer from './Footer.jsx'
 import LatestPosts from '../blog/LatestPosts.jsx'
+
+const ChannelsFlow = lazy(() => import('./ChannelsFlow.jsx'))
 
 export default function Site() {
   const root = useRef(null)
@@ -25,9 +28,12 @@ export default function Site() {
       <Header />
       <main id="conteudo">
         <Hero />
+        <Suspense fallback={<section className="cflow" id="canais" style={{ minHeight: '620px' }} aria-hidden="true" />}>
+          <ChannelsFlow />
+        </Suspense>
         <Problem />
-        <Turn />
         <Agents />
+        <Turn />
         <Products />
         <IntegrationsHub />
         <LatestPosts />

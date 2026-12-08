@@ -2,7 +2,6 @@
 import { useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -51,36 +50,18 @@ export function useScrollMotion(rootRef) {
   }, [rootRef])
 }
 
-let activeLenis = null
-
-/** Rola suavemente até uma posição Y usando a instância ativa do Lenis (sem conflitar com scroll-behavior). */
-export function scrollToY(top, { duration = 0.72, onComplete } = {}) {
+/** Rola suavemente até uma posição Y usando o scroll nativo do navegador (compositor-threaded). */
+export function scrollToY(top, { duration = 0.5, onComplete } = {}) {
   const y = Math.max(0, top)
-  if (activeLenis && !prefersReducedMotion()) {
-    activeLenis.scrollTo(y, {
-      duration,
-      easing: (t) => 1 - Math.pow(1 - t, 3),
-      onComplete,
-    })
-  } else {
-    window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
-    if (onComplete) setTimeout(onComplete, prefersReducedMotion() ? 0 : 420)
-  }
+  const reduced = prefersReducedMotion()
+  window.scrollTo({ top: y, left: 0, behavior: reduced ? 'auto' : 'smooth' })
+  if (onComplete) setTimeout(onComplete, reduced ? 0 : Math.min(600, Math.round(duration * 650)))
 }
 
-/** Scroll suavizado (Lenis) sincronizado com o ScrollTrigger. Âncoras (#id) funcionam na mesma página e ao chegar de outra rota. */
+/** Scroll nativo leve + navegação suave para âncoras (#id) sincronizada com o ScrollTrigger. */
 export function useSmoothScroll() {
   useEffect(() => {
     const reduced = prefersReducedMotion()
-    const lenis = reduced ? null : new Lenis({ duration: 0.6 })
-    let tick = null
-    if (lenis) {
-      activeLenis = lenis
-      lenis.on('scroll', ScrollTrigger.update)
-      tick = (time) => lenis.raf(time * 1000)
-      gsap.ticker.add(tick)
-      gsap.ticker.lagSmoothing(0)
-    }
 
     const scrollToHash = (rawHash, { immediate = false } = {}) => {
       if (!rawHash || rawHash === '#') return false
@@ -92,21 +73,16 @@ export function useSmoothScroll() {
       }
       const target = document.getElementById(id)
       if (!target) return false
-      lenis?.resize()
       const pad = id === 'inicio' ? 0 : (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 90)
       const top = id === 'inicio' ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - pad)
       if (immediate && Math.abs(window.scrollY - top) < 2) return true
-      if (lenis) {
-        lenis.scrollTo(top, immediate ? { immediate: true, force: true } : { duration: 0.9 })
-      } else {
-        window.scrollTo({ top, left: 0, behavior: immediate || reduced ? 'auto' : 'smooth' })
-      }
+      window.scrollTo({ top, left: 0, behavior: immediate || reduced ? 'auto' : 'smooth' })
       ScrollTrigger.update()
       return true
     }
 
     // Ao chegar de outra página com #hash (ex.: /lemify -> /#agentes), a seção só existe após o React montar
-    // e pode se deslocar quando o pin do ScrollTrigger, fontes ou blocos assíncronos terminam de medir.
+    // e pode se deslocar quando fontes ou blocos assíncronos terminam de medir.
     let stopSettling = null
     let rafId = 0
     if (window.location.hash) {
@@ -176,11 +152,6 @@ export function useSmoothScroll() {
       stopSettling?.()
       document.removeEventListener('click', onClick)
       window.removeEventListener('hashchange', onHashChange)
-      if (lenis) {
-        if (activeLenis === lenis) activeLenis = null
-        gsap.ticker.remove(tick)
-        lenis.destroy()
-      }
     }
   }, [])
 }

@@ -1,41 +1,12 @@
 import { useEffect, useRef } from 'react'
 
-/* Escamas sutis no fundo do hero: malha sobreposta com contraste leve que reage suavemente ao mouse. */
-const R = 38
-const LAM = 0.58
-const STEP_X = R * 2
-const STEP_Y = R * LAM
-
-// Ângulos exatos de encontro entre uma escama e as duas escamas da fileira de cima
-const THETA0 = Math.acos(Math.hypot(1, LAM) / 2) - Math.atan(LAM)
-const THETA1 = Math.PI - THETA0
-const IX = R * Math.cos(THETA0)
-const IY = R * Math.sin(THETA0)
-const UR_START = Math.atan2(IY + STEP_Y, IX - R)
-const UL_END = Math.PI - UR_START
-
-function buildScalePath() {
-  const p = new Path2D()
-  p.arc(0, 0, R, THETA0, THETA1, false)
-  p.arc(-R, -STEP_Y, R, UL_END, 0, true)
-  p.arc(R, -STEP_Y, R, Math.PI, UR_START, true)
-  p.closePath()
-  return p
-}
-
-function buildRimPath() {
-  const p = new Path2D()
-  p.arc(0, 0, R, THETA0, THETA1, false)
-  return p
-}
-
-// Degraus leves de brilho na onda que acompanha o cursor (contraste bem suave)
-const SHIMMER = [
-  { fill: 'rgba(94, 157, 118, 0.022)', stroke: 'rgba(28, 64, 59, 0.032)' },
-  { fill: 'rgba(130, 182, 116, 0.038)', stroke: 'rgba(28, 64, 59, 0.052)' },
-  { fill: 'rgba(176, 214, 108, 0.056)', stroke: 'rgba(28, 64, 59, 0.072)' },
-  { fill: 'rgba(206, 240, 106, 0.074)', stroke: 'rgba(28, 64, 59, 0.092)' },
-]
+/* Malha minimalista de pontos no fundo do hero com halo suave acompanhando o mouse. */
+const GAP = 26
+const BASE_R = 1.2
+const MAX_R = 2.4
+const GLOW_R = 260
+const DOT_INFLUENCE_R = 190
+const DOT_INFLUENCE_SQ = DOT_INFLUENCE_R * DOT_INFLUENCE_R
 
 export default function Particles() {
   const ref = useRef(null)
@@ -46,95 +17,134 @@ export default function Particles() {
     const ctx = canvas.getContext('2d')
     const base = document.createElement('canvas')
     const bctx = base.getContext('2d')
-    const scalePath = buildScalePath()
-    const rimPath = buildRimPath()
 
-    // Com "reduzir movimento" a onda continua suave, mas bem mais lenta
-    const pace = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.25 : 1
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const pace = reduced ? 0.2 : 1
+    const MIN_FRAME_MS = 32 // ~30fps: leve e fluido
     const center = { x: 0, y: 0 }
+
     let width = 0
     let height = 0
-    let scales = []
+    let offsetX = 0
+    let offsetY = 0
+    let cols = 0
+    let rows = 0
     let pointer = null
     let frame = 0
+    let lastMs = 0
+    let visible = true
+
+    const drawStaticBase = () => {
+      bctx.clearRect(0, 0, width, height)
+      const cx = width * 0.5
+      const cy = height * 0.5
+      const maxEdge = Math.hypot(cx, cy) || 1
+
+      // Malha regular de pontos discretos com leve suavização nas bordas
+      for (let r = 0; r < rows; r++) {
+        const y = offsetY + r * GAP
+        const dy = y - cy
+        for (let c = 0; c < cols; c++) {
+          const x = offsetX + c * GAP
+          const dx = x - cx
+          const edgeFade = 1 - Math.min(1, (Math.hypot(dx, dy) / maxEdge) * 0.65)
+          const alpha = (0.06 + edgeFade * 0.1).toFixed(3)
+          bctx.fillStyle = `rgba(28, 64, 59, ${alpha})`
+          bctx.beginPath()
+          bctx.arc(x, y, BASE_R, 0, Math.PI * 2)
+          bctx.fill()
+        }
+      }
+    }
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       width = host.clientWidth
       height = host.clientHeight
-      canvas.width = base.width = width * dpr
-      canvas.height = base.height = height * dpr
+      if (!width || !height) return
+
+      canvas.width = base.width = Math.round(width * dpr)
+      canvas.height = base.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       bctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      scales = []
-      const rows = Math.ceil(height / STEP_Y) + 2
-      const cols = Math.ceil(width / STEP_X) + 2
+      cols = Math.ceil(width / GAP) + 1
+      rows = Math.ceil(height / GAP) + 1
+      offsetX = (width - (cols - 1) * GAP) * 0.5
+      offsetY = (height - (rows - 1) * GAP) * 0.5
 
-      // Desenha a malha base de escamas uma única vez no canvas auxiliar (contraste bem leve)
-      bctx.clearRect(0, 0, width, height)
-      const grad = bctx.createLinearGradient(0, -STEP_Y, 0, R)
-      grad.addColorStop(0, 'rgba(28, 64, 59, 0)')
-      grad.addColorStop(1, 'rgba(28, 64, 59, 0.026)')
-      bctx.fillStyle = grad
-      bctx.strokeStyle = 'rgba(28, 64, 59, 0.055)'
-      bctx.lineWidth = 1
-
-      for (let row = -1; row <= rows; row++) {
-        const offsetX = row % 2 !== 0 ? R : 0
-        const y = row * STEP_Y
-        for (let col = -1; col <= cols; col++) {
-          const x = col * STEP_X + offsetX
-          scales.push({ x, y, phase: (row * 0.45 + col * 0.3) % (Math.PI * 2) })
-          bctx.save()
-          bctx.translate(x, y)
-          bctx.fill(scalePath)
-          bctx.stroke(rimPath)
-          bctx.restore()
-        }
-      }
-
-      center.x = width * 0.56
+      drawStaticBase()
+      center.x = width * 0.52
       center.y = height * 0.46
+
+      ctx.clearRect(0, 0, width, height)
+      ctx.drawImage(base, 0, 0, width, height)
     }
 
     const draw = (ms) => {
+      if (!visible || document.hidden) {
+        frame = 0
+        return
+      }
+      frame = requestAnimationFrame(draw)
+      if (ms - lastMs < MIN_FRAME_MS) return
+      lastMs = ms
+
       const t = (ms / 1000) * pace
-      // Sem mouse em cima, um brilho suave passeia devagar pelas escamas
-      const goalX = pointer ? pointer.x : width * 0.5 + Math.sin(t * 0.32) * width * 0.16
-      const goalY = pointer ? pointer.y : height * 0.48 + Math.cos(t * 0.24) * height * 0.14
-      center.x += (goalX - center.x) * 0.055
-      center.y += (goalY - center.y) * 0.055
+      const goalX = pointer ? pointer.x : width * 0.5 + Math.sin(t * 0.35) * width * 0.18
+      const goalY = pointer ? pointer.y : height * 0.48 + Math.cos(t * 0.25) * height * 0.14
+      center.x += (goalX - center.x) * 0.11
+      center.y += (goalY - center.y) * 0.11
 
       ctx.clearRect(0, 0, width, height)
       ctx.drawImage(base, 0, 0, width, height)
 
-      const radius = Math.max(220, Math.min(width, height) * 0.46)
-      const band = radius * 0.42
-      ctx.lineWidth = 1.1
+      // Halo suave em verde-lima acompanhando o ponto de foco
+      const glow = ctx.createRadialGradient(center.x, center.y, 0, center.x, center.y, GLOW_R)
+      glow.addColorStop(0, 'rgba(216, 254, 106, 0.26)')
+      glow.addColorStop(0.45, 'rgba(130, 196, 120, 0.08)')
+      glow.addColorStop(1, 'rgba(216, 254, 106, 0)')
+      ctx.fillStyle = glow
+      ctx.fillRect(
+        Math.max(0, center.x - GLOW_R),
+        Math.max(0, center.y - GLOW_R),
+        GLOW_R * 2,
+        GLOW_R * 2,
+      )
 
-      for (const s of scales) {
-        const dx = s.x - center.x
-        const dy = s.y - center.y
-        const dist = Math.hypot(dx, dy) || 1
-        if (dist > radius + band * 2.1) continue
+      // Ilumina apenas os pontos próximos ao cursor (acesso direto por índice O(1))
+      const cMin = Math.max(0, Math.floor((center.x - DOT_INFLUENCE_R - offsetX) / GAP))
+      const cMax = Math.min(cols - 1, Math.ceil((center.x + DOT_INFLUENCE_R - offsetX) / GAP))
+      const rMin = Math.max(0, Math.floor((center.y - DOT_INFLUENCE_R - offsetY) / GAP))
+      const rMax = Math.min(rows - 1, Math.ceil((center.y + DOT_INFLUENCE_R - offsetY) / GAP))
 
-        const angle = Math.atan2(dy, dx)
-        const ripple = Math.sin(angle * 3 + t * 1.1) * 18 + Math.sin(s.phase + t * 1.4) * 8
-        const k = Math.exp(-(((dist - radius * 0.65 - ripple) / band) ** 2))
-        if (k < 0.12) continue
+      for (let r = rMin; r <= rMax; r++) {
+        const y = offsetY + r * GAP
+        const dy = y - center.y
+        const dy2 = dy * dy
+        for (let c = cMin; c <= cMax; c++) {
+          const x = offsetX + c * GAP
+          const dx = x - center.x
+          const d2 = dx * dx + dy2
+          if (d2 >= DOT_INFLUENCE_SQ) continue
 
-        const level = SHIMMER[Math.min(SHIMMER.length - 1, Math.floor(k * SHIMMER.length))]
-        ctx.save()
-        ctx.translate(s.x, s.y - k * 1.5)
-        ctx.fillStyle = level.fill
-        ctx.fill(scalePath)
-        ctx.strokeStyle = level.stroke
-        ctx.stroke(rimPath)
-        ctx.restore()
+          const norm = 1 - Math.sqrt(d2) / DOT_INFLUENCE_R
+          const k = norm * norm * (3 - 2 * norm) // smoothstep
+          const radius = BASE_R + (MAX_R - BASE_R) * k
+          const alpha = (0.14 + k * 0.42).toFixed(3)
+
+          ctx.fillStyle = k > 0.55
+            ? `rgba(28, 64, 59, ${alpha})`
+            : `rgba(74, 128, 96, ${alpha})`
+          ctx.beginPath()
+          ctx.arc(x, y, radius, 0, Math.PI * 2)
+          ctx.fill()
+        }
       }
+    }
 
-      frame = requestAnimationFrame(draw)
+    const start = () => {
+      if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw)
     }
 
     const move = (e) => {
@@ -142,18 +152,32 @@ export default function Particles() {
       pointer = { x: e.clientX - box.left, y: e.clientY - box.top }
     }
     const leave = () => { pointer = null }
+    const onVis = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(frame)
+        frame = 0
+      } else {
+        start()
+      }
+    }
 
     const sizes = new ResizeObserver(resize)
     sizes.observe(host)
-    // Fora da tela, a animação para
     const screen = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame)
-      if (entry.isIntersecting) frame = requestAnimationFrame(draw)
+      visible = entry.isIntersecting
+      if (visible) {
+        start()
+      } else {
+        cancelAnimationFrame(frame)
+        frame = 0
+      }
     })
     screen.observe(host)
-    host.addEventListener('pointermove', move)
-    host.addEventListener('pointerleave', leave)
+    host.addEventListener('pointermove', move, { passive: true })
+    host.addEventListener('pointerleave', leave, { passive: true })
+    document.addEventListener('visibilitychange', onVis)
     resize()
+    start()
 
     return () => {
       cancelAnimationFrame(frame)
@@ -161,6 +185,7 @@ export default function Particles() {
       screen.disconnect()
       host.removeEventListener('pointermove', move)
       host.removeEventListener('pointerleave', leave)
+      document.removeEventListener('visibilitychange', onVis)
     }
   }, [])
 

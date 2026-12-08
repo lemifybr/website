@@ -254,13 +254,11 @@ html.lenis:has(.inst) {
   justify-content: space-between;
   gap: 20px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  background: rgba(255, 255, 255, 0.96);
   /* Sem borda no topo da página; ela aparece junto com a sombra ao rolar */
   box-shadow: inset 0 0 0 1px transparent;
   pointer-events: auto;
-  transition: box-shadow 0.3s ease;
+  transition: box-shadow 0.25s ease;
 }
 
 .nav.is-scrolled .nav__inner {
@@ -689,38 +687,13 @@ html.lenis:has(.inst) {
   padding: clamp(8px, 1.4vw, 20px);
 }
 
-/* Manchas de cor atrás do vidro: sem elas o desfoque não aparece */
-.foot::before,
-.foot::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.foot::before {
-  left: -10%;
-  bottom: -35%;
-  width: 60%;
-  height: 100%;
-  background: radial-gradient(closest-side, rgba(216, 254, 106, 0.95), rgba(216, 254, 106, 0));
-}
-
-.foot::after {
-  right: -8%;
-  top: -25%;
-  width: 55%;
-  height: 100%;
-  background: radial-gradient(closest-side, rgba(113, 190, 140, 0.75), rgba(113, 190, 140, 0));
-}
-
 .foot__glass {
   padding: 72px 0 28px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.48);
-  backdrop-filter: blur(28px) saturate(1.5);
-  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  background:
+    radial-gradient(60% 110% at 8% 112%, rgba(216, 254, 106, 0.36), rgba(216, 254, 106, 0) 68%),
+    radial-gradient(55% 110% at 94% -10%, rgba(113, 190, 140, 0.28), rgba(113, 190, 140, 0) 68%),
+    #fbfcf9;
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 0 0 1px var(--line), 0 24px 60px -40px rgba(14, 36, 33, 0.35);
 }

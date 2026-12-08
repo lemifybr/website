@@ -1,4 +1,4 @@
-/* Dobras da home institucional: painéis arredondados, títulos centralizados e cartões em grade. */
+/* Dobras da home institucional: painÃ©is arredondados, tÃ­tulos centralizados e cartÃµes em grade. */
 .inst.home {
   background: #fff;
 }
@@ -12,7 +12,7 @@
   max-width: 1240px;
 }
 
-/* Na home o cabeçalho fica levemente mais estreito que os painéis */
+/* Na home o cabeÃ§alho fica levemente mais estreito que os painÃ©is */
 .inst.home .nav__inner {
   width: calc(100% - 2 * clamp(12px, 3vw, 48px));
   max-width: none;
@@ -50,7 +50,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F;
 }
 
-/* ───── Hero ───── */
+/* â”€â”€â”€â”€â”€ Hero â”€â”€â”€â”€â”€ */
 .hero-stage {
   position: relative;
   width: 100%;
@@ -69,7 +69,7 @@
   border: 1px solid var(--line);
 }
 
-/* Mancha suave em verde claro no canto esquerdo, atrás das partículas, para dar profundidade ao liquid glass */
+/* Mancha suave em verde claro no canto esquerdo, atrÃ¡s das partÃ­culas, para dar profundidade ao liquid glass */
 .inst .hero::before {
   content: '';
   position: absolute;
@@ -83,7 +83,7 @@
   background: radial-gradient(closest-side, rgba(216, 254, 106, 0.36), rgba(216, 254, 106, 0));
 }
 
-/* Camada liquid glass: acima das partículas (z-index: -1) e abaixo dos cards (1) e texto/botão (2) */
+/* Camada liquid glass: acima das partÃ­culas (z-index: -1) e abaixo do texto/botÃ£o (2) */
 .hero__glass {
   position: absolute;
   inset: 0;
@@ -91,11 +91,16 @@
   border-radius: inherit;
   pointer-events: none;
   background:
-    radial-gradient(90% 60% at 16% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 60%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(246, 245, 238, 0.06) 100%);
-  backdrop-filter: blur(1.8px) saturate(1.35);
-  -webkit-backdrop-filter: blur(1.8px) saturate(1.35);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+    radial-gradient(90% 60% at 16% 0%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(246, 245, 238, 0.2) 100%);
+  backdrop-filter: blur(2.2px) saturate(1.3);
+  -webkit-backdrop-filter: blur(2.2px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.hero-stage.is-offscreen .hero__glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* Cards flutuantes laterais que sobem primeiro ao rolar o hero */
@@ -110,7 +115,6 @@
 .hcard {
   position: absolute;
   opacity: 0;
-  will-change: transform, opacity;
   font-variant-numeric: tabular-nums;
 }
 
@@ -118,6 +122,10 @@
   border-radius: 20px;
   padding: 18px;
   animation: heroCardFloat var(--float-dur, 6s) ease-in-out var(--float-delay, 0s) infinite;
+}
+
+.hero-stage.is-offscreen .hcard__body {
+  animation-play-state: paused;
 }
 
 @keyframes heroCardFloat {
@@ -145,6 +153,34 @@
   box-shadow: 0 26px 52px -20px rgba(14, 36, 33, 0.44), 0 4px 14px -6px rgba(14, 36, 33, 0.2);
 }
 
+.hcard--sofia .hcard__body {
+  background: linear-gradient(155deg, #f5f9ff 0%, #d8e9ff 100%);
+  color: #102a46;
+  border: 1px solid rgba(74, 122, 186, 0.24);
+  box-shadow: 0 24px 48px -22px rgba(20, 56, 102, 0.24), 0 4px 14px -6px rgba(20, 56, 102, 0.1);
+}
+
+.hcard--iris .hcard__body {
+  background: linear-gradient(155deg, #faf7ff 0%, #e7dbff 100%);
+  color: #261642;
+  border: 1px solid rgba(139, 98, 189, 0.24);
+  box-shadow: 0 24px 48px -22px rgba(68, 36, 114, 0.24), 0 4px 14px -6px rgba(68, 36, 114, 0.1);
+}
+
+.hcard--theo .hcard__body {
+  background: linear-gradient(155deg, #d7e6c7 0%, #c9dbb8 55%, #b8ce9f 100%);
+  color: #192b1a;
+  border: 1px solid rgba(90, 120, 78, 0.36);
+  box-shadow: 0 24px 48px -22px rgba(48, 69, 39, 0.28), 0 4px 14px -6px rgba(48, 69, 39, 0.12);
+}
+
+.hcard--theo .hcard__body {
+  background: linear-gradient(155deg, #d7e6c7 0%, #c9dbb8 55%, #b8ce9f 100%);
+  color: #192b1a;
+  border: 1px solid rgba(90, 120, 78, 0.36);
+  box-shadow: 0 24px 48px -22px rgba(48, 69, 39, 0.28), 0 4px 14px -6px rgba(48, 69, 39, 0.12);
+}
+
 .hcard--sales {
   left: clamp(10px, 1.4vw, 24px);
   top: 12%;
@@ -155,7 +191,7 @@
 
 .hcard--sales .hcard__body {
   display: grid;
-  gap: 16px;
+  gap: 12px;
 }
 
 .hcard--agents {
@@ -207,6 +243,10 @@
   gap: 8px;
 }
 
+.hcard__top--center {
+  align-items: center;
+}
+
 .hcard__label {
   display: block;
   font-size: 12px;
@@ -238,6 +278,16 @@
   line-height: 1.3;
 }
 
+.hcard__pill--sofia {
+  background: rgba(137, 175, 224, 0.34);
+  color: #163e6c;
+}
+
+.hcard__pill--iris {
+  background: rgba(192, 151, 221, 0.36);
+  color: #47256b;
+}
+
 .hcard__bars {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -262,10 +312,19 @@
   background: linear-gradient(180deg, var(--brand) 0%, #5e9d76 62%, #d8fe6a 100%);
 }
 
+.hcard--iris .hcard__bar {
+  background: linear-gradient(180deg, #4b2a78 0%, #8e61c2 58%, #dcc8ff 100%);
+}
+
 .hcard__col small {
   font-size: 10px;
   font-weight: 500;
   color: var(--muted);
+}
+
+.hcard--iris .hcard__label,
+.hcard--iris .hcard__col small {
+  color: #624d82;
 }
 
 .hcard__avatars {
@@ -314,6 +373,58 @@
   background: #c9dbb8;
 }
 
+.hcard__avatar--sofia {
+  width: 36px;
+  height: 36px;
+  background: #bcd8ff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+.hcard__avatar--sofia .hcard__dot {
+  width: 9px;
+  height: 9px;
+  border-color: #eef5ff;
+}
+
+.hcard__avatar--iris {
+  width: 36px;
+  height: 36px;
+  background: #dcc8ff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+.hcard__avatar--iris .hcard__dot {
+  width: 9px;
+  height: 9px;
+  border-color: #f4eeff;
+}
+
+.hcard__avatar--theo {
+  width: 38px;
+  height: 38px;
+  background: #8FA883;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.72);
+}
+
+.hcard__avatar--theo .hcard__dot {
+  width: 9px;
+  height: 9px;
+  border-color: #c9dbb8;
+}
+
+.hcard__avatar--theo {
+  width: 38px;
+  height: 38px;
+  background: #8FA883;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.72);
+}
+
+.hcard__avatar--theo .hcard__dot {
+  width: 9px;
+  height: 9px;
+  border-color: #c9dbb8;
+}
+
 .inst .hcard__avatar img {
   width: 100%;
   height: 100%;
@@ -343,6 +454,67 @@
   display: block;
   font-size: 11.5px;
   color: rgba(255, 255, 255, 0.58);
+}
+
+.hcard__person--light {
+  gap: 9px;
+}
+
+.hcard__person--light strong {
+  font-size: 13.5px;
+  color: #102a46;
+}
+
+.hcard__person--light span {
+  font-size: 11px;
+  color: #4b698a;
+}
+
+.hcard--sofia .hcard__muted,
+.hcard--sofia .hcard__foot {
+  color: #4b698a;
+}
+
+.hcard__person--iris {
+  gap: 9px;
+}
+
+.hcard__person--iris strong {
+  font-size: 13.5px;
+  color: #261642;
+}
+
+.hcard__person--iris span {
+  font-size: 11px;
+  color: #624d82;
+}
+
+.hcard__person--theo {
+  gap: 10px;
+}
+
+.hcard__person--theo strong {
+  font-size: 14px;
+  color: #192b1a;
+}
+
+.hcard__person--theo span,
+.hcard--theo .hcard__label {
+  color: #3d5439;
+}
+
+.hcard__person--theo {
+  gap: 10px;
+}
+
+.hcard__person--theo strong {
+  font-size: 14px;
+  color: #192b1a;
+}
+
+.hcard__person--theo span,
+.hcard--theo .hcard__label {
+  color: #3d5439;
 }
 
 .hcard__metric {
@@ -419,14 +591,6 @@
     right: 10px;
     width: clamp(174px, 13.8vw, 198px);
   }
-
-  .hero__copy .display {
-    max-width: min(22ch, 48vw);
-  }
-
-  .inst .hero__lead {
-    max-width: min(560px, 48vw);
-  }
 }
 
 @media (max-width: 1023px) {
@@ -470,24 +634,115 @@
   gap: 24px;
 }
 
+/* Mini carrossel vertical em um Ãºnico badge branco no topo do hero */
+.hero-ticker {
+  --pill-step: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px 0 18px;
+  margin-bottom: -4px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(28, 64, 59, 0.14);
+  box-shadow: 0 4px 14px -6px rgba(14, 36, 33, 0.16);
+}
+
+.hero-ticker__window {
+  height: var(--pill-step);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.hero-ticker__track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: heroTickerRoll 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hero-stage.is-offscreen .hero-ticker__track {
+  animation-play-state: paused;
+}
+
+.hero-ticker__item {
+  flex: none;
+  height: var(--pill-step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.inst .hero-ticker__item img {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  object-fit: contain;
+  filter: grayscale(1);
+}
+
+@keyframes heroTickerRoll {
+  0%, 12.5% { transform: translate3d(0, 0, 0); }
+  16.66%, 29.16% { transform: translate3d(0, calc(var(--pill-step) * -1), 0); }
+  33.33%, 45.83% { transform: translate3d(0, calc(var(--pill-step) * -2), 0); }
+  50%, 62.5% { transform: translate3d(0, calc(var(--pill-step) * -3), 0); }
+  66.66%, 79.16% { transform: translate3d(0, calc(var(--pill-step) * -4), 0); }
+  83.33%, 95.83% { transform: translate3d(0, calc(var(--pill-step) * -5), 0); }
+  100% { transform: translate3d(0, calc(var(--pill-step) * -6), 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ticker__window {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-ticker__track {
+    animation: none;
+  }
+
+  .hero-ticker__item:not(:first-child) {
+    display: none;
+  }
+}
+
 .hero__copy .display {
-  /* Largura que acomoda o título em duas linhas com a Newsreader */
-  max-width: 24ch;
+  /* Largura que mantÃ©m o tÃ­tulo em duas linhas equilibradas e longe dos cards laterais */
+  max-width: 21ch;
   text-wrap: balance;
 }
 
 .inst .hero__lead {
-  max-width: 640px;
+  max-width: 600px;
   font-size: clamp(16px, 1.3vw, 18px);
   line-height: 1.6;
   color: var(--brand);
+}
+
+@media (min-width: 1024px) {
+  .hero__copy .display {
+    max-width: min(21ch, calc(100vw - 560px));
+  }
+
+  .inst .hero__lead {
+    max-width: min(560px, calc(100vw - 520px));
+  }
 }
 
 .hero__copy .btn {
   margin-top: 12px;
 }
 
-/* Efeito de digitação (Typewriter.jsx). O cursor não ocupa largura, para não mudar a quebra de linha. */
+/* Efeito de digitaÃ§Ã£o (Typewriter.jsx). O cursor nÃ£o ocupa largura, para nÃ£o mudar a quebra de linha. */
 .caret {
   position: relative;
 }
@@ -524,7 +779,7 @@
   }
 }
 
-/* Cursor no lugar do ponto final do título; a última palavra e ele não se separam na quebra de linha */
+/* Cursor no lugar do ponto final do tÃ­tulo; a Ãºltima palavra e ele nÃ£o se separam na quebra de linha */
 .title-end {
   white-space: nowrap;
 }
@@ -538,7 +793,7 @@
   animation: caret-blink 1s steps(1) infinite;
 }
 
-/* Final do título que se alterna (Rotator.jsx): as frases ocupam a mesma célula, numa linha própria */
+/* Final do tÃ­tulo que se alterna (Rotator.jsx): as frases ocupam a mesma cÃ©lula, numa linha prÃ³pria */
 .rotator {
   display: grid;
   justify-items: center;
@@ -557,7 +812,7 @@
   content: attr(data-text);
 }
 
-/* O cursor pisca também com "reduzir movimento": não desloca nada na tela */
+/* O cursor pisca tambÃ©m com "reduzir movimento": nÃ£o desloca nada na tela */
 @media (prefers-reduced-motion: reduce) {
 
   .inst .title-cursor,
@@ -567,7 +822,116 @@
   }
 }
 
-/* ───── O problema ───── */
+/* â”€â”€â”€â”€â”€ Dobra de canais (React Flow apÃ³s o hero) â”€â”€â”€â”€â”€ */
+.inst .cflow {
+  position: relative;
+  z-index: 1;
+  padding: clamp(80px, 7.5vw, 116px) 0 clamp(32px, 4vw, 56px);
+  background: transparent;
+  overflow: visible;
+}
+
+.inst.home .cflow__head {
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+.cflow__badge {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.42em;
+  margin-top: 0.16em;
+  white-space: nowrap;
+}
+
+.cflow__badge-text {
+  position: relative;
+  z-index: 1;
+  font-size: 0.92em;
+}
+
+.cflow__sketch {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% + 0.75em);
+  height: calc(100% + 0.5em);
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.cflow__sketch path {
+  stroke: var(--brand);
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.cflow__badge.is-drawn .cflow__sketch path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s, opacity 0.01s 0.2s;
+}
+
+.cflow__wrap {
+  width: calc(100% - clamp(24px, 4vw, 72px));
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.cflow__canvas {
+  width: 100%;
+  overflow: visible;
+}
+
+.cflow__canvas .react-flow {
+  background: transparent;
+}
+
+.cflow__canvas .react-flow__node {
+  overflow: visible;
+}
+
+.cflow__canvas .react-flow__node[data-id='preview'] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+.cflow__canvas .react-flow__handle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.cflow__canvas .react-flow__pane,
+.cflow__canvas .react-flow__nodes,
+.cflow__canvas .react-flow__edges {
+  pointer-events: none !important;
+}
+
+.cflow.is-paused .react-flow__edge-path {
+  animation-play-state: paused !important;
+}
+
+.cflow__preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(14px, 2vw, 28px);
+  box-shadow: 0 28px 60px -28px rgba(14, 36, 33, 0.36), 0 0 0 1px rgba(28, 64, 59, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cflow__sketch path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* â”€â”€â”€â”€â”€ O problema â”€â”€â”€â”€â”€ */
 .problem {
   padding: clamp(80px, 7vw, 108px) 0 clamp(80px, 9vw, 130px);
 }
@@ -661,19 +1025,13 @@
   font-weight: 500;
 }
 
-/* ───── A virada ───── */
+/* â”€â”€â”€â”€â”€ A virada â”€â”€â”€â”€â”€ */
 .inst .turn {
+  margin-top: clamp(8px, 1.4vw, 20px);
   background: var(--ink);
   color: #fff;
-  min-height: 155svh;
-  padding: 0;
-}
-
-.turn__sticky {
-  position: sticky;
-  top: 84px;
-  min-height: calc(100svh - 100px);
-  padding: clamp(48px, 6vw, 88px) 0;
+  min-height: clamp(440px, 66svh, 660px);
+  padding: clamp(88px, 11vw, 148px) 0;
   display: grid;
   align-content: center;
 }
@@ -687,9 +1045,74 @@
 .inst .turn__title {
   max-width: 19ch;
   font-size: clamp(34px, 5vw, 76px);
-  line-height: 1.1;
+  line-height: 1.2;
   letter-spacing: -0.032em;
   font-weight: 300;
+}
+
+.turn__mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.08em 0.03em 0.16em;
+  margin: -0.08em -0.03em -0.16em;
+}
+
+.turn__word {
+  display: inline-block;
+}
+
+.turn__underline {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.08em;
+  padding-bottom: 0.14em;
+  white-space: nowrap;
+}
+
+.turn__underline svg {
+  position: absolute;
+  left: -0.04em;
+  bottom: -0.14em;
+  width: calc(100% + 0.08em);
+  height: 0.34em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.turn__underline path {
+  fill: none;
+  stroke: var(--lime);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.turn__arc-a {
+  stroke-width: 4.2;
+}
+
+.turn__arc-b {
+  stroke-width: 2.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn__underline path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .turn__arc-b {
+    opacity: 0.78;
+  }
+}
+
+@media (max-width: 640px) {
+  .turn__underline {
+    white-space: normal;
+  }
 }
 
 .inst .turn__lead {
@@ -700,23 +1123,10 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .inst .turn {
-    min-height: auto;
-    padding: clamp(80px, 10vw, 150px) 0;
-  }
-
-  .turn__sticky {
-    position: static;
-    min-height: auto;
-    padding: 0;
-  }
-}
-
-/* ───── Agentes: painel fixo à esquerda, cor de fundo acompanha o agente em foco ───── */
+/* â”€â”€â”€â”€â”€ Agentes: painel fixo Ã  esquerda, cor de fundo acompanha o agente em foco â”€â”€â”€â”€â”€ */
 .agents {
-  /* Mesmas margens e cantos dos painéis (.panel), para as bordas se alinharem */
-  margin: clamp(8px, 1.4vw, 20px) clamp(8px, 1.4vw, 20px) 0;
+  /* Mesmas margens e cantos dos painÃ©is (.panel), para as bordas se alinharem */
+  margin: 0 clamp(8px, 1.4vw, 20px);
   border-radius: clamp(24px, 3vw, 40px);
   padding: 120px 0;
   background: var(--ac, var(--lime));
@@ -749,7 +1159,7 @@
   font-size: clamp(72px, 9vw, 132px);
   font-weight: 400;
   line-height: 0.85;
-  /* A sombra dura mantém as letras legíveis sobre os fundos pastel */
+  /* A sombra dura mantÃ©m as letras legÃ­veis sobre os fundos pastel */
   text-shadow: 0.04em 0.04em 0 var(--ink);
   user-select: none;
 }
@@ -803,27 +1213,15 @@
 }
 
 .inst .agent h3 {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(44px, 6vw, 88px);
-  letter-spacing: -0.015em;
-  line-height: 1.05;
-  padding-top: 0.14em;
+  font-family: 'Bricolage Grotesque Variable', 'Inter Tight', system-ui, sans-serif;
+  font-size: clamp(44px, 6vw, 84px);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  padding-top: 0.08em;
   font-weight: 600;
-  /* Compensa o respiro lateral da letra grande, para o nome começar na mesma linha do badge */
-  margin-left: -0.01em;
 }
 
-/* "L" (Lemi), "Í" (Íris) e "O" (Otto) têm mais respiro que as outras iniciais */
-.inst .agent:nth-child(1) h3,
-.inst .agent:nth-child(6) h3 {
-  margin-left: -0.019em;
-}
-
-.inst .agent:nth-child(4) h3 {
-  margin-left: -0.029em;
-}
-
-/* Função do agente em badge */
+/* FunÃ§Ã£o do agente em badge */
 .agent b {
   display: inline-block;
   margin: 12px 0 10px;
@@ -883,7 +1281,7 @@
   }
 }
 
-/* ───── Segmentos ───── */
+/* â”€â”€â”€â”€â”€ Segmentos â”€â”€â”€â”€â”€ */
 .segs {
   padding: clamp(80px, 9vw, 130px) 0;
 }
@@ -939,7 +1337,7 @@
   color: var(--brand);
 }
 
-/* Traço um pouco mais grosso para o ícone em linha não sumir no tamanho da etiqueta */
+/* TraÃ§o um pouco mais grosso para o Ã­cone em linha nÃ£o sumir no tamanho da etiqueta */
 .seg__icon {
   width: 32px;
   height: 32px;
@@ -999,7 +1397,7 @@
   transform: scale(1.04);
 }
 
-/* Preto e branco até o mouse passar; em telas de toque, sem hover, as fotos ficam coloridas */
+/* Preto e branco atÃ© o mouse passar; em telas de toque, sem hover, as fotos ficam coloridas */
 @media (hover: hover) {
   .inst .seg__media img {
     filter: grayscale(1);
@@ -1010,7 +1408,7 @@
   }
 }
 
-/* ───── Integrações ───── */
+/* â”€â”€â”€â”€â”€ IntegraÃ§Ãµes â”€â”€â”€â”€â”€ */
 .inst .ihub {
   overflow: hidden;
   padding: clamp(72px, 8vw, 116px) 0;
@@ -1054,7 +1452,8 @@
   animation-name: ihubMarqueeRev;
 }
 
-/* O mouse em cima para o carrossel inteiro */
+/* O mouse em cima ou fora da tela pausa o carrossel inteiro */
+.ihub.is-paused .ihub__track,
 .ihub__rows:hover .ihub__track {
   animation-play-state: paused;
 }
@@ -1161,12 +1560,12 @@
   to { transform: translateX(0); }
 }
 
-/* ───── Blog na home ───── */
+/* â”€â”€â”€â”€â”€ Blog na home â”€â”€â”€â”€â”€ */
 .inst.home .latest {
   padding: clamp(80px, 9vw, 130px) 0;
 }
 
-/* ───── Perguntas frequentes na home: 2 colunas minimalista com linhas divisórias ───── */
+/* â”€â”€â”€â”€â”€ Perguntas frequentes na home: 2 colunas minimalista com linhas divisÃ³rias â”€â”€â”€â”€â”€ */
 .inst.home .faq {
   background: #fff;
   padding: clamp(84px, 9vw, 132px) 0;
@@ -1285,7 +1684,7 @@
   overflow: hidden;
 }
 
-/* ───── Contato ───── */
+/* â”€â”€â”€â”€â”€ Contato â”€â”€â”€â”€â”€ */
 .inst .contact {
   position: relative;
   isolation: isolate;
@@ -1371,7 +1770,7 @@
   }
 }
 
-/* ───── Responsivo ───── */
+/* â”€â”€â”€â”€â”€ Responsivo â”€â”€â”€â”€â”€ */
 @media (max-width: 1100px) {
   .seg {
     grid-template-columns: minmax(0, 1fr);
@@ -1490,15 +1889,14 @@
   }
 }
 
-/* ───── Títulos da home: começam em minúscula e com mais peso ───── */
+/* â”€â”€â”€â”€â”€ TÃ­tulos da home: Bricolage Grotesque (mesma famÃ­lia display das pÃ¡ginas de produto e API) â”€â”€â”€â”€â”€ */
 .inst.home .display,
 .inst.home .h2,
 .inst.home .faq__head .h2,
 .inst.home .turn__title,
 .inst.home .seg__text h3 {
-  font-family: 'Newsreader', Georgia, serif;
-  /* Serifa pede menos aperto entre as letras que a fonte do texto */
-  letter-spacing: -0.015em;
+  font-family: 'Bricolage Grotesque Variable', 'Inter Tight', system-ui, sans-serif;
+  letter-spacing: -0.03em;
 }
 
 .inst.home .display,
@@ -1509,11 +1907,4 @@
 
 .inst.home .turn__title {
   font-weight: 500;
-}
-
-.inst.home .display::first-letter,
-.inst.home .h2::first-letter,
-.inst.home .turn__title::first-letter,
-.inst.home .seg__text h3::first-letter {
-  text-transform: lowercase;
 }
