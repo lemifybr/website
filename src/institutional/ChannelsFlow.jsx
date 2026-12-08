@@ -22,7 +22,7 @@ function ChannelGlyph({ icon, size, label }) {
       viewBox="0 0 24 24"
       width={size}
       height={size}
-      fill="#1C403B"
+      fill="#0D0F17"
       role="img"
       aria-label={label}
     >
@@ -39,9 +39,9 @@ const getChannelStyle = (nodeSize) => ({
   alignItems: 'center',
   justifyContent: 'center',
   background: '#fff',
-  border: '2px solid #1C403B',
+  border: '1px solid #e6e6e6',
   borderRadius: '50%',
-  boxShadow: 'none',
+  boxShadow: '0 2px 8px rgba(13, 15, 23, 0.05)',
 })
 
 const PREVIEW_NODE_STYLE = {
@@ -96,7 +96,7 @@ export default function ChannelsFlow() {
         source: ch.id,
         target: 'preview',
         animated: true,
-        style: { stroke: '#1C403B', strokeDasharray: '8 6', strokeWidth: 2 },
+        style: { stroke: '#0D0F17', strokeDasharray: '6 6', strokeWidth: 1.8, opacity: 0.45 },
       })),
     [],
   )

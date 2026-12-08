@@ -363,9 +363,9 @@ const PHOTOS = { clinicas: phClinicas, varejo: phVarejo, restaurantes: phRestaur
 const SEGMENTS = [
   { n: 'Clínicas', ic: 'clinicas', alt: 'Profissional de saúde com uniforme verde e estetoscópio', t: 'Agenda cheia sem a recepção parar', d: 'A IA agenda, confirma e remarca consultas pelo WhatsApp, e a sua equipe cuida de quem está na sala de espera.' },
   { n: 'Varejo', ic: 'varejo', alt: 'Vendedora de avental verde atendendo numa floricultura', t: 'Responda na hora e feche mais vendas', d: 'A IA responde dúvidas de estoque, preço e entrega e leva o cliente até a compra, mesmo quando a loja está cheia ou fechada.' },
-  { n: 'Restaurantes', ic: 'restaurantes', alt: 'Atendente de avental verde servindo no balcão de um café', t: 'Pedidos e dúvidas sem fila, no horário de pico', d: 'A IA atende dúvidas de cardápio, anota pedidos e avisa a cozinha, enquanto você cuida do balcão e das entregas.' },
-  { n: 'Imobiliárias', ic: 'imobiliarias', alt: 'Corretora de terno verde caminhando pela cidade', t: 'Cada interessado atendido, cada visita marcada', d: 'A IA responde quem pergunta sobre um imóvel, entende o que a pessoa procura e marca a visita na sua agenda.' },
-  { n: 'Beleza e estética', ic: 'beleza', alt: 'Cabeleireira de blusa verde-clara arrumando o cabelo de um cliente', t: 'Agenda preenchida e clientes de volta', d: 'A IA preenche os horários, lembra o cliente do atendimento e chama de volta quem sumiu.' },
+  { n: 'Restaurantes', ic: 'restaurantes', alt: 'Chef de cozinha preparando prato em restaurante', t: 'Pedidos e dúvidas sem fila, no horário de pico', d: 'A IA atende dúvidas de cardápio, anota pedidos e avisa a cozinha, enquanto você cuida do balcão e das entregas.' },
+  { n: 'Imobiliárias', ic: 'imobiliarias', alt: 'Corretor de imóveis de terno entregando as chaves de uma casa', t: 'Cada interessado atendido, cada visita marcada', d: 'A IA responde quem pergunta sobre um imóvel, entende o que a pessoa procura e marca a visita na sua agenda.' },
+  { n: 'Beleza e estética', ic: 'beleza', alt: 'Esteticista realizando procedimento facial em clínica de estética', t: 'Agenda preenchida e clientes de volta', d: 'A IA preenche os horários, lembra o cliente do atendimento e chama de volta quem sumiu.' },
 ]
 
 /** Segmentos atendidos em grade: o primeiro ocupa a largura toda, os demais vão em duas colunas. */
@@ -408,12 +408,12 @@ export function Products() {
 
 /* ───────────── Agentes: painel sticky troca com o scroll ───────────── */
 const AGENTS = [
-  { n: 'Lemi', r: 'Atendimento', d: 'Atende na hora, em todos os canais.', img: lemi, alt: 'Lemi, mascote amarelo de moletom verde, acenando', c: '#d8fe6a', b: '#f0ff8d' },
-  { n: 'Sofia', r: 'Agendamento', d: 'Agenda, confirma e remarca.', img: sofia, alt: 'Sofia, mascote azul de laço lima, piscando', c: '#bcd8ff', b: '#89AFE0' },
-  { n: 'Theo', r: 'Vendas', d: 'Cuida das vendas e do funil.', img: theo, alt: 'Theo, mascote verde-sálvia de gravata', c: '#c9dbb8', b: '#8FA883' },
-  { n: 'Otto', r: 'Enriquecimento', d: 'Completa o cadastro de cada cliente.', img: otto, alt: 'Otto, mascote rosa com as mãos no rosto', c: '#ffc9d6', b: '#F9A2AA' },
-  { n: 'Nico', r: 'Orçamentos', d: 'Monta orçamentos na hora, direto na conversa.', img: nico, alt: 'Nico, mascote laranja de jaqueta verde, sorrindo', c: '#ffcfa8', b: '#F5A35C' },
-  { n: 'Íris', r: 'Relatórios', d: 'Transforma conversas em números para decidir.', img: iris, alt: 'Íris, mascote lilás de óculos, pensativa', c: '#dcc8ff', b: '#C097DD' },
+  { n: 'Lemi', r: 'Atendimento', d: 'Atende na hora, em todos os canais.', img: lemi, alt: 'Lemi, mascote amarelo de moletom verde, acenando', c: '#ecfccb', b: '#ecfccb' },
+  { n: 'Sofia', r: 'Agendamento', d: 'Agenda, confirma e remarca.', img: sofia, alt: 'Sofia, mascote azul de laço lima, piscando', c: '#dcf0fe', b: '#dcf0fe' },
+  { n: 'Theo', r: 'Vendas', d: 'Cuida das vendas e do funil.', img: theo, alt: 'Theo, mascote verde-sálvia de gravata', c: '#e6fbf0', b: '#e6fbf0' },
+  { n: 'Otto', r: 'Enriquecimento', d: 'Completa o cadastro de cada cliente.', img: otto, alt: 'Otto, mascote rosa com as mãos no rosto', c: '#fce7f3', b: '#fce7f3' },
+  { n: 'Nico', r: 'Orçamentos', d: 'Monta orçamentos na hora, direto na conversa.', img: nico, alt: 'Nico, mascote laranja de jaqueta verde, sorrindo', c: '#fff2e0', b: '#fff2e0' },
+  { n: 'Íris', r: 'Relatórios', d: 'Transforma conversas em números para decidir.', img: iris, alt: 'Íris, mascote lilás de óculos, pensativa', c: '#f3f0fe', b: '#f3f0fe' },
 ]
 
 export function Agents() {
@@ -505,23 +505,25 @@ export function Faq() {
 /* ───────────── Contato ───────────── */
 export function Contact() {
   return (
-    <section className="contact panel" id="contato" aria-labelledby="contato-titulo">
-      <div className="wrap contact__grid">
-        <div className="contact__copy">
-          <div className="contact__head">
-            <h2 id="contato-titulo" className="display display--light">
-              {tr('Coloque os Lemis para trabalhar no seu atendimento.')}
-            </h2>
-            <p className="contact__lead">
-              {tr('Um especialista chama você no WhatsApp para marcar a demonstração.')}
-            </p>
+    <div className="contact-band">
+      <section className="contact panel" id="contato" aria-labelledby="contato-titulo">
+        <div className="wrap contact__grid">
+          <div className="contact__copy">
+            <div className="contact__head">
+              <h2 id="contato-titulo" className="display display--light">
+                {tr('Coloque os Lemis para trabalhar no seu atendimento.')}
+              </h2>
+              <p className="contact__lead">
+                {tr('Um especialista chama você no WhatsApp para marcar a demonstração.')}
+              </p>
+            </div>
+            <a className="btn btn--lime" href={SITE.demo} target="_blank" rel="noopener noreferrer">
+              {tr('Agendar demonstração')}
+            </a>
           </div>
-          <a className="btn btn--lime" href={SITE.demo} target="_blank" rel="noopener noreferrer">
-            {tr('Agendar demonstração')}
-          </a>
+          <img className="contact__crew" src={crew} alt={tr('Os agentes do Lemify reunidos, em pé, aguardando o contato')} loading="lazy" decoding="async" />
         </div>
-        <img className="contact__crew" src={crew} alt={tr('Os agentes do Lemify reunidos, em pé, aguardando o contato')} loading="lazy" decoding="async" />
-      </div>
-    </section>
+      </section>
+    </div>
   )
 }

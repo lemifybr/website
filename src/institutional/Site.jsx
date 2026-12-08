@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import './site.css'
 import './home.css'
 import { tr } from './i18n.js'

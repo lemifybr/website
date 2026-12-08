@@ -315,8 +315,8 @@ export default function Hero() {
                 </linearGradient>
               </defs>
               <path d="M2 36 C24 32, 34 21, 54 24 C76 27, 86 13, 108 15 C130 17, 142 6, 174 8 L174 44 L2 44 Z" fill="url(#hero-bookings-grad)" />
-              <path d="M2 36 C24 32, 34 21, 54 24 C76 27, 86 13, 108 15 C130 17, 142 6, 174 8" stroke="#1e497a" strokeWidth="2.2" strokeLinecap="round" />
-              <circle cx="174" cy="8" r="3.5" fill="#1e497a" stroke="#d8fe6a" strokeWidth="2" />
+              <path d="M2 36 C24 32, 34 21, 54 24 C76 27, 86 13, 108 15 C130 17, 142 6, 174 8" stroke="#0d0f17" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="174" cy="8" r="3.5" fill="#0d0f17" stroke="#dcf0fe" strokeWidth="2" />
             </svg>
             <div className="hcard__foot">
               <i />

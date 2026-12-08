@@ -1,16 +1,24 @@
-/* Site institucional Lemify — escopo .inst para não colidir com a landing do produto (/lemify) */
+/* Site institucional Lemify — estética minimalista monocromática inspirada em helloabdullah.com */
 .inst {
-  --brand: #1c403b;
-  --ink: #0e2421;
-  --lime: #d8fe6a;
-  --cream: #f6f5ee;
-  --mint: #e3efe4;
-  --muted: #5d6d69;
-  --line: rgba(28, 64, 59, 0.14);
-  --panel: #eef0ea;
-  --r: 14px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  font-family: 'Inter Tight', 'Poppins', system-ui, sans-serif;
+  --brand: #122c28;
+  --brand-hover: #1a3b36;
+  --ink: #0d0f17;
+  --text: #171717;
+  --lime: #e6fbf0;
+  --cream: #ffffff;
+  --mint: #e6fbf0;
+  --muted: #666666;
+  --line: #e6e6e6;
+  --panel: #f7f7f7;
+  --pastel-lavender: #f3f0fe;
+  --pastel-peach: #fff2e0;
+  --pastel-sky: #dcf0fe;
+  --pastel-mint: #e6fbf0;
+  --r: 28px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Instrument Sans', 'Inter Tight', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
   color: var(--ink);
   background: var(--cream);
   overflow-x: clip;
@@ -71,26 +79,30 @@ html.lenis:has(.inst) {
   overflow: hidden;
 }
 
-/* ───── Tipografia ───── */
+/* ───── Tipografia (Bricolage Grotesque com optical sizing para títulos, igual ao helloabdullah.com) ───── */
 .inst .display {
+  font-family: 'Bricolage Grotesque', 'Bricolage Grotesque Variable', 'Instrument Sans', system-ui, sans-serif;
+  font-optical-sizing: auto;
   font-size: clamp(40px, 5.2vw, 76px);
-  line-height: 1.06;
-  letter-spacing: -0.032em;
-  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 700;
 }
 
 .inst .display--light {
   color: #fff;
-  font-size: clamp(32px, 4.2vw, 60px);
-  line-height: 1.1;
+  font-size: clamp(32px, 4.2vw, 56px);
+  line-height: 1.08;
   max-width: 21ch;
 }
 
 .inst .h2 {
-  font-size: clamp(31px, 3.9vw, 54px);
-  line-height: 1.12;
-  letter-spacing: -0.028em;
-  font-weight: 500;
+  font-family: 'Bricolage Grotesque', 'Bricolage Grotesque Variable', 'Instrument Sans', system-ui, sans-serif;
+  font-optical-sizing: auto;
+  font-size: clamp(32px, 3.8vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 700;
   display: block;
   text-wrap: balance;
 }
@@ -99,185 +111,199 @@ html.lenis:has(.inst) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
-  color: var(--brand);
-  background: #fff;
-  padding: 7px 18px;
+  color: var(--ink);
+  background: var(--panel);
+  padding: 7px 16px;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--line);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .inst .head {
-  max-width: 820px;
-  margin-bottom: 56px;
+  max-width: 780px;
+  margin-bottom: 52px;
 }
 
 .inst .head__p {
-  margin-top: 18px;
-  font-size: 17px;
-  line-height: 1.55;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--muted);
 }
 
-/* Painel: bloco arredondado, solto das bordas da tela */
+/* Painel: bloco arredondado */
 .inst .panel {
-  margin-inline: clamp(8px, 1.4vw, 20px);
-  border-radius: clamp(24px, 3vw, 40px);
+  margin-inline: clamp(12px, 2vw, 28px);
+  border-radius: clamp(24px, 2.5vw, 32px);
   background: var(--panel);
 }
 
-/* ───── Botões ───── */
+/* ───── Botões (pílulas arredondadas estilo helloabdullah) ───── */
 .inst .btn {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 10px;
   font: inherit;
   font-weight: 500;
-  font-size: 16px;
-  line-height: 1.5;
-  padding: 13px 28px;
-  border-radius: 10px;
+  font-size: 15.5px;
+  line-height: 1.4;
+  padding: 14px 28px;
+  border-radius: 999px;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
   position: relative;
 }
 
+.inst .btn:active {
+  transform: scale(0.97);
+}
+
 .inst .btn:focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
 .inst .btn--lime:focus-visible,
 .inst .btn--glass:focus-visible,
 .inst .btn--outline-light:focus-visible {
-  outline-color: var(--lime);
+  outline-color: #fff;
 }
 
 .inst .btn--sm {
-  padding: 9px 22px;
+  padding: 9px 20px;
   font-size: 14.5px;
-  min-width: 104px;
+  min-width: 96px;
   justify-content: center;
 }
 
 .inst .btn--lg {
-  padding: 17px 32px;
-  font-size: 17px;
+  padding: 16px 32px;
+  font-size: 16px;
 }
 
 .inst .btn--dark {
   background: var(--brand);
   color: #fff;
+  box-shadow: 0 1px 3px rgba(18, 44, 40, 0.16);
 }
 
 .inst .btn--dark:hover {
-  background: var(--ink);
+  background: var(--brand-hover);
 }
 
 .inst .btn--lime {
-  background: var(--lime);
+  background: #fff;
   color: var(--brand);
 }
 
 .inst .btn--lime:hover {
-  background: #e6ff93;
+  background: #f0f0f0;
 }
 
 .inst .btn--ghost {
-  color: var(--brand);
+  color: var(--ink);
   background: #fff;
   border-color: var(--line);
 }
 
 .inst .btn--ghost:hover {
-  border-color: var(--brand);
+  border-color: var(--ink);
 }
 
 .inst .btn--outline {
-  color: var(--brand);
+  color: var(--ink);
   background: #fff;
   border-color: var(--line);
 }
 
 .inst .btn--outline:hover {
-  border-color: var(--brand);
+  background: var(--panel);
+  border-color: #d4d4d4;
 }
 
-/* Botão sem efeito no hover (Cadastre-se do topo) */
-.inst .btn--still,
+/* Botão secundário do topo (pílula cinza clara estilo Resume) */
+.inst .btn--still {
+  color: var(--ink);
+  background: var(--panel);
+  border-color: transparent;
+}
+
 .inst .btn--still:hover {
-  color: var(--brand);
-  background: #fff;
+  color: var(--ink);
+  background: #ececec;
+  border-color: transparent;
 }
 
 .inst .btn--outline-light {
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: rgba(230, 230, 230, 0.3);
 }
 
 .inst .btn--outline-light:hover {
-  background: #fff;
-  color: var(--brand);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #fff;
+  color: #fff;
 }
 
 .inst .btn--glass {
   color: #fff;
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(14px);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .inst .btn--glass:hover {
   background: #fff;
-  color: var(--brand);
+  color: var(--ink);
 }
 
-/* ───── Nav ───── */
+/* ───── Nav (dock central em pílula cinza com item ativo branco) ───── */
 .nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 12px 0;
-  pointer-events: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.nav.is-scrolled {
+  border-bottom-color: #efefef;
 }
 
 .nav__inner {
   width: calc(100% - 72px);
-  max-width: 1480px;
+  max-width: 1400px;
+  height: 84px;
   margin-inline: auto;
-  padding: 9px 9px 9px 24px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.96);
-  /* Sem borda no topo da página; ela aparece junto com a sombra ao rolar */
-  box-shadow: inset 0 0 0 1px transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   pointer-events: auto;
-  transition: box-shadow 0.25s ease;
 }
 
 .nav.is-scrolled .nav__inner {
-  box-shadow: inset 0 0 0 1px var(--line), 0 18px 40px -26px rgba(14, 36, 33, 0.4);
+  box-shadow: none;
 }
 
-/* Com o menu visível: laterais iguais deixam os itens no centro da página, e não entre o logo e os botões.
-   Em telas apertadas a lateral dos botões cresce o necessário e o menu se desloca em vez de sobrepor. */
 @media (min-width: 1101px) {
   .nav__inner {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
-    /* Respiro igual dos dois lados; o recuo extra do logo vai nele mesmo, para não puxar o centro */
-    padding-inline: 9px;
+    padding-inline: 0;
   }
 
   .nav__logo {
     justify-self: start;
-    margin-left: 15px;
+    margin-left: 0;
   }
 
   .nav__actions {
@@ -286,7 +312,7 @@ html.lenis:has(.inst) {
 }
 
     .nav__logo img {
-      height: 28px;
+      height: 26px;
       width: auto;
     }
 
@@ -294,22 +320,26 @@ html.lenis:has(.inst) {
       display: flex;
       align-items: center;
       gap: 4px;
-      font-size: 15px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--panel);
+      font-size: 14.5px;
     }
 
     .nav__links>a,
     .dd__btn {
-      padding: 10px 14px;
-      border-radius: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      transition: background-color 0.2s ease, color 0.2s ease;
-      background: none;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      background: transparent;
       border: 0;
       font: inherit;
-      color: var(--muted);
+      font-weight: 600;
+      color: #24292e;
       cursor: pointer;
     }
 
@@ -317,21 +347,22 @@ html.lenis:has(.inst) {
 
       .nav__links>a,
       .dd__btn {
-        padding: 10px 10px;
-        font-size: 14.5px;
+        padding: 8px 12px;
+        font-size: 14px;
       }
     }
 
     .nav__links>a:hover,
-    .nav__links>a[aria-current],
     .dd:hover .dd__btn,
     .dd:focus-within .dd__btn {
-      background: var(--panel);
       color: var(--ink);
     }
 
     .nav__links>a[aria-current] {
-      font-weight: 500;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
     }
 
     .dd {
@@ -677,25 +708,24 @@ html.lenis:has(.inst) {
 
     /* ───── Missão ───── */
 
-/* ───── Rodapé ───── */
+/* ───── Rodapé (limpo e flat sobre faixa #f7f7f7) ───── */
 .foot {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #fff;
+  background: var(--panel);
   color: var(--ink);
-  padding: clamp(8px, 1.4vw, 20px);
+  padding: 0 clamp(12px, 2vw, 28px) clamp(20px, 2.6vw, 36px);
 }
 
 .foot__glass {
-  padding: 72px 0 28px;
-  border-radius: 18px;
-  background:
-    radial-gradient(60% 110% at 8% 112%, rgba(216, 254, 106, 0.36), rgba(216, 254, 106, 0) 68%),
-    radial-gradient(55% 110% at 94% -10%, rgba(113, 190, 140, 0.28), rgba(113, 190, 140, 0) 68%),
-    #fbfcf9;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 0 1px var(--line), 0 24px 60px -40px rgba(14, 36, 33, 0.35);
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: 64px 0 28px;
+  border-radius: clamp(24px, 2.5vw, 32px);
+  background: #fff;
+  border: none;
+  box-shadow: none;
 }
 
 /* Pontos interativos atrás do conteúdo do hero (Particles.jsx) */
@@ -737,14 +767,14 @@ html.lenis:has(.inst) {
 }
 
 .foot__social a {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
   display: grid;
   place-items: center;
   background: #fff;
-  box-shadow: inset 0 0 0 1px var(--line);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  border: 1px solid var(--line);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
 }
 
 .foot__social a svg {
@@ -754,7 +784,9 @@ html.lenis:has(.inst) {
 
 .foot__social a:hover {
   background: var(--brand);
-  color: var(--lime);
+  border-color: var(--brand);
+  color: #fff;
+  transform: scale(1.05);
 }
 
 .foot nav {

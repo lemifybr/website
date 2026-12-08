@@ -48,8 +48,8 @@ export default function Particles() {
           const x = offsetX + c * GAP
           const dx = x - cx
           const edgeFade = 1 - Math.min(1, (Math.hypot(dx, dy) / maxEdge) * 0.65)
-          const alpha = (0.06 + edgeFade * 0.1).toFixed(3)
-          bctx.fillStyle = `rgba(28, 64, 59, ${alpha})`
+          const alpha = (0.04 + edgeFade * 0.08).toFixed(3)
+          bctx.fillStyle = `rgba(13, 15, 23, ${alpha})`
           bctx.beginPath()
           bctx.arc(x, y, BASE_R, 0, Math.PI * 2)
           bctx.fill()
@@ -99,11 +99,11 @@ export default function Particles() {
       ctx.clearRect(0, 0, width, height)
       ctx.drawImage(base, 0, 0, width, height)
 
-      // Halo suave em verde-lima acompanhando o ponto de foco
+      // Halo suave pastel (lavanda/azul-céu) acompanhando o ponto de foco
       const glow = ctx.createRadialGradient(center.x, center.y, 0, center.x, center.y, GLOW_R)
-      glow.addColorStop(0, 'rgba(216, 254, 106, 0.26)')
-      glow.addColorStop(0.45, 'rgba(130, 196, 120, 0.08)')
-      glow.addColorStop(1, 'rgba(216, 254, 106, 0)')
+      glow.addColorStop(0, 'rgba(220, 240, 254, 0.42)')
+      glow.addColorStop(0.5, 'rgba(243, 240, 254, 0.24)')
+      glow.addColorStop(1, 'rgba(243, 240, 254, 0)')
       ctx.fillStyle = glow
       ctx.fillRect(
         Math.max(0, center.x - GLOW_R),
@@ -131,11 +131,9 @@ export default function Particles() {
           const norm = 1 - Math.sqrt(d2) / DOT_INFLUENCE_R
           const k = norm * norm * (3 - 2 * norm) // smoothstep
           const radius = BASE_R + (MAX_R - BASE_R) * k
-          const alpha = (0.14 + k * 0.42).toFixed(3)
+          const alpha = (0.1 + k * 0.34).toFixed(3)
 
-          ctx.fillStyle = k > 0.55
-            ? `rgba(28, 64, 59, ${alpha})`
-            : `rgba(74, 128, 96, ${alpha})`
+          ctx.fillStyle = `rgba(13, 15, 23, ${alpha})`
           ctx.beginPath()
           ctx.arc(x, y, radius, 0, Math.PI * 2)
           ctx.fill()

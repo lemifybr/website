@@ -104,9 +104,9 @@ export const TRANSLATIONS = [
   ['A IA preenche os horários, lembra o cliente do atendimento e chama de volta quem sumiu.', 'AI fills open slots, reminds clients of their appointments and follows up with those who stopped coming.', 'La IA llena los horarios libres, le recuerda la cita al cliente y vuelve a contactar a quienes dejaron de venir.'],
   ['Profissional de saúde com uniforme verde e estetoscópio', 'Health professional in green scrubs with a stethoscope', 'Profesional de la salud con uniforme verde y estetoscopio'],
   ['Vendedora de avental verde atendendo numa floricultura', 'Shop assistant in a green apron serving at a flower shop', 'Vendedora con delantal verde atendiendo en una florería'],
-  ['Atendente de avental verde servindo no balcão de um café', 'Server in a green apron at a café counter', 'Persona con delantal verde atendiendo en el mostrador de una cafetería'],
-  ['Corretora de terno verde caminhando pela cidade', 'Real estate agent in a green suit walking through the city', 'Agente inmobiliaria con traje verde caminando por la ciudad'],
-  ['Cabeleireira de blusa verde-clara arrumando o cabelo de um cliente', 'Hairdresser in a light green top styling a client’s hair', 'Peluquera con blusa verde claro peinando a un cliente'],
+  ['Chef de cozinha preparando prato em restaurante', 'Male chef preparing a dish in a restaurant kitchen', 'Chef preparando un plato en la cocina de un restaurante'],
+  ['Corretor de imóveis de terno entregando as chaves de uma casa', 'Male real estate agent in a suit handing over house keys', 'Agente inmobiliario con traje entregando las llaves de una casa'],
+  ['Esteticista realizando procedimento facial em clínica de estética', 'Esthetician performing a facial treatment in a modern beauty clinic', 'Esteticista realizando un tratamiento facial en una clínica de estética'],
   ['Agendar demonstração', 'Book a demo', 'Agendar demostración'],
 
   /* Integrações */
