@@ -715,39 +715,7 @@
   }
 }
 
-.title-end {
-  white-space: nowrap;
-}
-
-.title-cursor {
-  display: inline-block;
-  width: 0.08em;
-  height: 0.72em;
-  margin-left: 0.08em;
-  background: currentColor;
-  animation: caret-blink 1s steps(1) infinite;
-}
-
-.rotator {
-  display: grid;
-  justify-items: center;
-}
-
-.rotator > :not(.sr) {
-  grid-area: 1 / 1;
-}
-
-.rotator__ghost {
-  visibility: hidden;
-  padding-right: 0.16em;
-}
-
-.rotator__ghost::before {
-  content: attr(data-text);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .inst .title-cursor,
   .inst .caret:not(.is-done)::after {
     animation-duration: 1s !important;
     animation-iteration-count: infinite !important;
@@ -1233,7 +1201,6 @@
   padding: clamp(92px, 9vw, 132px) 0;
 }
 
-.segs__head .eyebrow,
 .segs .eyebrow {
   background: #fff;
 }
@@ -1503,11 +1470,6 @@
 
 .inst .ihub__foot .btn--lime:hover {
   background: var(--brand-hover);
-}
-
-.inst .ihub__caption {
-  font-size: 14.5px;
-  color: var(--muted);
 }
 
 @keyframes ihubMarquee {

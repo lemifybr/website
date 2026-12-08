@@ -1,6 +1,6 @@
 // Resumo da API pública do Lemify (fonte: https://docs.lemify.com.br/api-docs/).
 export const API_BASE = 'https://api.lemify.com.br'
-export const API_DOCS_BASE = 'https://docs.lemify.com.br'
+const API_DOCS_BASE = 'https://docs.lemify.com.br'
 export const API_FULL_REFERENCE = `${API_DOCS_BASE}/api-docs/`
 
 export const SERVERS = [

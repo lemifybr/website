@@ -66,19 +66,6 @@ html:has(.inst) {
   scroll-padding-top: 90px;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-html.lenis:has(.inst) {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
 /* ───── Tipografia (Bricolage Grotesque com optical sizing para títulos, igual ao helloabdullah.com) ───── */
 .inst .display {
   font-family: 'Bricolage Grotesque', 'Bricolage Grotesque Variable', 'Instrument Sans', system-ui, sans-serif;
@@ -326,8 +313,7 @@ html.lenis:has(.inst) {
       font-size: 14.5px;
     }
 
-    .nav__links>a,
-    .dd__btn {
+    .nav__links>a {
       padding: 8px 16px;
       border-radius: 999px;
       display: inline-flex;
@@ -345,16 +331,13 @@ html.lenis:has(.inst) {
 
     @media (max-width: 1240px) {
 
-      .nav__links>a,
-      .dd__btn {
+      .nav__links>a {
         padding: 8px 12px;
         font-size: 14px;
       }
     }
 
-    .nav__links>a:hover,
-    .dd:hover .dd__btn,
-    .dd:focus-within .dd__btn {
+    .nav__links>a:hover {
       color: var(--ink);
     }
 
@@ -363,132 +346,6 @@ html.lenis:has(.inst) {
       color: var(--ink);
       font-weight: 600;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
-    }
-
-    .dd {
-      position: relative;
-    }
-
-    .dd__btn i {
-      width: 7px;
-      height: 7px;
-      border-right: 2px solid currentColor;
-      border-bottom: 2px solid currentColor;
-      transform: rotate(45deg) translateY(-2px);
-      transition: transform 0.3s;
-    }
-
-    .dd:hover .dd__btn i {
-      transform: rotate(225deg);
-    }
-
-    .dd__panel {
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      margin-top: 8px;
-      background: #fff;
-      border-radius: 12px;
-      padding: 10px;
-      box-shadow: 0 30px 70px -20px rgba(14, 36, 33, 0.35), 0 0 0 1px var(--line);
-      opacity: 0;
-      visibility: hidden;
-      transform: translate(-50%, 10px) scale(0.98);
-      transition: opacity 0.25s, transform 0.35s var(--ease), visibility 0.25s;
-    }
-
-    .dd:hover .dd__panel,
-    .dd:focus-within .dd__panel {
-      opacity: 1;
-      visibility: visible;
-      transform: translate(-50%, 0) scale(1);
-    }
-
-    .dd__panel--list {
-      width: 320px;
-    }
-
-    .dd__item {
-      display: grid;
-      gap: 2px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      transition: background 0.2s;
-    }
-
-    .dd__item:hover {
-      background: var(--cream);
-    }
-
-    .dd__item span {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .dd__panel--products {
-      width: 440px;
-    }
-
-    .dd__prod {
-      display: flex;
-      gap: 14px;
-      padding: 10px;
-      border-radius: 10px;
-      align-items: center;
-      transition: background 0.2s;
-    }
-
-    .dd__prod:hover {
-      background: var(--cream);
-    }
-
-    .dd__prod img {
-      width: 72px;
-      height: 72px;
-      border-radius: 8px;
-      object-fit: cover;
-      flex: none;
-    }
-
-    .dd__prod div {
-      display: grid;
-      gap: 2px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .dd__prod strong {
-      color: var(--ink);
-      font-size: 16px;
-    }
-
-    .dd__prod em {
-      font-style: normal;
-      font-weight: 400;
-      color: var(--muted);
-    }
-
-    .dd__prod b {
-      font-size: 11px;
-      width: fit-content;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: #ececea;
-      color: var(--muted);
-    }
-
-    .dd__prod b.ok {
-      background: var(--lime);
-      color: var(--brand);
-    }
-
-    .dd__all {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 14px;
-      font-weight: 600;
-      color: var(--brand);
     }
 
     .nav__actions {
@@ -683,30 +540,18 @@ html.lenis:has(.inst) {
       justify-content: center;
     }
 
-    /* ───── Produtos ───── */
-    .products {
-      padding: 80px 0 100px;
-    }
-
+    /* ───── Badges ───── */
     .badge {
-      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 7px 16px;
-      border-radius: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
       color: var(--brand);
-      background: rgba(255, 255, 255, 0.38);
-      backdrop-filter: blur(14px) saturate(1.5);
-      -webkit-backdrop-filter: blur(14px) saturate(1.5);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75), 0 6px 18px -8px rgba(14, 36, 33, 0.25);
+      background: #fff;
+      border: 1px solid var(--line);
     }
-
-    .badge--ok {
-      background: rgba(255, 255, 255, 0.45);
-    }
-
-    /* ───── Sobre ───── */
-
-    /* ───── Missão ───── */
 
 /* ───── Rodapé (limpo e flat sobre faixa #f7f7f7) ───── */
 .foot {

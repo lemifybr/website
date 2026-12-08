@@ -7,10 +7,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 export { gsap, ScrollTrigger }
 
-export const canHover = () =>
-  typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
-
-export const prefersReducedMotion = () =>
+const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**

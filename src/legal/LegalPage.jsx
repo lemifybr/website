@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import '../institutional/site.css'
 import './legal.css'
 import Header from '../institutional/Header.jsx'

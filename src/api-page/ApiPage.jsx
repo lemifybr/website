@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import '../institutional/site.css'
 import './apiPage.css'
 import { useScrollMotion, useSmoothScroll, ScrollTrigger } from '../institutional/motion.jsx'
@@ -265,7 +265,8 @@ export default function ApiPage() {
                       setOpenFaq((cur) => (cur === idx ? null : idx))
                     }}
                   >
-                    {f.q}
+                    <span>{f.q}</span>
+                    <span className="faq__icon" aria-hidden="true" />
                   </summary>
                   <p>{f.a}</p>
                 </details>

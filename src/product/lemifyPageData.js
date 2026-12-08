@@ -115,8 +115,7 @@ export const AI_AGENTS_SECTION = {
       description:
         'Consulta as informações e regras da sua empresa, responde na hora e chama a equipe quando precisa.',
       avatar: '/lemify-assets/4288c321bd4e7cfab256b2c142fe2804.webp',
-      bg: '#F1FECB',
-      gradient: 'linear-gradient(125deg, #d8fe6a 0%, #e9ffa3 100%)',
+      bg: '#e6fbf0',
     },
     {
       id: 'Sofia',
@@ -126,8 +125,7 @@ export const AI_AGENTS_SECTION = {
       description:
         'Oferece os horários livres da agenda, marca, remarca e envia lembrete antes do compromisso.',
       avatar: '/lemify-assets/9588b6492fbcd05850e3b69009e61e4c.webp',
-      bg: '#D8E7EF',
-      gradient: 'linear-gradient(125deg, #bcd8ff 0%, #dcebff 100%)',
+      bg: '#dcf0fe',
     },
     {
       id: 'otto',
@@ -137,8 +135,7 @@ export const AI_AGENTS_SECTION = {
       description:
         'Anota nome, cidade, e-mail, interesse e origem direto da conversa. Ninguém digita cadastro.',
       avatar: '/lemify-assets/81be5ebfeade9f0dc8be40ce139c5d29.webp',
-      bg: '#F0DADE',
-      gradient: 'linear-gradient(125deg, #ffc9d6 0%, #ffe2e9 100%)',
+      bg: '#fae8ee',
     },
     {
       id: 'theo',
@@ -148,8 +145,7 @@ export const AI_AGENTS_SECTION = {
       description:
         'Cria a negociação no funil, atualiza o valor e avisa o vendedor responsável conforme a conversa avança.',
       avatar: '/lemify-assets/bfcd2809ec95079e6151f8d7d08579fa.webp',
-      bg: '#CAD9C2',
-      gradient: 'linear-gradient(125deg, #c9dbb8 0%, #e1edd6 100%)',
+      bg: '#e7f0e3',
     },
     {
       id: 'nico',
@@ -159,8 +155,7 @@ export const AI_AGENTS_SECTION = {
       description:
         'Chama de novo no tempo certo com contexto real da conversa e devolve o cliente quente para o time.',
       avatar: '/lemify-assets/939caed0768f159b15d48b7b63e34717.webp',
-      bg: '#F3DCC7',
-      gradient: 'linear-gradient(125deg, #ffcfa8 0%, #ffe4ce 100%)',
+      bg: '#fff2e0',
     },
     {
       id: 'iris',
@@ -170,8 +165,7 @@ export const AI_AGENTS_SECTION = {
       description:
         'Entrega resumos semanais com volume, velocidade de resposta, canais que mais fecham e principais dúvidas.',
       avatar: '/lemify-assets/ae93dbf37bf1171471288127cbe3828e.webp',
-      bg: '#E4DDEB',
-      gradient: 'linear-gradient(125deg, #dcc8ff 0%, #efe5ff 100%)',
+      bg: '#f3f0fe',
     },
   ],
 }
@@ -183,7 +177,6 @@ export const CASES_SECTION = {
   cards: [
     {
       id: 'espazzo',
-      theme: 'light',
       logo: '/lemify-assets/0572fa0274db3c0c559291e102b0ec92.png',
       logoAlt: 'Espazzo Móveis Conceito',
       logoH: 34,
@@ -196,8 +189,7 @@ export const CASES_SECTION = {
     },
     {
       id: 'igr',
-      theme: 'dark',
-      logo: '/lemify-assets/7c8f03dcfa1b6717587c941a4e17d132.png',
+      logo: '/lemify-assets/2f9a25f1ab3725c5a235730a2b038ea9.png',
       logoAlt: 'Instituto Guilherme Rocha',
       logoH: 28,
       headline: 'A triagem acontece antes de chegar na recepção',
@@ -227,12 +219,12 @@ const PLAN_DESCRIPTIONS = {
 }
 
 const PLAN_AGENTS_META = [
-  { key: 'useLemiAI', label: 'atendimento', slug: 'atendimento', avatar: '/lemify-assets/4288c321bd4e7cfab256b2c142fe2804.webp', bg: '#F1FECB' },
-  { key: 'useSpecialistAgenda', label: 'agendamento', slug: 'agendamento', avatar: '/lemify-assets/9588b6492fbcd05850e3b69009e61e4c.webp', bg: '#D8E7EF' },
-  { key: 'useBudgets', label: 'orçamentos', slug: 'orcamentos', avatar: '/lemify-assets/939caed0768f159b15d48b7b63e34717.webp', bg: '#F3DCC7' },
-  { key: 'useAgentInsights', label: 'insights', slug: 'insights', avatar: '/lemify-assets/ae93dbf37bf1171471288127cbe3828e.webp', bg: '#E4DDEB' },
-  { key: 'useSpecialistCrm', label: 'CRM', slug: 'crm', avatar: '/lemify-assets/bfcd2809ec95079e6151f8d7d08579fa.webp', bg: '#CAD9C2' },
-  { key: 'useSpecialistEnrich', label: 'enriquecimento', slug: 'enriquecimento', avatar: '/lemify-assets/81be5ebfeade9f0dc8be40ce139c5d29.webp', bg: '#F0DADE' },
+  { key: 'useLemiAI', label: 'atendimento', slug: 'atendimento', avatar: '/lemify-assets/4288c321bd4e7cfab256b2c142fe2804.webp', bg: '#e6fbf0' },
+  { key: 'useSpecialistAgenda', label: 'agendamento', slug: 'agendamento', avatar: '/lemify-assets/9588b6492fbcd05850e3b69009e61e4c.webp', bg: '#dcf0fe' },
+  { key: 'useBudgets', label: 'orçamentos', slug: 'orcamentos', avatar: '/lemify-assets/939caed0768f159b15d48b7b63e34717.webp', bg: '#fff2e0' },
+  { key: 'useAgentInsights', label: 'insights', slug: 'insights', avatar: '/lemify-assets/ae93dbf37bf1171471288127cbe3828e.webp', bg: '#f3f0fe' },
+  { key: 'useSpecialistCrm', label: 'CRM', slug: 'crm', avatar: '/lemify-assets/bfcd2809ec95079e6151f8d7d08579fa.webp', bg: '#e7f0e3' },
+  { key: 'useSpecialistEnrich', label: 'enriquecimento', slug: 'enriquecimento', avatar: '/lemify-assets/81be5ebfeade9f0dc8be40ce139c5d29.webp', bg: '#fae8ee' },
 ]
 
 const PLAN_MODS_META = [

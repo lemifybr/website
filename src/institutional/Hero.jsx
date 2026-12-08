@@ -110,7 +110,7 @@ export default function Hero() {
           detachWheel()
           return
         }
-        if (e.target instanceof Element && e.target.closest('[data-lenis-prevent]')) return
+        if (e.target instanceof Element && e.target.closest('.drawer')) return
 
         const dy = normalizeDeltaY(e)
         const now = performance.now()

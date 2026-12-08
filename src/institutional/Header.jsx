@@ -117,7 +117,7 @@ export default function Header() {
         </div>
       </header>
 
-      <div data-lenis-prevent className={`drawer ${open ? 'is-open' : ''}`} aria-hidden={!open}>
+      <div className={`drawer ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         {[
           ['Início', '/#inicio'], ['Canais', '/#canais'], ['Agentes de IA', '/#agentes'],
           ['Segmentos', '/#segmentos'], ['Integrações', '/#integracoes'], ['Blog', '/blog'], ['Contato', '/#contato'],
