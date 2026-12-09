@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { siWhatsapp, siInstagram, siMeta, siMessenger, siTelegram, siTiktok } from 'simple-icons'
-import { gsap } from './motion.jsx'
+import { gsap, ScrollTrigger } from './motion.jsx'
 import LemisMark from './LemisMark.jsx'
 import LineIcon from './LineIcon.jsx'
 import hubBling from './assets/integrations/hub/bling.png'
@@ -368,38 +368,142 @@ const SEGMENTS = [
   { n: 'Beleza e estética', ic: 'beleza', alt: 'Esteticista realizando procedimento facial em clínica de estética', t: 'Agenda preenchida e clientes de volta', d: 'A IA preenche os horários, lembra o cliente do atendimento e chama de volta quem sumiu.' },
 ]
 
-/** Segmentos atendidos em grade: o primeiro ocupa a largura toda, os demais vão em duas colunas. */
+const SegArrow = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+)
+
+/**
+ * Segmentos atendidos: no desktop a seção fixa e os cartões andam para a esquerda com o scroll enquanto
+ * o painel ao lado mostra o segmento em foco. No celular vira um carrossel com encaixe.
+ */
 export function Products() {
+  const root = useRef(null)
+  const track = useRef(null)
+  const st = useRef(null)
+  const onRef = useRef(0)
+  const [on, setOn] = useState(0)
+  const [pinned, setPinned] = useState(false)
+  const N = SEGMENTS.length
+  const s = SEGMENTS[on]
+
+  useEffect(() => {
+    const mm = gsap.matchMedia()
+    // O movimento acompanha a rolagem da própria pessoa, então vale também com "reduzir movimento".
+    mm.add('(min-width: 901px)', () => {
+      // A classe entra já no DOM para as medidas abaixo usarem o layout fixado (o React repete no próximo render).
+      const stage = root.current.querySelector('.segs__stage')
+      stage.classList.add('is-pinned')
+      setPinned(true)
+      const el = track.current
+      const view = el.parentElement
+      // O cartão em foco fica sempre no mesmo ponto, perto do texto: a trilha anda do primeiro ao último cartão.
+      const center = (i) => { const c = el.children[i]; return c ? c.offsetLeft + c.offsetWidth / 2 : 0 }
+      const focus = () => Math.min(view.clientWidth / 2, (el.children[0]?.offsetWidth || 0) / 2 + view.clientWidth * 0.14)
+      const dist = () => center(N - 1) - center(0)
+      const tween = gsap.fromTo(el, { x: () => focus() - center(0) }, {
+        x: () => focus() - center(N - 1), ease: 'none',
+        scrollTrigger: {
+          trigger: stage, pin: true, start: 'center center+=35', end: () => `+=${dist() * 1.15}`,
+          // Remede antes das animações abaixo dela, que dependem do espaço extra que o pin cria.
+          scrub: 0.12, invalidateOnRefresh: true, refreshPriority: 1,
+          onUpdate: (self) => {
+            const i = Math.round(self.progress * (N - 1))
+            if (i !== onRef.current) { onRef.current = i; setOn(i) }
+          },
+        },
+      })
+      st.current = tween.scrollTrigger
+      // Remede depois que fontes e layout assentarem.
+      const t = setTimeout(() => ScrollTrigger.refresh(), 300)
+      return () => { clearTimeout(t); st.current = null; stage.classList.remove('is-pinned'); setPinned(false) }
+    })
+    return () => mm.revert()
+  }, [N])
+
+  // No carrossel (celular), o cartão mais visível vira o ativo.
+  useEffect(() => {
+    if (pinned) return undefined
+    const view = track.current.parentElement
+    const cards = [...track.current.children]
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { const i = cards.indexOf(e.target); onRef.current = i; setOn(i) } })
+    }, { root: view, threshold: 0.6 })
+    cards.forEach((c) => io.observe(c))
+    return () => io.disconnect()
+  }, [pinned])
+
+  const goTo = (k) => {
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (st.current) {
+      const t = st.current
+      window.scrollTo({ top: t.start + (t.end - t.start) * (k / (N - 1)) + 2, behavior: reduced ? 'auto' : 'smooth' })
+    } else {
+      const card = track.current.children[k]
+      card?.parentElement.parentElement.scrollTo({ left: card.offsetLeft - 16, behavior: reduced ? 'auto' : 'smooth' })
+    }
+  }
+
   return (
-    <section className="segs" id="segmentos" aria-labelledby="produtos-titulo">
+    <section className="segs" id="segmentos" ref={root} aria-labelledby="produtos-titulo">
       <div className="wrap">
-        <div className="head head--center" data-reveal>
+        <div className="head head--center segs__head" data-reveal>
           <span className="eyebrow">{tr('Para quem')}</span>
           <h2 id="produtos-titulo" className="h2">{tr('Negócios que vivem de atender bem.')}</h2>
           <p className="head__p">{tr('Em cada segmento, os agentes assumem as tarefas que mais tomam o tempo da sua equipe.')}</p>
         </div>
+      </div>
 
-        <div className="segs__grid">
-          {SEGMENTS.map((x) => (
-            <article className="seg" key={x.n} aria-label={tr(x.n)} data-reveal>
-              <div className="seg__copy">
-                <span className="seg__tag"><LineIcon name={x.ic} className="seg__icon" />{tr(x.n)}</span>
-                <div className="seg__text">
+      <div className={`segs__stage ${pinned ? 'is-pinned' : ''}`}>
+        <div className="segs__info">
+          <div className="segs__copy" key={on} aria-live="polite">
+            <span className="segs__tag"><LineIcon name={s.ic} className="seg__icon" />{tr(s.n)}</span>
+            <h3>{tr(s.t)}</h3>
+            <p>{tr(s.d)}</p>
+          </div>
+          <div className="segs__nav">
+            <div className="segs__dots" role="group" aria-label={tr('Para quem')}>
+              {SEGMENTS.map((x, k) => (
+                <button
+                  key={x.n}
+                  type="button"
+                  className={k === on ? 'is-on' : ''}
+                  aria-label={tr(x.n)}
+                  aria-current={k === on || undefined}
+                  onClick={() => goTo(k)}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="segs__view">
+          <div className="segs__track" ref={track}>
+            {SEGMENTS.map((x, k) => (
+              <article className={`seg ${k === on ? 'is-on' : ''}`} key={x.n} aria-label={tr(x.n)}>
+                <div className="seg__media">
+                  <img src={PHOTOS[x.ic]} alt={tr(x.alt)} loading="lazy" decoding="async" />
+                  <a
+                    className="seg__cta"
+                    href={SITE.demoFor(`Meu negócio é do segmento ${x.n.toLowerCase()}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={pinned && k !== on ? -1 : 0}
+                    aria-label={`${tr('Agendar demonstração')} - ${tr(x.n)}`}
+                  >
+                    <span>{tr('Agendar demonstração')}</span>
+                    <span className="seg__cta-arrow" aria-hidden="true"><SegArrow /></span>
+                  </a>
+                </div>
+                <div className="seg__cap">
+                  <span className="segs__tag"><LineIcon name={x.ic} className="seg__icon" />{tr(x.n)}</span>
                   <h3>{tr(x.t)}</h3>
                   <p>{tr(x.d)}</p>
                 </div>
-              </div>
-              <div className="seg__media">
-                <img src={PHOTOS[x.ic]} alt={tr(x.alt)} loading="lazy" decoding="async" />
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="segs__cta">
-          <a className="btn btn--dark" href={SITE.demo} target="_blank" rel="noopener noreferrer">
-            {tr('Agendar demonstração')}
-          </a>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

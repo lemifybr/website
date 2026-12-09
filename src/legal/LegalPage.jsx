@@ -4,7 +4,6 @@ import '../institutional/site.css'
 import './legal.css'
 import Header from '../institutional/Header.jsx'
 import Footer from '../institutional/Footer.jsx'
-import { LEGAL_LINKS } from './common.js'
 
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
@@ -22,12 +21,6 @@ export default function LegalPage({ doc }) {
       <Header />
       <main className="legal__main">
         <div className="wrap">
-          <nav className="legal__tabs" aria-label="Documentos legais">
-            {LEGAL_LINKS.map(([href, label]) => (
-              <a key={href} href={href} aria-current={href === doc.path ? 'page' : undefined}>{label}</a>
-            ))}
-          </nav>
-
           <article className="legal__doc">
             <div className="legal__layout">
               <aside className="legal__toc" aria-label="Neste documento">

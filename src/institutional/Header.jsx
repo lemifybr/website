@@ -102,7 +102,6 @@ export default function Header() {
             <a href="/#agentes" aria-current={here('agentes')}>{tr('Agentes de IA')}</a>
             <a href="/#segmentos" aria-current={here('segmentos')}>{tr('Segmentos')}</a>
             <a href="/#integracoes" aria-current={here('integracoes')}>{tr('Integrações')}</a>
-            <a href="/blog" aria-current={pathname === '/blog' || pathname.startsWith('/blog/') ? 'page' : here('blog')}>Blog</a>
             <a href="/#contato" aria-current={here('contato')}>{tr('Contato')}</a>
           </nav>
 
@@ -120,7 +119,7 @@ export default function Header() {
       <div className={`drawer ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         {[
           ['Início', '/#inicio'], ['Canais', '/#canais'], ['Agentes de IA', '/#agentes'],
-          ['Segmentos', '/#segmentos'], ['Integrações', '/#integracoes'], ['Blog', '/blog'], ['Contato', '/#contato'],
+          ['Segmentos', '/#segmentos'], ['Integrações', '/#integracoes'], ['Contato', '/#contato'],
         ].map(([label, href]) => <a key={href} href={href} onClick={close}>{tr(label)}</a>)}
         {pathname === '/' && <LangMenu className="lang--drawer" />}
         <div className="drawer__auth">

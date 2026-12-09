@@ -4,42 +4,7 @@
 }
 
 .legal__main {
-  padding: clamp(32px, 4.5vw, 52px) 0 clamp(88px, 9vw, 128px);
-}
-
-/* Abas de documentos em estilo dock/pílulas */
-.legal__tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 56px;
-  padding: 6px;
-  border-radius: 999px;
-  background: var(--panel);
-}
-
-.legal__tabs a {
-  font-size: 14px;
-  font-weight: 600;
-  padding: 9px 18px;
-  border-radius: 999px;
-  color: #24292e;
-  background: transparent;
-  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.legal__tabs a:hover {
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.75);
-}
-
-.legal__tabs a[aria-current='page'] {
-  background: var(--brand);
-  color: #fff;
-  box-shadow: 0 1px 4px rgba(18, 44, 40, 0.18);
+  padding: clamp(48px, 6vw, 72px) 0 clamp(88px, 9vw, 128px);
 }
 
 .legal__doc {
@@ -206,17 +171,5 @@
 
   .legal__toc {
     display: none;
-  }
-}
-
-@media (max-width: 720px) {
-  .legal__tabs {
-    border-radius: 24px;
-    margin-bottom: 40px;
-  }
-
-  .legal__tabs a {
-    font-size: 13.5px;
-    padding: 8px 14px;
   }
 }
