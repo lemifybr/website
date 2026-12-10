@@ -5,8 +5,9 @@ import { SITE } from './siteConfig.js'
 const TEAM_OPTIONS = ['1', '2 a 4', '5 a 15', 'Mais de 15']
 const TIMELINE_OPTIONS = ['Agora', 'Este mês', 'Próximo mês', 'Sem prazo definido']
 
-// O Vite só expõe ao navegador variáveis com prefixo VITE_ (a secret fica só na API, em TURNSTILE_SECRET_KEY).
-const TURNSTILE_SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim()
+// Site key pública do Turnstile; aceita TURNSTILE_SITE_KEY (liberada no envPrefix do vite.config) ou VITE_TURNSTILE_SITE_KEY.
+// A secret fica só na API, em TURNSTILE_SECRET_KEY.
+const TURNSTILE_SITE_KEY = (import.meta.env.TURNSTILE_SITE_KEY || import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim()
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
 
 let turnstileLoader = null
@@ -361,7 +362,7 @@ export default function LeadForm() {
             {TURNSTILE_SITE_KEY ? (
               <div ref={widgetBoxRef} />
             ) : (
-              <p className="lead-captcha__note">{tr('Configure VITE_TURNSTILE_SITE_KEY para exibir o captcha da Cloudflare.')}</p>
+              <p className="lead-captcha__note">{tr('Configure TURNSTILE_SITE_KEY para exibir o captcha da Cloudflare.')}</p>
             )}
             {captchaError && (
               <p className="lead-error" role="alert">{tr('Não foi possível carregar o captcha. Recarregue a página e tente novamente.')}</p>
