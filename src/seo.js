@@ -20,10 +20,6 @@ export const SEO = {
     title: 'Blog Lemify · Automatizar WhatsApp com IA, Vendas e CRM',
     description: 'Guias práticos sobre como automatizar o WhatsApp com IA, usar agentes de IA no atendimento comercial e vender mais por conversa.',
   },
-  '/lemify': {
-    title: 'Lemify - Sistema de atendimento com IA no WhatsApp',
-    description: 'Coloque um agente de IA no WhatsApp da sua empresa que responde na hora, faz as perguntas certas, agenda horários e deixa a conversa pronta pro seu time fechar.',
-  },
   '/api': {
     title: 'API Oficial do WhatsApp (Waba), Instagram, TikTok e Telegram | Lemify',
     description: 'Conecte API Oficial (Waba), WhatsApp Web, Instagram, TikTok e Telegram pelo Lemify. Parceiro homologado pela Meta como Twilio e 360dialog, com operação no Brasil.',

@@ -14,22 +14,13 @@ import lgpd from '../src/legal/lgpd.js'
 import { MODULES, GROUPS } from '../src/docs/modules.js'
 import { AUTH, ENDPOINTS, LIMITS, LLMS, STATUS } from '../src/docs/api.js'
 import { FAQ } from '../src/institutional/faq.js'
-import {
-  LEMIFY_HERO,
-  PRODUCT_SHOWCASE,
-  AI_AGENTS_SECTION,
-  CASES_SECTION,
-  DEFAULT_RAW_PLANS,
-  buildPlansView,
-  getLemifyFaq,
-} from '../src/product/lemifyPageData.js'
 import { SITE, esc, setHead, jsonLd, addToHead, setRoot } from '../api/_html.js'
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist')
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 
 const p = (t) => `<p>${esc(t)}</p>`
-const nav = '<nav><a href="/">Início</a> · <a href="/lemify">Lemify</a> · <a href="/api">API</a> · <a href="/blog">Blog</a> · <a href="/docs">Documentação</a></nav>'
+const nav = '<nav><a href="/">Início</a> · <a href="/api">API</a> · <a href="/blog">Blog</a> · <a href="/docs">Documentação</a></nav>'
 const block = (b) => (typeof b === 'string' ? p(b) : `<ul>${b.list.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)
 
 function legalBody(doc) {
@@ -65,45 +56,10 @@ function blingBody() {
   return `${nav}<main><article><h1>Manual de integração Lemify e Bling</h1>${p(SEO['/manual/bling'].description)}<ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></article></main>`
 }
 
-const lemifyPlans = buildPlansView(DEFAULT_RAW_PLANS)
-const lemifyFaq = getLemifyFaq(lemifyPlans.usersSummary)
-
-function lemifyBody() {
-  const tabs = PRODUCT_SHOWCASE.tabs
-    .map((t) => `<article><h3>${esc(t.label)} · ${esc(t.title)}</h3>${p(t.description)}<ul>${t.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></article>`)
-    .join('')
-  const agents = AI_AGENTS_SECTION.agents
-    .map((a) => `<li><strong>${esc(a.name)} (${esc(a.role)})</strong>: ${esc(a.task)}. ${esc(a.description)}</li>`)
-    .join('')
-  const cases = CASES_SECTION.cards
-    .map((c) => `<blockquote>${esc(c.quote)} · ${esc(c.company)} (${esc(c.segment)})</blockquote>`)
-    .join('')
-  const plans = lemifyPlans.mainPlans
-    .map((pl) => `<article><h3>${esc(pl.title)} · R$ ${esc(pl.annual)}/mês no anual (ou R$ ${esc(pl.monthly)}/mês no mensal)</h3>${p(pl.description)}<ul>${pl.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></article>`)
-    .join('')
-  const compareRows = lemifyPlans.comparisonGroups
-    .flatMap((g) => g.rows)
-    .map((r) => `<tr><th scope="row">${esc(r.label)}</th>${r.values.map((v) => `<td>${typeof v === 'boolean' ? (v ? 'Incluído' : 'Não incluído') : esc(v)}</td>`).join('')}</tr>`)
-    .join('')
-  const compareTable = `<table><thead><tr><th>Recurso</th>${lemifyPlans.mainPlans.map((pl) => `<th>${esc(pl.title)}</th>`).join('')}</tr></thead><tbody>${compareRows}</tbody></table>`
-  const faq = lemifyFaq.map((f) => `<h3>${esc(f.q)}</h3>${p(f.a)}`).join('')
-
-  return `${nav}<main><article><h1>${esc(LEMIFY_HERO.h1)}</h1>${p(LEMIFY_HERO.lead)}<section><h2>${esc(PRODUCT_SHOWCASE.title)}</h2>${p(PRODUCT_SHOWCASE.lead)}${tabs}</section><section><h2>${esc(AI_AGENTS_SECTION.title)}</h2>${p(AI_AGENTS_SECTION.lead)}<ul>${agents}</ul></section><section><h2>${esc(CASES_SECTION.title)}</h2>${p(CASES_SECTION.lead)}${cases}</section><section><h2>Planos do Lemify</h2>${plans}<h3>Comparativo completo dos planos</h3>${compareTable}</section><section><h2>Dúvidas antes de começar</h2>${faq}</section></article></main>`
-}
-
 const faqBody = `<section><h2>Perguntas frequentes sobre o Lemify</h2>${FAQ.map((f) => `<h3>${esc(f.q)}</h3>${p(f.a)}`).join('')}</section>`
-
-const lemifyFaqSchema = jsonLd({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': `${SITE}/lemify#faq`,
-  inLanguage: 'pt-BR',
-  mainEntity: lemifyFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-})
 
 const pages = [
   ...[termos, privacidade, reembolso, termosIa, google, lgpd].map((d) => ({ route: d.path, body: legalBody(d), name: d.h1 })),
-  { route: '/lemify', body: lemifyBody(), name: SEO['/lemify'].title, extraHead: [lemifyFaqSchema] },
   { route: '/docs', body: docsBody(), name: 'Documentação do Lemify' },
   { route: '/docs/api', body: apiBody(), name: 'API do Lemify' },
   { route: '/manual/bling', body: blingBody(), name: 'Manual de integração com o Bling' },

@@ -22,7 +22,7 @@ async function shell(req) {
 }
 
 const p = (t) => `<p>${esc(t)}</p>`
-const nav = '<nav aria-label="Principal"><a href="/">Início</a> · <a href="/lemify">Lemify</a> · <a href="/api">API</a> · <a href="/blog">Blog</a> · <a href="/docs">Documentação</a></nav>'
+const nav = '<nav aria-label="Principal"><a href="/">Início</a> · <a href="/api">API</a> · <a href="/blog">Blog</a> · <a href="/docs">Documentação</a></nav>'
 
 function apiLandingBody() {
   const channel = (c) =>

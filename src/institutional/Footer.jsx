@@ -45,9 +45,8 @@ export default function Footer() {
           </nav>
           <nav aria-label={tr('Produto')}>
             <h4>{tr('Produto')}</h4>
-            <a href={SITE.productPage}>{tr('Lemify · Atendimento e CRM')}</a>
             <a href={SITE.apiPage}>{tr('API de Mensageria (WhatsApp)')}</a>
-            <a href={`${SITE.productPage}#planos`}>{tr('Planos e preços')}</a>
+            <a href="/#planos">{tr('Planos e preços')}</a>
             <a href="/docs">{tr('Documentação')}</a>
             <a href="/docs/api">{tr('Documentação da API')}</a>
           </nav>

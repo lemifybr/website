@@ -375,15 +375,13 @@ const SegArrow = () => (
 )
 
 /**
- * Segmentos atendidos: no desktop a seção fixa e os cartões andam para a esquerda com o scroll enquanto
- * o painel ao lado mostra o segmento em foco. No celular vira um carrossel com encaixe.
+ * Segmentos atendidos: no desktop os cartões ficam lado a lado em sanfona e o clique escolhe o segmento
+ * em foco, mostrado no painel ao lado. No celular vira um carrossel com encaixe.
  */
 export function Products() {
   const root = useRef(null)
   const track = useRef(null)
-  const st = useRef(null)
   const onRef = useRef(0)
-  const settled = useRef(0)
   const [on, setOn] = useState(0)
   const [pinned, setPinned] = useState(false)
   const N = SEGMENTS.length
@@ -391,46 +389,12 @@ export function Products() {
 
   useEffect(() => {
     const mm = gsap.matchMedia()
-    // O movimento acompanha a rolagem da própria pessoa, então vale também com "reduzir movimento".
+    // Desktop: layout em sanfona, sem efeito de scroll; os cartões só trocam ao clicar.
     mm.add('(min-width: 901px)', () => {
-      // A classe entra já no DOM para as medidas abaixo usarem o layout fixado (o React repete no próximo render).
       const stage = root.current.querySelector('.segs__stage')
       stage.classList.add('is-pinned')
       setPinned(true)
-      // Sanfona: os cartões ficam lado a lado e o scroll só troca qual deles está aberto.
-      // Um por vez: cada gesto de rolagem anda um passo na direção em que a pessoa rolou, a partir do
-      // último passo escolhido, e o encaixe leva a rolagem até ele mesmo num giro rápido da roda.
-      const show = (i) => { if (i !== onRef.current) { onRef.current = i; setOn(i) } }
-      const step = (p) => {
-        const i = Math.round(p * (N - 1))
-        return Math.max(settled.current - 1, Math.min(settled.current + 1, i))
-      }
-      const next = (p) => {
-        const d = p * (N - 1) - settled.current
-        // O passo é decidido já aqui: se o encaixe for interrompido por mais rolagem, o próximo parte dele.
-        if (Math.abs(d) > 0.04) settled.current = Math.max(0, Math.min(N - 1, settled.current + Math.sign(d)))
-        return settled.current / (N - 1)
-      }
-      const trigger = ScrollTrigger.create({
-        trigger: stage, pin: true, start: 'center center+=35', end: () => `+=${window.innerHeight * 0.8 * (N - 1)}`,
-        // Remede antes das animações abaixo dela, que dependem do espaço extra que o pin cria.
-        invalidateOnRefresh: true, refreshPriority: 1,
-        snap: {
-          snapTo: next,
-          duration: { min: 0.25, max: 0.6 }, delay: 0.06, ease: 'power2.inOut',
-          onComplete: () => show(settled.current),
-        },
-        onUpdate: (self) => show(step(self.progress)),
-        // Ao entrar ou sair pelas pontas, o passo de partida é o da ponta.
-        onEnter: () => { settled.current = 0 },
-        onEnterBack: () => { settled.current = N - 1 },
-        onLeave: () => { settled.current = N - 1; show(N - 1) },
-        onLeaveBack: () => { settled.current = 0; show(0) },
-      })
-      st.current = trigger
-      // Remede depois que fontes e layout assentarem.
-      const t = setTimeout(() => ScrollTrigger.refresh(), 300)
-      return () => { clearTimeout(t); st.current = null; stage.classList.remove('is-pinned'); setPinned(false) }
+      return () => { stage.classList.remove('is-pinned'); setPinned(false) }
     })
     return () => mm.revert()
   }, [N])
@@ -448,16 +412,14 @@ export function Products() {
   }, [pinned])
 
   const goTo = (k) => {
-    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (st.current) {
-      const t = st.current
-      // Clique nos pontos ou numa tira pode pular vários passos de uma vez.
-      settled.current = k
-      window.scrollTo({ top: t.start + (t.end - t.start) * (k / (N - 1)) + 2, behavior: reduced ? 'auto' : 'smooth' })
-    } else {
-      const card = track.current.children[k]
-      card?.parentElement.parentElement.scrollTo({ left: card.offsetLeft - 16, behavior: reduced ? 'auto' : 'smooth' })
+    if (pinned) {
+      onRef.current = k
+      setOn(k)
+      return
     }
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const card = track.current.children[k]
+    card?.parentElement.parentElement.scrollTo({ left: card.offsetLeft - 16, behavior: reduced ? 'auto' : 'smooth' })
   }
 
   return (

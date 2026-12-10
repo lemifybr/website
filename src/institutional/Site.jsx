@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import './site.css'
 import './home.css'
@@ -9,6 +9,25 @@ import Hero from './Hero.jsx'
 import { IntegrationsHub, Problem, Turn, Products, Agents, Faq, Contact } from './Sections.jsx'
 import Footer from './Footer.jsx'
 import LatestPosts from '../blog/LatestPosts.jsx'
+import { PlansSection, useLivePlans } from '../product/PlansSection.jsx'
+
+function HomePlans() {
+  const plans = useLivePlans()
+  const [billing, setBilling] = useState('annual')
+  const [compareOpen, setCompareOpen] = useState(false)
+  // Escopo `lemifypage` só para estilizar a seção reaproveitada da página /lemify
+  return (
+    <div className="inst lemifypage">
+      <PlansSection
+        plans={plans}
+        billing={billing}
+        onBillingChange={setBilling}
+        compareOpen={compareOpen}
+        onToggleCompare={() => setCompareOpen((v) => !v)}
+      />
+    </div>
+  )
+}
 
 const ChannelsFlow = lazy(() => import('./ChannelsFlow.jsx'))
 
@@ -36,6 +55,7 @@ export default function Site() {
         <Turn />
         <Products />
         <IntegrationsHub />
+        <HomePlans />
         <LatestPosts />
         <Faq />
         <Contact />

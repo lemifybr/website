@@ -17,7 +17,6 @@ const DocsPage = lazy(() => import('./docs/DocsPage.jsx'))
 const ApiDocsPage = lazy(() => import('./docs/ApiDocsPage.jsx'))
 const BlogList = lazy(() => import('./blog/BlogList.jsx'))
 const BlogPost = lazy(() => import('./blog/BlogPost.jsx'))
-const LemifyPage = lazy(() => import('./product/LemifyPage.jsx'))
 const ApiPage = lazy(() => import('./api-page/ApiPage.jsx'))
 
 const LEGAL_DOCS = [termos, privacidade, reembolso, termosIa, google, lgpd]
@@ -26,22 +25,17 @@ function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
   const doc = LEGAL_DOCS.find((d) => d.path === path)
   const post = path.match(/^\/blog\/([^/]+)$/)
-  const isLegacyPlans = path === '/lemify/planos'
-  const known = !!doc || path === '/manual/bling' || path === '/docs' || path === '/docs/api' || path === '/blog' || path === '/lemify' || path === '/api' || !!post
+  const known = !!doc || path === '/manual/bling' || path === '/docs' || path === '/docs/api' || path === '/blog' || path === '/api' || !!post
 
   useEffect(() => {
-    if (isLegacyPlans) {
-      window.location.replace('/lemify#planos')
-      return
-    }
     const home = { title: tr(SEO['/'].title), description: tr(SEO['/'].description) }
     applySeo(known ? SEO[path.startsWith('/blog/') ? '/blog' : path] : home, known ? path : '/')
-    // Páginas com useSmoothScroll (/, /lemify, /api) já cuidam da âncora; nas demais, rola até o #hash montado.
+    // Páginas com useSmoothScroll (/, /api) já cuidam da âncora; nas demais, rola até o #hash montado.
     if (!window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
       return
     }
-    const usesSmoothScroll = !known || path === '/lemify' || path === '/api'
+    const usesSmoothScroll = !known || path === '/api'
     if (usesSmoothScroll) return
     let id
     try {
@@ -53,14 +47,13 @@ function App() {
       document.getElementById(id)?.scrollIntoView({ behavior: 'auto' })
     })
     return () => cancelAnimationFrame(raf)
-  }, [isLegacyPlans, known, path])
+  }, [known, path])
 
   const page = (() => {
     if (doc) return <LegalPage doc={doc} />
     if (path === '/manual/bling') return <BlingManual />
     if (path === '/docs') return <DocsPage />
     if (path === '/docs/api') return <ApiDocsPage />
-    if (path === '/lemify' || isLegacyPlans) return <LemifyPage />
     if (path === '/api') return <ApiPage />
     if (path === '/blog') return <BlogList />
     if (post) return <BlogPost slug={decodeURIComponent(post[1])} />

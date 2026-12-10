@@ -1806,6 +1806,11 @@
 }
 
 .inst.home .faq__in {
+  background: var(--panel);
+  border-radius: clamp(20px, 2.5vw, 32px);
+  padding: clamp(28px, 5vw, 72px);
+  max-width: 1280px;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   gap: clamp(32px, 6vw, 96px);

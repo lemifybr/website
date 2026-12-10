@@ -5,7 +5,6 @@ const SITE = 'https://lemify.com.br'
 // Páginas fixas do site. Os posts do blog entram automaticamente.
 const STATIC = [
   ['/', 'weekly', '1.0'],
-  ['/lemify', 'weekly', '0.9'],
   ['/api', 'weekly', '0.9'],
   ['/blog', 'daily', '0.8'],
   ['/docs', 'monthly', '0.7'],
