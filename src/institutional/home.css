@@ -2294,16 +2294,38 @@ legend.lead-question {
   color: var(--muted);
 }
 
+/* Botão do WhatsApp na tela de sucesso, na cor oficial do app */
 .lead-card__wa {
-  margin-top: 8px;
+  margin-top: 12px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 14px;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  background: #25d366;
+  color: #fff;
+  font-size: 15px;
   font-weight: 600;
-  color: var(--brand);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 12px 24px -14px rgba(37, 211, 102, 0.8);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.lead-card__wa svg {
+  flex: none;
+}
+
+.lead-card__wa:hover {
+  background: #1ebe5b;
+  transform: translateY(-1px);
+}
+
+.lead-card__wa:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
 
 

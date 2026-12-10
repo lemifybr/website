@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { LANG, LOCALE, tr } from './i18n.js'
+import { siWhatsapp } from 'simple-icons'
 import { SITE } from './siteConfig.js'
 
 const TEAM_OPTIONS = ['1', '2 a 4', '5 a 15', 'Mais de 15']
@@ -225,8 +226,10 @@ export default function LeadForm() {
         <h3>{tr('Demonstração solicitada!')}</h3>
         <p>{tr('Um especialista chama você no WhatsApp para marcar a demonstração.')}</p>
         <a className="lead-card__wa" href={SITE.demo} target="_blank" rel="noopener noreferrer">
-          {tr('Ou se preferir, chame agora no WhatsApp')}
-          <span aria-hidden="true">↗</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d={siWhatsapp.path} />
+          </svg>
+          <span>{tr('Ou se preferir, chame agora no WhatsApp')}</span>
         </a>
       </div>
     )
