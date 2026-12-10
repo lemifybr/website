@@ -3,6 +3,7 @@ import { siWhatsapp, siInstagram, siMeta, siMessenger, siTelegram, siTiktok } fr
 import { gsap, ScrollTrigger } from './motion.jsx'
 import LemisMark from './LemisMark.jsx'
 import LineIcon from './LineIcon.jsx'
+import LeadForm from './LeadForm.jsx'
 import hubBling from './assets/integrations/hub/bling.png'
 import hubContaAzul from './assets/integrations/hub/conta-azul.png'
 import hubEmail from './assets/integrations/hub/email.png'
@@ -17,7 +18,6 @@ import hubTiny from './assets/integrations/hub/tiny.webp'
 import { SITE } from './siteConfig.js'
 import { FAQ } from './faq.js'
 import { tr } from './i18n.js'
-import crew from './assets/crew.webp'
 import lemi from './assets/lemi.webp'
 import sofia from './assets/sofia.webp'
 import theo from './assets/theo.webp'
@@ -266,30 +266,30 @@ export function Turn() {
           invalidateOnRefresh: true,
         },
       })
+      // As palavras sobem já com a cor cheia: a máscara faz a entrada, sem esmaecer o texto.
       tl.fromTo(
         words,
-        { yPercent: 110, opacity: 0 },
+        { yPercent: 110 },
         {
           yPercent: 0,
-          opacity: 1,
           duration: 0.68,
           ease: 'power3.out',
           stagger: 0.045,
-          clearProps: 'transform,opacity',
+          clearProps: 'transform',
         },
       )
+      // O risco é "desenhado" da esquerda para a direita, como uma caneta passando sob a frase.
       if (arcs.length) {
         tl.fromTo(
           arcs,
-          { strokeDashoffset: 1, opacity: 0 },
+          { clipPath: 'inset(-12px 100% -12px -12px)' },
           {
-            strokeDashoffset: 0,
-            opacity: (i) => (i === 0 ? 1 : 0.78),
-            duration: 0.62,
-            stagger: 0.14,
-            ease: 'power3.out',
+            clipPath: 'inset(-12px -12px -12px -12px)',
+            duration: 0.85,
+            stagger: 0.28,
+            ease: 'power2.inOut',
           },
-          '-=0.22',
+          '-=0.1',
         )
       }
       tl.fromTo(
@@ -383,6 +383,7 @@ export function Products() {
   const track = useRef(null)
   const st = useRef(null)
   const onRef = useRef(0)
+  const settled = useRef(0)
   const [on, setOn] = useState(0)
   const [pinned, setPinned] = useState(false)
   const N = SEGMENTS.length
@@ -396,25 +397,37 @@ export function Products() {
       const stage = root.current.querySelector('.segs__stage')
       stage.classList.add('is-pinned')
       setPinned(true)
-      const el = track.current
-      const view = el.parentElement
-      // O cartão em foco fica sempre no mesmo ponto, perto do texto: a trilha anda do primeiro ao último cartão.
-      const center = (i) => { const c = el.children[i]; return c ? c.offsetLeft + c.offsetWidth / 2 : 0 }
-      const focus = () => Math.min(view.clientWidth / 2, (el.children[0]?.offsetWidth || 0) / 2 + view.clientWidth * 0.14)
-      const dist = () => center(N - 1) - center(0)
-      const tween = gsap.fromTo(el, { x: () => focus() - center(0) }, {
-        x: () => focus() - center(N - 1), ease: 'none',
-        scrollTrigger: {
-          trigger: stage, pin: true, start: 'center center+=35', end: () => `+=${dist() * 1.15}`,
-          // Remede antes das animações abaixo dela, que dependem do espaço extra que o pin cria.
-          scrub: 0.12, invalidateOnRefresh: true, refreshPriority: 1,
-          onUpdate: (self) => {
-            const i = Math.round(self.progress * (N - 1))
-            if (i !== onRef.current) { onRef.current = i; setOn(i) }
-          },
+      // Sanfona: os cartões ficam lado a lado e o scroll só troca qual deles está aberto.
+      // Um por vez: cada gesto de rolagem anda um passo na direção em que a pessoa rolou, a partir do
+      // último passo escolhido, e o encaixe leva a rolagem até ele mesmo num giro rápido da roda.
+      const show = (i) => { if (i !== onRef.current) { onRef.current = i; setOn(i) } }
+      const step = (p) => {
+        const i = Math.round(p * (N - 1))
+        return Math.max(settled.current - 1, Math.min(settled.current + 1, i))
+      }
+      const next = (p) => {
+        const d = p * (N - 1) - settled.current
+        // O passo é decidido já aqui: se o encaixe for interrompido por mais rolagem, o próximo parte dele.
+        if (Math.abs(d) > 0.04) settled.current = Math.max(0, Math.min(N - 1, settled.current + Math.sign(d)))
+        return settled.current / (N - 1)
+      }
+      const trigger = ScrollTrigger.create({
+        trigger: stage, pin: true, start: 'center center+=35', end: () => `+=${window.innerHeight * 0.8 * (N - 1)}`,
+        // Remede antes das animações abaixo dela, que dependem do espaço extra que o pin cria.
+        invalidateOnRefresh: true, refreshPriority: 1,
+        snap: {
+          snapTo: next,
+          duration: { min: 0.25, max: 0.6 }, delay: 0.06, ease: 'power2.inOut',
+          onComplete: () => show(settled.current),
         },
+        onUpdate: (self) => show(step(self.progress)),
+        // Ao entrar ou sair pelas pontas, o passo de partida é o da ponta.
+        onEnter: () => { settled.current = 0 },
+        onEnterBack: () => { settled.current = N - 1 },
+        onLeave: () => { settled.current = N - 1; show(N - 1) },
+        onLeaveBack: () => { settled.current = 0; show(0) },
       })
-      st.current = tween.scrollTrigger
+      st.current = trigger
       // Remede depois que fontes e layout assentarem.
       const t = setTimeout(() => ScrollTrigger.refresh(), 300)
       return () => { clearTimeout(t); st.current = null; stage.classList.remove('is-pinned'); setPinned(false) }
@@ -438,6 +451,8 @@ export function Products() {
     const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (st.current) {
       const t = st.current
+      // Clique nos pontos ou numa tira pode pular vários passos de uma vez.
+      settled.current = k
       window.scrollTo({ top: t.start + (t.end - t.start) * (k / (N - 1)) + 2, behavior: reduced ? 'auto' : 'smooth' })
     } else {
       const card = track.current.children[k]
@@ -481,9 +496,15 @@ export function Products() {
         <div className="segs__view">
           <div className="segs__track" ref={track}>
             {SEGMENTS.map((x, k) => (
-              <article className={`seg ${k === on ? 'is-on' : ''}`} key={x.n} aria-label={tr(x.n)}>
+              <article
+                className={`seg ${k === on ? 'is-on' : ''}`}
+                key={x.n}
+                aria-label={tr(x.n)}
+                onClick={pinned && k !== on ? () => goTo(k) : undefined}
+              >
                 <div className="seg__media">
                   <img src={PHOTOS[x.ic]} alt={tr(x.alt)} loading="lazy" decoding="async" />
+                  <span className="seg__label" aria-hidden="true">{tr(x.n)}</span>
                   <a
                     className="seg__cta"
                     href={SITE.demoFor(`Meu negócio é do segmento ${x.n.toLowerCase()}.`)}
@@ -621,11 +642,8 @@ export function Contact() {
                 {tr('Um especialista chama você no WhatsApp para marcar a demonstração.')}
               </p>
             </div>
-            <a className="btn btn--lime" href={SITE.demo} target="_blank" rel="noopener noreferrer">
-              {tr('Agendar demonstração')}
-            </a>
           </div>
-          <img className="contact__crew" src={crew} alt={tr('Os agentes do Lemify reunidos, em pé, aguardando o contato')} loading="lazy" decoding="async" />
+          <LeadForm />
         </div>
       </section>
     </div>

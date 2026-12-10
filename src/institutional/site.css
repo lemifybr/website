@@ -337,7 +337,10 @@ html:has(.inst) {
       }
     }
 
-    .nav__links>a:hover {
+    /* Hover: pílula em tom verde escuro translúcido, visível sobre o fundo cinza do menu */
+    .nav__links>a:hover:not([aria-current]),
+    .nav__links>a:focus-visible:not([aria-current]) {
+      background: rgba(18, 44, 40, 0.09);
       color: var(--ink);
     }
 
