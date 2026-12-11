@@ -3,7 +3,20 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "redirects": [\n    {\n      "source": "/lemify/planos",\n      "destination": "/#planos",\n      "permanent": true\n    },\n    {\n      "source": "/lemify",\n      "destination": "/",\n      "permanent": true\n    }\n  ],\n  "rewrites": [\n    {
+  "redirects": [
+    {
+      "source": "/lemify/planos",
+      "destination": "/#planos",
+      "permanent": true
+    },
+    {
+      "source": "/lemify",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
       "source": "/llms.txt",
       "destination": "/api/llms"
     },
