@@ -242,7 +242,7 @@ export function Problem() {
 }
 
 /* ───────────── A virada: entrada suave palavra por palavra ───────────── */
-const TURN_TITLE = tr('Não é mais um sistema para operar. É o trabalho já feito!')
+const TURN_TITLE = tr('A IA já está trabalhando nas grandes empresas. Na sua, ainda não.')
 const [TURN_HEAD, TURN_HIGHLIGHT] = (() => {
   const idx = TURN_TITLE.indexOf('. ')
   return idx >= 0 ? [TURN_TITLE.slice(0, idx + 1), TURN_TITLE.slice(idx + 2)] : [TURN_TITLE, '']
@@ -257,7 +257,7 @@ export function Turn() {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const words = title.current.querySelectorAll('.turn__word')
-      const arcs = title.current.querySelectorAll('.turn__underline path')
+      const marks = title.current.querySelectorAll('.turn__mark')
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section.current,
@@ -278,17 +278,12 @@ export function Turn() {
           clearProps: 'transform',
         },
       )
-      // O risco é "desenhado" da esquerda para a direita, como uma caneta passando sob a frase.
-      if (arcs.length) {
+      // O marca-texto é passado da esquerda para a direita, atrás da frase.
+      if (marks.length) {
         tl.fromTo(
-          arcs,
-          { clipPath: 'inset(-12px 100% -12px -12px)' },
-          {
-            clipPath: 'inset(-12px -12px -12px -12px)',
-            duration: 0.85,
-            stagger: 0.28,
-            ease: 'power2.inOut',
-          },
+          marks,
+          { backgroundSize: '0% 100%' },
+          { backgroundSize: '100% 100%', duration: 0.8, ease: 'power2.inOut' },
           '-=0.1',
         )
       }
@@ -322,7 +317,7 @@ export function Turn() {
           {TURN_HIGHLIGHT && (
             <>
               <br />
-              <span className="turn__underline" aria-hidden="true">
+              <span className="turn__mark" aria-hidden="true">
                 {TURN_HIGHLIGHT.split(' ').map((word, i, arr) => (
                   <Fragment key={i}>
                     <span className="turn__mask">
@@ -331,20 +326,6 @@ export function Turn() {
                     {i < arr.length - 1 ? ' ' : ''}
                   </Fragment>
                 ))}
-                <svg viewBox="0 0 420 34" preserveAspectRatio="none" aria-hidden="true">
-                  <path
-                    className="turn__arc-a"
-                    pathLength="1"
-                    vectorEffect="non-scaling-stroke"
-                    d="M4 22C112 5 294 3 416 14"
-                  />
-                  <path
-                    className="turn__arc-b"
-                    pathLength="1"
-                    vectorEffect="non-scaling-stroke"
-                    d="M44 30C156 16 296 14 392 22"
-                  />
-                </svg>
               </span>
             </>
           )}

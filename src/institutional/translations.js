@@ -59,7 +59,7 @@ export const TRANSLATIONS = [
   ['Precisa de reforço.', 'It needs backup.', 'Necesita refuerzos.'],
 
   /* A virada */
-  ['Não é mais um sistema para operar. É o trabalho já feito!', 'It’s not another system to operate. It’s the work, already done.', 'No es un sistema más para operar. Es el trabajo ya hecho.'],
+  ['A IA já está trabalhando nas grandes empresas. Na sua, ainda não.', 'AI is already working at big companies. At yours, not yet.', 'La IA ya está trabajando en las grandes empresas. En la tuya, todavía no.'],
   ['O Lemify cuida da sua agenda, dos seus produtos e dos seus clientes. Responde mensagens, marca horários, faz orçamentos, completa cadastros e chama de volta quem sumiu, sem esperar que alguém da sua equipe comece.', 'Lemify takes care of your calendar, your products and your customers. It replies to messages, books appointments, prepares quotes, completes customer records and follows up with those who went quiet, without waiting for someone on your team to start.', 'Lemify se encarga de tu agenda, tus productos y tus clientes. Responde mensajes, agenda citas, hace cotizaciones, completa registros y vuelve a contactar a quienes dejaron de responder, sin esperar a que alguien de tu equipo empiece.'],
 
   /* Agentes */

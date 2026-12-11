@@ -2,6 +2,7 @@
    Faixas alternadas #FFFFFF / #F7F7F7, tipografia Bricolage Grotesque + Instrument Sans,
    cards flat arredondados (28-32px), botões em pílula e micro-acentos pastel. */
 .inst.home {
+  --sec-y: clamp(56px, 6vw, 88px);
   background: #fff;
 }
 
@@ -67,7 +68,7 @@
   align-content: center;
   min-height: clamp(540px, calc(100svh - 96px), 820px);
   margin: 0;
-  padding: clamp(64px, 7vw, 112px) 0;
+  padding: var(--sec-y) 0;
   border-radius: 0;
   background: #fff;
   border: none;
@@ -726,7 +727,7 @@
 .inst .cflow {
   position: relative;
   z-index: 1;
-  padding: clamp(88px, 8.5vw, 128px) 0 clamp(64px, 6vw, 96px);
+  padding: var(--sec-y) 0;
   background: var(--panel);
   overflow: visible;
 }
@@ -839,7 +840,7 @@
 /* ───── O problema (Faixa #FFFFFF com cards flat #F7F7F7 e ícones pastel) ───── */
 .problem {
   background: #fff;
-  padding: clamp(92px, 9vw, 132px) 0;
+  padding: var(--sec-y) 0;
 }
 
 .lasso {
@@ -946,7 +947,7 @@
 .agents {
   margin: 0;
   border-radius: 0;
-  padding: clamp(92px, 9vw, 132px) 0;
+  padding: var(--sec-y) 0;
   background: var(--panel);
 }
 
@@ -1060,7 +1061,7 @@
 
 @media (max-width: 900px) {
   .agents {
-    padding: 80px 0;
+    padding: var(--sec-y) 0;
   }
 
   .agents__grid {
@@ -1098,7 +1099,7 @@
 .inst .turn {
   width: calc(100% - 2 * clamp(16px, 2.5vw, 36px));
   max-width: 1360px;
-  margin: clamp(72px, 7.5vw, 112px) auto;
+  margin: var(--sec-y) auto;
   border-radius: clamp(24px, 2.5vw, 32px);
   background: var(--brand);
   color: #fff;
@@ -1134,50 +1135,29 @@
   display: inline-block;
 }
 
-.turn__underline {
-  position: relative;
+/* Marca-texto verde claro do Lemi atrás da frase em destaque */
+.turn__mark {
   display: inline-block;
-  margin-top: 0.08em;
-  padding-bottom: 0.14em;
+  margin-top: 0.1em;
+  padding: 0.02em 0.2em 0.06em;
+  border-radius: 0.14em;
+  color: var(--brand);
+  background: linear-gradient(#d8fe6a, #d8fe6a) left center / 100% 100% no-repeat;
   white-space: nowrap;
 }
 
-.turn__underline svg {
-  position: absolute;
-  left: -0.04em;
-  bottom: -0.14em;
-  width: calc(100% + 0.08em);
-  height: 0.34em;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.turn__underline path {
-  fill: none;
-  stroke: #dcf0fe;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.turn__arc-a {
-  stroke-width: 4;
-}
-
-.turn__arc-b {
-  stroke-width: 2.4;
-  opacity: 0.78;
-}
-
-/* Antes de entrar na tela o risco fica recolhido à esquerda; a animação o desenha até a ponta */
+/* Antes de entrar na tela o marca-texto fica recolhido; a animação o passa da esquerda para a direita */
 @media (prefers-reduced-motion: no-preference) {
-  .turn__underline path {
-    clip-path: inset(-12px 100% -12px -12px);
+  .turn__mark {
+    background-size: 0% 100%;
   }
 }
 
 @media (max-width: 640px) {
-  .turn__underline {
+  .turn__mark {
     white-space: normal;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 }
 
@@ -1192,7 +1172,7 @@
 /* ───── Segmentos (Faixa #F7F7F7 · cartões dinâmicos que andam com o scroll no desktop / carrossel no celular) ───── */
 .segs {
   background: var(--panel);
-  padding: clamp(92px, 9vw, 132px) 0 0;
+  padding: var(--sec-y) 0 0;
   position: relative;
 }
 
@@ -1470,7 +1450,7 @@
   grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
   gap: clamp(32px, 4vw, 64px);
   align-items: center;
-  padding: 24px max(36px, calc((100% - 1280px) / 2)) 64px;
+  padding: 24px max(36px, calc((100% - 1280px) / 2)) var(--sec-y);
   overflow: hidden;
 }
 
@@ -1544,7 +1524,7 @@
   display: flex;
   flex-direction: column;
   gap: 22px;
-  padding: 16px 0 88px;
+  padding: 16px 0 var(--sec-y);
 }
 
 .segs__stage:not(.is-pinned) .segs__info {
@@ -1603,7 +1583,7 @@
 
 @media (max-width: 900px) {
   .segs {
-    padding-top: 76px;
+    padding-top: var(--sec-y);
   }
 }
 
@@ -1633,7 +1613,7 @@
   border-radius: 0;
   background: #fff;
   overflow: hidden;
-  padding: clamp(92px, 9vw, 132px) 0;
+  padding: var(--sec-y) 0;
 }
 
 .ihub__head {
@@ -1780,7 +1760,7 @@
 /* ───── Blog na home (Faixa #F7F7F7 com cards flat #FFFFFF) ───── */
 .inst.home .latest {
   background: var(--panel);
-  padding: clamp(92px, 9vw, 132px) 0;
+  padding: var(--sec-y) 0;
 }
 
 .inst.home .latest .eyebrow {
@@ -1802,7 +1782,7 @@
 /* ───── Perguntas frequentes na home (Faixa #FFFFFF) ───── */
 .inst.home .faq {
   background: #fff;
-  padding: clamp(48px, 5vw, 72px) 0;
+  padding: var(--sec-y) 0;
 }
 
 .inst.home .faq__in {
@@ -1917,7 +1897,7 @@
 /* ───── Contato (Card flutuante #122C28 sobre a faixa #F7F7F7 do rodapé) ───── */
 .contact-band {
   background: var(--panel);
-  padding: clamp(36px, 4vw, 56px) clamp(12px, 2vw, 28px) clamp(16px, 2vw, 24px);
+  padding: var(--sec-y) clamp(12px, 2vw, 28px) clamp(16px, 2vw, 24px);
 }
 
 .inst .contact {
@@ -2385,7 +2365,7 @@ legend.lead-question {
 
 @media (max-width: 900px) {
   .inst.home .faq {
-    padding: 44px 0;
+    padding: var(--sec-y) 0;
   }
 
   .inst.home .faq__in {
