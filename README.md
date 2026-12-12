@@ -17,7 +17,7 @@ public/
   robots.txt             # libera buscadores e crawlers de IA
   sitemap.xml            # páginas indexáveis
   llms.txt               # resumo em texto simples para agentes de IA
-  favicon.svg, logo.png, og-image.jpg
+  favicon.svg, logo.png, og-lemify.jpg
 src/
   App.jsx                # roteamento por pathname + SEO por página
   seo.js                 # título, descrição e canonical de cada rota
@@ -40,7 +40,7 @@ retorna 404 na Vercel (ver `vercel.json`).
   `public/robots.txt`, `public/sitemap.xml` e `public/llms.txt`. Se for outro, troque nos cinco.
 - Ao mudar textos da home, atualize também o bloco estático dentro de `<div id="root">`
   em `index.html` e o `public/llms.txt`.
-- `public/og-image.jpg` é uma foto provisória; troque por uma arte 1200x630.
+- `public/og-lemify.jpg` é a imagem de compartilhamento (og:image e twitter:image); hoje é a arte da grama em 365x642. Se trocar por uma arte 1200x630, atualize `og:image:width` e `og:image:height` no `index.html`.
 
 ## Blog
 

@@ -1757,14 +1757,11 @@
   to { transform: translateX(0); }
 }
 
-/* ───── Blog na home (Faixa #F7F7F7 com cards flat #FFFFFF) ───── */
+/* ───── Blog na home (Faixa #FFFFFF com cards flat #F7F7F7) ───── */
 .inst.home .latest {
-  background: var(--panel);
-  padding: var(--sec-y) 0;
-}
-
-.inst.home .latest .eyebrow {
   background: #fff;
+  /* O FAQ logo abaixo já tem o próprio respiro de cima; sem isso o espaço dobra entre duas faixas brancas. */
+  padding: var(--sec-y) 0 0;
 }
 
 .inst.home .latest__head .h2 {
@@ -1773,7 +1770,7 @@
 
 .inst.home .latest .bcard {
   border-radius: 28px;
-  background: #fff;
+  background: var(--panel);
   box-shadow: none;
   border: none;
   overflow: hidden;
