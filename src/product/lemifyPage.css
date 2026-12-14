@@ -1346,3 +1346,15 @@
     text-align: left;
   }
 }
+
+/* Faixa de logos dentro da seção de clientes da home */
+.lp-clients--inline {
+  background: transparent;
+  padding: 0 0 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-clients__track {
+    animation: none;
+  }
+}

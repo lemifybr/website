@@ -8,6 +8,7 @@ import Header from './Header.jsx'
 import Hero from './Hero.jsx'
 import { IntegrationsHub, Problem, Turn, Products, Agents, Faq, Contact } from './Sections.jsx'
 import Footer from './Footer.jsx'
+import SocialProof from './SocialProof.jsx'
 import LatestPosts from '../blog/LatestPosts.jsx'
 import { PlansSection, useLivePlans } from '../product/PlansSection.jsx'
 
@@ -54,6 +55,7 @@ export default function Site() {
         <Agents />
         <Turn />
         <Products />
+        <SocialProof />
         <IntegrationsHub />
         <HomePlans />
         <LatestPosts />

@@ -147,6 +147,8 @@ export default async function handler(req, res) {
   const utmSource = cleanText(body.utmSource, 120)
   const utmMedium = cleanText(body.utmMedium, 120)
   const utmCampaign = cleanText(body.utmCampaign, 120)
+  const utmTerm = cleanText(body.utmTerm, 120)
+  const gclid = cleanText(body.gclid, 200)
 
   if (!ALLOWED_TEAM.has(teamSize)) {
     return send(res, 400, { error: 'Selecione quantas pessoas atendem ao mesmo tempo.' })
@@ -191,6 +193,8 @@ export default async function handler(req, res) {
     if (utmSource || utmMedium || utmCampaign) {
       descLines.push(`UTM: ${[utmSource, utmMedium, utmCampaign].filter(Boolean).join(' / ')}`)
     }
+    if (utmTerm) descLines.push(`Termo buscado: ${utmTerm}`)
+    if (gclid) descLines.push(`GCLID: ${gclid}`)
     if (pageUrl) descLines.push(`Página: ${pageUrl}`)
 
     const payload = {

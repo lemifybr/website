@@ -1,0 +1,76 @@
+// Conversões do site (formulário e cliques no WhatsApp) e origem da visita (UTMs e gclid).
+// Nada é enviado ao Google Ads nem ao PostHog sem o "Aceitar" do aviso de cookies.
+import { getConsent } from './consent.js'
+import { track } from './posthog.js'
+
+const ADS_ID = 'AW-18547869447'
+// Rótulos das ações de conversão do Google Ads (Metas > Conversões > Configurar a tag).
+// Sem eles, só os eventos genéricos são enviados e o Ads não conta a conversão.
+const ADS_LABELS = {
+  lead: import.meta.env.VITE_GOOGLE_ADS_LEAD_LABEL || '',
+  whatsapp: import.meta.env.VITE_GOOGLE_ADS_WHATSAPP_LABEL || '',
+}
+
+const STORE = 'lemify:origem'
+const PARAMS = {
+  utm_source: 'utmSource',
+  utm_medium: 'utmMedium',
+  utm_campaign: 'utmCampaign',
+  utm_term: 'utmTerm',
+  gclid: 'gclid',
+}
+
+function fromUrl() {
+  const qs = new URLSearchParams(window.location.search)
+  return Object.fromEntries(Object.entries(PARAMS).filter(([param]) => qs.get(param)).map(([param, key]) => [key, qs.get(param)]))
+}
+
+// Origem da página que abriu a visita; fica em memória até a pessoa responder ao aviso de cookies.
+const landing = typeof window === 'undefined' ? {} : fromUrl()
+
+/** Guarda a origem para sobreviver à troca de página (só na aba atual e só com o "Aceitar"). */
+export function saveAttribution() {
+  if (getConsent() !== 'aceito' || !Object.keys(landing).length) return
+  try {
+    window.sessionStorage.setItem(STORE, JSON.stringify(landing))
+  } catch {
+    // sem armazenamento: vale a URL da página atual
+  }
+}
+
+export function getAttribution() {
+  if (Object.keys(landing).length) return landing
+  try {
+    return JSON.parse(window.sessionStorage.getItem(STORE)) || {}
+  } catch {
+    return {}
+  }
+}
+
+function send(kind, gaEvent, posthogEvent, props = {}) {
+  if (getConsent() !== 'aceito') return
+  window.gtag?.('event', gaEvent, props)
+  if (ADS_LABELS[kind]) window.gtag?.('event', 'conversion', { send_to: `${ADS_ID}/${ADS_LABELS[kind]}` })
+  track(posthogEvent, { ...props, ...getAttribution() })
+}
+
+export const trackLead = () => send('lead', 'generate_lead', 'lead_enviado')
+
+/** Um único ouvinte cobre todos os links de WhatsApp do site, inclusive os criados depois. */
+export function initTracking() {
+  saveAttribution()
+  document.addEventListener(
+    'click',
+    (e) => {
+      const link = e.target instanceof Element && e.target.closest('a[href^="https://wa.me/"]')
+      if (!link) return
+      // #inicio é o invólucro do hero: a <section> de dentro dele não tem id
+      const place = link.closest('section[id], #inicio, header, footer')
+      send('whatsapp', 'contact', 'whatsapp_clicado', {
+        method: 'whatsapp',
+        section: place?.id || place?.tagName.toLowerCase() || '',
+      })
+    },
+    true,
+  )
+}

@@ -14,12 +14,24 @@ export const TRANSLATIONS = [
   ['Demonstração', 'Book a demo', 'Demostración'],
   ['Login', 'Log in', 'Ingresar'],
 
+  /* Clientes */
+  ['Clientes', 'Customers', 'Clientes'],
+  ['Quem já atende com o Lemify.', 'Who already serves customers with Lemify.', 'Quienes ya atienden con Lemify.'],
+  ['Assistir depoimento', 'Watch the testimonial', 'Ver el testimonio'],
+  ['Depoimento em vídeo de uma cliente do Lemify', 'Video testimonial from a Lemify customer', 'Testimonio en video de una clienta de Lemify'],
+  ['de taxa de resposta', 'response rate', 'de tasa de respuesta'],
+  ['A triagem acontece antes de chegar na recepção', 'Triage happens before reaching the front desk', 'La clasificación ocurre antes de llegar a recepción'],
+  ['Loja de móveis', 'Furniture store', 'Tienda de muebles'],
+  ['Saúde', 'Healthcare', 'Salud'],
+  ['“A gente achava que a conversão baixa era culpa dos leads. Com o Lemify, centralizamos o atendimento, chegamos a 100% de taxa de resposta e hoje vemos onde o atendimento falhava.”', '“We thought our low conversion was the leads’ fault. With Lemify we centralized our customer service, reached a 100% response rate and can now see where it was failing.”', '“Pensábamos que la baja conversión era culpa de los leads. Con Lemify centralizamos la atención, llegamos al 100% de tasa de respuesta y hoy vemos dónde fallaba.”'],
+  ['“Hoje a IA do Lemify faz a triagem antes de o contato chegar à recepção. E o painel mostra quantos contatos viram agendamento, o que orienta o nosso marketing.”', '“Today Lemify’s AI does the triage before a contact reaches the front desk. And the dashboard shows how many contacts turn into appointments, which guides our marketing.”', '“Hoy la IA de Lemify hace la clasificación antes de que el contacto llegue a recepción. Y el panel muestra cuántos contactos se convierten en citas, lo que orienta nuestro marketing.”'],
+
   /* Hero */
   ['Canais', 'Channels', 'Canales'],
   ['Setores', 'Departments', 'Áreas'],
   ['CRM', 'CRM', 'CRM'],
   ['Agenda', 'Calendar', 'Agenda'],
-  ['Organize seu atendimento e venda mais sem aumentar o time.', 'Organize your customer service and sell more without growing your team.', 'Organiza tu atención y vende más sin aumentar tu equipo.'],
+  ['Agente de IA no WhatsApp que atende, agenda e vende.', 'The AI agent on WhatsApp that answers, books and sells.', 'El agente de IA en WhatsApp que atiende, agenda y vende.'],
   ['Centralize WhatsApp, Instagram e outros canais em uma única caixa, distribua conversas por setor e conte com agentes de IA no ritmo da sua equipe.', 'Centralize WhatsApp, Instagram and other channels in a single inbox, route conversations by department and count on AI agents working at your team’s pace.', 'Centraliza WhatsApp, Instagram y otros canales en una única bandeja, distribuye conversaciones por área y cuenta con agentes de IA al ritmo de tu equipo.'],
   ['Olá! Vim pelo site e quero conhecer o Lemify.', 'Hi! I found you through your website and I’d like to learn more about Lemify.', '¡Hola! Vengo desde el sitio web y quiero conocer Lemify.'],
   ['Veja funcionando', 'See it in action', 'Míralo en acción'],

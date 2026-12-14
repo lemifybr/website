@@ -57,8 +57,8 @@ export default function BlogPost({ slug }) {
     if (post.coverImage) { set('meta[property="og:image"]', post.coverImage); set('meta[name="twitter:image"]', post.coverImage) }
     return () => {
       set('meta[property="og:type"]', 'website')
-      set('meta[property="og:image"]', `${SITE_URL}/og-lemify.jpg`)
-      set('meta[name="twitter:image"]', `${SITE_URL}/og-lemify.jpg`)
+      set('meta[property="og:image"]', `${SITE_URL}/og-share.jpg`)
+      set('meta[name="twitter:image"]', `${SITE_URL}/og-share.jpg`)
     }
   }, [post])
 

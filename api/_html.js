@@ -7,7 +7,7 @@ export const esc = (s) =>
 
 const setTag = (html, re, tag) => (re.test(html) ? html.replace(re, () => tag) : html)
 
-export function setHead(html, { title, description, url, image = `${SITE}/og-lemify.jpg`, type = 'website' }) {
+export function setHead(html, { title, description, url, image = `${SITE}/og-share.jpg`, type = 'website' }) {
   html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
   html = setTag(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${esc(description)}" />`)
   html = setTag(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${esc(url)}" />`)

@@ -4,6 +4,7 @@ import LineIcon from './LineIcon.jsx'
 import { tr } from './i18n.js'
 import { getConsent, setConsent } from '../consent.js'
 import { initPostHog } from '../posthog.js'
+import { saveAttribution } from '../tracking.js'
 
 /* Aviso de cookies: aparece até a pessoa responder. A medição só começa com o "Aceitar". */
 export default function CookieNotice() {
@@ -16,6 +17,7 @@ export default function CookieNotice() {
     if (value !== 'aceito') return
     initPostHog()
     window.loadGoogleTag?.()
+    saveAttribution()
   }
 
   return (

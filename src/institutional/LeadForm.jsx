@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { LANG, LOCALE, tr } from './i18n.js'
 import { siWhatsapp } from 'simple-icons'
 import { SITE } from './siteConfig.js'
+import { getAttribution, trackLead } from '../tracking.js'
 
 const TEAM_OPTIONS = ['1', '2 a 4', '5 a 15', 'Mais de 15']
 const TIMELINE_OPTIONS = ['Agora', 'Este mês', 'Próximo mês', 'Sem prazo definido']
@@ -54,16 +55,6 @@ function formatPhone(raw) {
 function newSubmissionId() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID()
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
-}
-
-function readUtms() {
-  if (typeof window === 'undefined') return {}
-  const qs = new URLSearchParams(window.location.search)
-  return {
-    utmSource: qs.get('utm_source') || '',
-    utmMedium: qs.get('utm_medium') || '',
-    utmCampaign: qs.get('utm_campaign') || '',
-  }
 }
 
 export default function LeadForm() {
@@ -195,7 +186,7 @@ export default function LeadForm() {
           submissionId: submissionIdRef.current,
           locale: LOCALE,
           pageUrl: typeof window !== 'undefined' ? window.location.href : '',
-          ...readUtms(),
+          ...getAttribution(),
         }),
       })
 
@@ -207,6 +198,7 @@ export default function LeadForm() {
         return
       }
 
+      trackLead()
       setStatus('success')
     } catch {
       setStatus('idle')

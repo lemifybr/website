@@ -205,7 +205,7 @@ export default function Hero() {
             </div>
           </div>
           <h1 className="display">
-            {tr('Organize seu atendimento e venda mais sem aumentar o time.')}
+            {tr('Agente de IA no WhatsApp que atende, agenda e vende.')}
           </h1>
           <p className="hero__lead">
             <Typewriter text={tr('Centralize WhatsApp, Instagram e outros canais em uma única caixa, distribua conversas por setor e conte com agentes de IA no ritmo da sua equipe.')} />

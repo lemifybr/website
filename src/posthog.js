@@ -9,6 +9,16 @@ const HOST = import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com'
 
 const isLocal = () => ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) || window.location.hostname.endsWith('.local')
 
+// Eventos disparados antes de a biblioteca carregar esperam aqui.
+let client = null
+const pending = []
+
+export function track(event, props) {
+  if (getConsent() !== 'aceito') return
+  if (client) client.capture(event, props)
+  else if (pending.length < 20) pending.push([event, props])
+}
+
 // Chamado ao abrir a página (quem já aceitou) e no clique em "Aceitar".
 export function initPostHog() {
   if (typeof window === 'undefined' || !KEY || getConsent() !== 'aceito') return
@@ -32,6 +42,8 @@ export function initPostHog() {
         session_recording: { maskAllInputs: true }, // LGPD: campos digitados nunca são gravados
         loaded: (ph) => ph.register({ site: 'institucional' }), // separa estes eventos dos do app
       })
+      client = posthog
+      pending.splice(0).forEach(([event, props]) => client.capture(event, props))
     } catch {
       // análise é opcional: se falhar, o site segue normalmente
     }

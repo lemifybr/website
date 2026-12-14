@@ -7,8 +7,8 @@ import flagEs from './assets/flags/es.png'
 
 const FLAGS = { pt: flagPt, en: flagEn, es: flagEs }
 
-/* Dobras observadas na home, na ordem da página. "perguntas" não tem item no menu: ali nada fica marcado. */
-const SPY = ['inicio', 'canais', 'agentes', 'segmentos', 'integracoes', 'blog', 'perguntas', 'contato']
+/* Dobras observadas na home, na ordem da página. "clientes" e "perguntas" não têm item no menu: ali nada fica marcado. */
+const SPY = ['inicio', 'canais', 'agentes', 'segmentos', 'clientes', 'integracoes', 'blog', 'perguntas', 'contato']
 
 /* Dropdown de idioma: cada opção recarrega a home já no idioma escolhido. */
 function LangMenu({ className }) {
