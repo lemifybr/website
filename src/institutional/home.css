@@ -129,13 +129,6 @@
   }
 }
 
-.hcard--light .hcard__body {
-  background: #fff;
-  color: var(--ink);
-  border: 1px solid var(--line);
-  box-shadow: 0 14px 34px -20px rgba(13, 15, 23, 0.16);
-}
-
 .hcard--dark .hcard__body {
   background: var(--brand);
   color: #fff;
@@ -1944,11 +1937,6 @@
   color: rgba(255, 255, 255, 0.76);
 }
 
-.inst .contact__crew {
-  width: min(460px, 100%);
-  margin: 0;
-}
-
 /* Formulário de demonstração em 3 passos integrado ao CRM */
 .lead-card {
   position: relative;
@@ -2056,18 +2044,6 @@ legend.lead-question {
   box-shadow: 0 8px 18px -14px rgba(28, 64, 59, 0.35);
 }
 
-.lead-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 4px;
-}
-
-.lead-nav--end {
-  justify-content: stretch;
-}
-
 .lead-back {
   display: inline-flex;
   align-items: center;
@@ -2085,29 +2061,6 @@ legend.lead-question {
 
 .lead-back:hover {
   color: var(--ink);
-}
-
-.lead-next {
-  width: 100%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 14px 20px;
-  border-radius: 12px;
-  border: 1px solid var(--brand);
-  background: var(--brand);
-  color: #fff;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
-}
-
-.lead-next:hover {
-  background: var(--ink);
-  border-color: var(--ink);
 }
 
 .lead-grid {
@@ -2328,10 +2281,6 @@ legend.lead-question {
 
   .contact__copy .display--light {
     max-width: 18ch;
-  }
-
-  .inst .contact__crew {
-    display: none;
   }
 
   .lead-card {

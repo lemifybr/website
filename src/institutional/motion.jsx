@@ -47,14 +47,6 @@ export function useScrollMotion(rootRef) {
   }, [rootRef])
 }
 
-/** Rola suavemente até uma posição Y usando o scroll nativo do navegador (compositor-threaded). */
-export function scrollToY(top, { duration = 0.5, onComplete } = {}) {
-  const y = Math.max(0, top)
-  const reduced = prefersReducedMotion()
-  window.scrollTo({ top: y, left: 0, behavior: reduced ? 'auto' : 'smooth' })
-  if (onComplete) setTimeout(onComplete, reduced ? 0 : Math.min(600, Math.round(duration * 650)))
-}
-
 /** Scroll nativo leve + navegação suave para âncoras (#id) sincronizada com o ScrollTrigger. */
 export function useSmoothScroll() {
   useEffect(() => {

@@ -6,7 +6,7 @@ Site institucional do Lemify (família de softwares com IA para empresas brasile
 
 - **React 19** + **Vite**
 - **GSAP** (ScrollTrigger) para animações de scroll, parallax e sticky
-- **Lenis** para o scroll suavizado
+- Rolagem nativa do navegador, com âncoras suaves sincronizadas ao ScrollTrigger (sem biblioteca extra)
 - CSS puro, escopado em `.inst`
 
 ## Estrutura
@@ -22,6 +22,8 @@ src/
   App.jsx                # roteamento por pathname + SEO por página
   seo.js                 # título, descrição e canonical de cada rota
   institutional/         # site institucional (Hero, Sections, Header, Footer...)
+                         # Site.jsx escolhe a versão: DesktopSite (>= 768px, GSAP) ou MobileSite (< 768px,
+                         # mobile.css, carrosséis em CSS, sem GSAP). Conteúdo compartilhado em homeData.js, hubData.jsx e faq.js.
     siteConfig.js        # contatos, links e CNPJ (edite aqui)
     assets/              # imagens, mascotes, logos de integrações
   legal/                 # documentos legais (um arquivo .js por documento) + LegalPage.jsx

@@ -1,24 +1,5 @@
-// Conteúdo estruturado da página do produto (/lemify).
-// Alimenta o componente React (LemifyPage.jsx) e o HTML pré-renderizado (scripts/prerender.mjs).
-// Mantém apenas caminhos públicos (/lemify-assets/...) para rodar sem bundler no Node.
-
-export const LEMIFY_HERO = {
-  eyebrow: 'Agente de IA no WhatsApp + CRM',
-  h1: 'Coloque um agente de IA no seu WhatsApp.',
-  lead:
-    'Ele responde na hora, faz as perguntas certas e já deixa a conversa pronta pro seu time fechar. Com CRM, agenda e todos os seus canais no mesmo lugar.',
-  video: {
-    src: '/lemify-assets/177ac1bb33c9823159cc32191995a59b.mp4',
-    poster: '/lemify-assets/ce808e779a4c2c542dc0448fa3378b4c.webp',
-    label: 'Ver o Lemify em 2 min',
-    caption: '2 minutos, com legendas na tela.',
-  },
-  screen: {
-    desktop: '/lemify-assets/5e12f30514564db0389fa8fe9d16f723.webp',
-    mobile: '/lemify-assets/00391a45c4c5b1f9bdf770f9167aface.webp',
-    alt: 'Tela real do Lemify: agente de IA no WhatsApp atendendo junto com a equipe na caixa de conversas e CRM',
-  },
-}
+// Dados da home: logos e depoimentos de clientes, e os planos (fallback estático + API ao vivo).
+// Só caminhos públicos (/lemify-assets/...), para rodar sem bundler no Node.
 
 export const CLIENT_LOGOS = [
   { name: 'Espazzo Móveis Conceito', src: '/lemify-assets/0572fa0274db3c0c559291e102b0ec92.png', h: 32 },
@@ -30,145 +11,6 @@ export const CLIENT_LOGOS = [
   { name: 'Nexuma Tecnologia', src: '/lemify-assets/959bc971d2cf19404f893e1c9b44cb8e.png', h: 28 },
   { name: 'Zelura Cosméticos', src: '/lemify-assets/ce2376cd7126c526d561ebaf00771b49.png', h: 34 },
 ]
-
-export const PRODUCT_SHOWCASE = {
-  eyebrow: 'Por dentro do Lemify',
-  title: 'A IA atende e qualifica. O seu time entra só para fechar.',
-  lead:
-    'WhatsApp, Instagram, CRM, agenda e painel no mesmo lugar. Sem celular compartilhado, sem planilha solta e sem lead esfriando sem resposta.',
-  note: 'Telas reais do Lemify. Nomes e contatos foram trocados por fictícios.',
-  tabs: [
-    {
-      id: 'conversas',
-      label: 'Conversas',
-      title: 'A IA responde na hora e passa a conversa pronta para o vendedor',
-      description:
-        'WhatsApp, Instagram, Messenger e e-mail numa caixa única, com setores, filas e a ficha completa do cliente ao lado.',
-      bullets: [
-        'Vários atendentes no mesmo número, com transferência sem perder histórico',
-        'Resumo automático da conversa escrito pela IA e chat interno da equipe',
-        'Comentários das redes, etiquetas e respostas rápidas no mesmo painel',
-      ],
-      desktop: '/lemify-assets/5e12f30514564db0389fa8fe9d16f723.webp',
-      mobile: '/lemify-assets/00391a45c4c5b1f9bdf770f9167aface.webp',
-      alt: 'Tela real do Lemify: caixa de conversas com setores, responsáveis e ficha do cliente',
-    },
-    {
-      id: 'crm',
-      label: 'CRM',
-      title: 'Cada conversa vira oportunidade organizada no funil',
-      description:
-        'Funis em quadro com as etapas da sua empresa, orçamentos prontos e visibilidade de receita sem depender de planilha.',
-      bullets: [
-        'Funis configuráveis com ganhos, perdas e motivos de perda por etapa',
-        'Orçamentos montados com o seu catálogo e tabelas de preço',
-        'Origem de cada contato, ticket médio e conversão por período',
-      ],
-      desktop: '/lemify-assets/917e6bad91ef64219095357db8fbda52.webp',
-      mobile: '/lemify-assets/99a73a8bb7759059d11b39119f8673d8.webp',
-      alt: 'Painel do CRM do Lemify com negociações, receita ganha, ticket médio e funil por etapa',
-    },
-    {
-      id: 'agenda',
-      label: 'Agenda',
-      title: 'Horários marcados pelo WhatsApp sem ninguém no telefone',
-      description:
-        'Os horários marcados pela equipe e pelos agentes de IA, filtrados por profissional, unidade e status.',
-      bullets: [
-        'Visão por dia, semana e mês, por profissional e por unidade',
-        'Confirmação, remarcação e lembretes automáticos antes do horário',
-        'Integração com Google Agenda e links do Google Meet',
-      ],
-      desktop: '/lemify-assets/37a7a272142536f49412e7a28aa03270.webp',
-      mobile: '/lemify-assets/ad0fec97d142f4c9879d718e0f7476ea.webp',
-      alt: 'Agenda do Lemify na visão do dia com filtros por unidade, status e profissional',
-    },
-    {
-      id: 'painel',
-      label: 'Painel',
-      title: 'Saiba quantas conversas viraram agenda e venda',
-      description:
-        'Acompanhe tempo de resposta, funil, receita e onde as vendas estão travando em poucos cliques.',
-      bullets: [
-        'Tempo de resposta, SLA, NPS e receita por período escolhido',
-        'Desempenho individual por atendente, setor e filial',
-        'Vendas do CRM enviadas para a Meta para melhorar seus anúncios',
-      ],
-      desktop: '/lemify-assets/c2e91d5742dc8c13ba468a72c4de0160.webp',
-      mobile: '/lemify-assets/ad60d58858488e92dcfb2cbbab62cb1e.webp',
-      alt: 'Painel do Lemify com ganhos e perdas por dia, motivos de perda e desempenho da equipe',
-    },
-  ],
-}
-
-export const AI_AGENTS_SECTION = {
-  eyebrow: 'Seis agentes de IA',
-  title: 'Do primeiro "oi" no WhatsApp ao fechamento da venda.',
-  lead:
-    'Cada agente assume uma parte da rotina comercial 24 horas por dia, dentro da mesma ficha que o seu time usa. Quando o cliente pede uma pessoa ou está pronto para fechar, a equipe assume com o resumo pronto.',
-  agents: [
-    {
-      id: 'lemi',
-      name: 'Lemi',
-      role: 'Atendimento',
-      task: 'Responde dúvidas mesmo fora do expediente',
-      description:
-        'Consulta as informações e regras da sua empresa, responde na hora e chama a equipe quando precisa.',
-      avatar: '/lemify-assets/4288c321bd4e7cfab256b2c142fe2804.webp',
-      bg: '#e6fbf0',
-    },
-    {
-      id: 'Sofia',
-      name: 'Sofia',
-      role: 'Agendamento',
-      task: 'Marca horários sem ninguém no telefone',
-      description:
-        'Oferece os horários livres da agenda, marca, remarca e envia lembrete antes do compromisso.',
-      avatar: '/lemify-assets/9588b6492fbcd05850e3b69009e61e4c.webp',
-      bg: '#dcf0fe',
-    },
-    {
-      id: 'otto',
-      name: 'Otto',
-      role: 'Enriquecimento',
-      task: 'Preenche a ficha de cada cliente automaticamente',
-      description:
-        'Anota nome, cidade, e-mail, interesse e origem direto da conversa. Ninguém digita cadastro.',
-      avatar: '/lemify-assets/81be5ebfeade9f0dc8be40ce139c5d29.webp',
-      bg: '#fae8ee',
-    },
-    {
-      id: 'theo',
-      name: 'Theo',
-      role: 'CRM',
-      task: 'Mantém cada negociação na etapa certa',
-      description:
-        'Cria a negociação no funil, atualiza o valor e avisa o vendedor responsável conforme a conversa avança.',
-      avatar: '/lemify-assets/bfcd2809ec95079e6151f8d7d08579fa.webp',
-      bg: '#e7f0e3',
-    },
-    {
-      id: 'nico',
-      name: 'Nico',
-      role: 'Follow-up',
-      task: 'Retoma contatos que pararam de responder',
-      description:
-        'Chama de novo no tempo certo com contexto real da conversa e devolve o cliente quente para o time.',
-      avatar: '/lemify-assets/939caed0768f159b15d48b7b63e34717.webp',
-      bg: '#fff2e0',
-    },
-    {
-      id: 'iris',
-      name: 'Íris',
-      role: 'Insights',
-      task: 'Mostra o que traz venda e o que precisa de atenção',
-      description:
-        'Entrega resumos semanais com volume, velocidade de resposta, canais que mais fecham e principais dúvidas.',
-      avatar: '/lemify-assets/ae93dbf37bf1171471288127cbe3828e.webp',
-      bg: '#f3f0fe',
-    },
-  ],
-}
 
 export const CASES_SECTION = {
   eyebrow: 'Resultados reais',
@@ -400,13 +242,6 @@ export function buildPlansView(rawList) {
 
   const mainPlans = plans.map((p, i) => formatCard(p, plans[i - 1]))
 
-  const usersSummary = joinPt(
-    plans.map((p, i) => {
-      if (i === 0) return `${p.users}${p.users === 1 ? ' usuário' : ' usuários'} no ${titleCase(p.name)}`
-      return `${i === 1 ? 'até ' : ''}${p.users} no ${titleCase(p.name)}`
-    }),
-  )
-
   const comparisonGroups = [
     {
       group: null,
@@ -441,35 +276,5 @@ export function buildPlansView(rawList) {
     comparisonGroups,
     minPrice: formatMoney(plans[0].value),
     minAnnualPrice: String(annualPrice(plans[0].value)),
-    usersSummary,
   }
 }
-
-export const getLemifyFaq = (usersSummary) => [
-  {
-    q: 'O Lemify é uma agência? Vocês cuidam do meu tráfego pago?',
-    a: 'Não. O Lemify é o software de atendimento e CRM com IA que a sua equipe usa no dia a dia. A gente não cria nem gerencia anúncios: cuidamos para que os contatos que chegam pelos seus canais sejam atendidos, registrados e acompanhados até a venda.',
-  },
-  {
-    q: 'Posso usar o meu número de WhatsApp atual? Corre risco de bloqueio?',
-    a: 'Sim. Você conecta o número que já usa por QR Code ou pela API Oficial (Waba). O Lemify é Meta Business Partner homologado pela Meta para fornecer a API Oficial do WhatsApp, o que traz alta estabilidade e risco muito baixo de bloqueio.',
-    link: { href: '/api', label: 'Conhecer a API Oficial (Waba)' },
-  },
-  {
-    q: 'Como eu controlo o que a IA responde e quando a equipe assume?',
-    a: 'Você informa produtos, serviços, preços, horários e as regras da sua empresa, e testa tudo antes de liberar. Quando o cliente pede uma pessoa ou o assunto sai das regras, a conversa vai para o setor certo com o histórico e o resumo prontos.',
-  },
-  {
-    q: 'Quantas pessoas da equipe podem usar e preciso instalar algo?',
-    a: `O Lemify funciona direto no navegador, sem instalar nada. Os planos atendem ${usersSummary}. Cada pessoa entra com o próprio acesso e, se a sua operação precisar de mais usuários, basta falar com a gente.`,
-  },
-  {
-    q: 'Como funciona a configuração e a implantação guiada?',
-    a: 'Você pode configurar por conta própria a partir de modelos prontos para o seu segmento, com suporte pelo WhatsApp incluído. Se preferir, a implantação guiada opcional (R$ 850) configura tudo com você, treina a equipe e acompanha o primeiro mês.',
-  },
-  {
-    q: 'O que acontece quando os créditos de IA acabam?',
-    a: 'Cada plano traz créditos mensais de IA. Se acabarem antes da renovação, os agentes pausam até o mês virar ou até você contratar créditos extras no próprio sistema, enquanto a sua equipe continua atendendo normalmente.',
-    link: { href: '#comparar-planos', label: 'Comparar todos os planos' },
-  },
-]

@@ -218,4 +218,6 @@ export const TRANSLATIONS = [
   ['Segurança e LGPD', 'Security and LGPD', 'Seguridad y LGPD'],
   ['Todos os direitos reservados.', 'All rights reserved.', 'Todos los derechos reservados.'],
   ['Voltar ao topo ↑', 'Back to top ↑', 'Volver arriba ↑'],
+  ['Menu', 'Menu', 'Menú'],
+  ['Ver todos os recursos', 'See all features', 'Ver todos los recursos'],
 ]
