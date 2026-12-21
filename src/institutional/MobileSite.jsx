@@ -121,7 +121,6 @@ function MobileHero() {
   return (
     <section className="m-hero" id="inicio">
       <div className="m-wrap">
-        <span className="m-badge"><i aria-hidden="true" />{tr('6 agentes')} · {tr('Trabalhando 24/7')}</span>
         <h1 className="m-h1">{tr('Agente de IA no WhatsApp que atende, agenda e vende.')}</h1>
         <p className="m-lead">{tr('Centralize WhatsApp, Instagram e outros canais em uma única caixa, distribua conversas por setor e conte com agentes de IA no ritmo da sua equipe.')}</p>
         <div className="m-hero__cta">
