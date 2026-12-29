@@ -3,7 +3,8 @@
 import { getConsent } from './consent.js'
 import { track } from './posthog.js'
 
-const ADS_ID = 'AW-18547869447'
+// ID da tag (AW-...). Vazio ou fora do formato: nada vai para o Google Ads.
+const ADS_ID = /^AW-\d+$/.test(import.meta.env.VITE_GOOGLE_ADS_ID) ? import.meta.env.VITE_GOOGLE_ADS_ID : ''
 // Rótulos das ações de conversão do Google Ads (Metas > Conversões > Configurar a tag).
 // Sem eles, só os eventos genéricos são enviados e o Ads não conta a conversão.
 const ADS_LABELS = {
@@ -49,8 +50,10 @@ export function getAttribution() {
 
 function send(kind, gaEvent, posthogEvent, props = {}) {
   if (getConsent() !== 'aceito') return
-  window.gtag?.('event', gaEvent, props)
-  if (ADS_LABELS[kind]) window.gtag?.('event', 'conversion', { send_to: `${ADS_ID}/${ADS_LABELS[kind]}` })
+  if (ADS_ID) {
+    window.gtag?.('event', gaEvent, props)
+    if (ADS_LABELS[kind]) window.gtag?.('event', 'conversion', { send_to: `${ADS_ID}/${ADS_LABELS[kind]}` })
+  }
   track(posthogEvent, { ...props, ...getAttribution() })
 }
 

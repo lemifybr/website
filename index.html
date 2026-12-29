@@ -9,14 +9,16 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     window.loadGoogleTag = function () {
-      if (window.googleTagLoaded) return;
+      // ID vem de VITE_GOOGLE_ADS_ID no build. Sem a variável sobra o texto do marcador e nada é carregado.
+      var id = '%VITE_GOOGLE_ADS_ID%';
+      if (!/^AW-\d+$/.test(id) || window.googleTagLoaded) return;
       window.googleTagLoaded = true;
       var tag = document.createElement('script');
       tag.async = true;
-      tag.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18547869447';
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
       document.head.appendChild(tag);
       gtag('js', new Date());
-      gtag('config', 'AW-18547869447');
+      gtag('config', id);
     };
     try {
       if (localStorage.getItem('lemify:cookies') === 'aceito') window.loadGoogleTag();
