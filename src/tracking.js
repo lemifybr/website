@@ -3,6 +3,11 @@
 import { getConsent } from './consent.js'
 import { track } from './posthog.js'
 
+// Link rastreável do Lemify (Marketing > Rastreios): registra o clique e abre o WhatsApp com a mensagem de gatilho.
+// Usa /public/t porque é o caminho que o app entrega em produção.
+const TRACKED_LINK = 'https://app.lemify.com.br/public/t/yeyilseg7zo'
+const WHATSAPP_LINKS = `a[href^="https://wa.me/"], a[href^="${TRACKED_LINK}"]`
+
 // ID da tag (AW-...). Vazio ou fora do formato: nada vai para o Google Ads.
 const ADS_ID = /^AW-\d+$/.test(import.meta.env.VITE_GOOGLE_ADS_ID) ? import.meta.env.VITE_GOOGLE_ADS_ID : ''
 // Rótulos das ações de conversão do Google Ads (Metas > Conversões > Configurar a tag).
@@ -19,6 +24,8 @@ const PARAMS = {
   utm_campaign: 'utmCampaign',
   utm_term: 'utmTerm',
   gclid: 'gclid',
+  gbraid: 'gbraid',
+  wbraid: 'wbraid',
 }
 
 function fromUrl() {
@@ -59,14 +66,28 @@ function send(kind, gaEvent, posthogEvent, props = {}) {
 
 export const trackLead = () => send('lead', 'generate_lead', 'lead_enviado')
 
+/** Link rastreável com a origem da visita; os identificadores do anúncio só vão com o "Aceitar". */
+function trackedUrl() {
+  const url = new URL(TRACKED_LINK)
+  if (getConsent() === 'aceito') {
+    const origin = getAttribution()
+    for (const [param, key] of Object.entries(PARAMS)) {
+      if (origin[key]) url.searchParams.set(param, origin[key])
+    }
+  }
+  return url.toString()
+}
+
 /** Um único ouvinte cobre todos os links de WhatsApp do site, inclusive os criados depois. */
 export function initTracking() {
   saveAttribution()
   document.addEventListener(
     'click',
     (e) => {
-      const link = e.target instanceof Element && e.target.closest('a[href^="https://wa.me/"]')
+      const link = e.target instanceof Element && e.target.closest(WHATSAPP_LINKS)
       if (!link) return
+      // Ajustado na hora do clique: o navegador já abre o endereço novo
+      link.href = trackedUrl()
       // #inicio é o invólucro do hero: a <section> de dentro dele não tem id
       const place = link.closest('section[id], #inicio, header, footer')
       send('whatsapp', 'contact', 'whatsapp_clicado', {

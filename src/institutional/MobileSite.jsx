@@ -124,7 +124,7 @@ function MobileHero() {
         <h1 className="m-h1">{tr('Agente de IA no WhatsApp que atende, agenda e vende.')}</h1>
         <p className="m-lead">{tr('Centralize WhatsApp, Instagram e outros canais em uma única caixa, distribua conversas por setor e conte com agentes de IA no ritmo da sua equipe.')}</p>
         <div className="m-hero__cta">
-          <a className="btn btn--dark btn--lg" href={`${SITE.whatsappUrl}?text=${encodeURIComponent(tr('Olá! Vim pelo site e quero conhecer o Lemify.'))}`} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn--dark btn--lg" href={SITE.demo} target="_blank" rel="noopener noreferrer">
             {tr('Veja funcionando')}
           </a>
           <a className="btn btn--still btn--lg" href="#planos">{tr('Planos e preços')}</a>

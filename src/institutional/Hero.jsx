@@ -212,7 +212,7 @@ export default function Hero() {
           </p>
           <a
             className="btn btn--dark"
-            href={`${SITE.whatsappUrl}?text=${encodeURIComponent(tr('Olá! Vim pelo site e quero conhecer o Lemify.'))}`}
+            href={SITE.demo}
             target="_blank"
             rel="noopener noreferrer"
           >
