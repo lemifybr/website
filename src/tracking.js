@@ -9,12 +9,12 @@ const TRACKED_LINK = 'https://app.lemify.com.br/public/t/yeyilseg7zo'
 const WHATSAPP_LINKS = `a[href^="https://wa.me/"], a[href^="${TRACKED_LINK}"]`
 
 // ID da tag (AW-...). Vazio ou fora do formato: nada vai para o Google Ads.
-const ADS_ID = /^AW-\d+$/.test(import.meta.env.VITE_GOOGLE_ADS_ID) ? import.meta.env.VITE_GOOGLE_ADS_ID : ''
+const ADS_ID = /^AW-\d+$/.test(import.meta.env.GOOGLE_ADS_ID) ? import.meta.env.GOOGLE_ADS_ID : ''
 // Rótulos das ações de conversão do Google Ads (Metas > Conversões > Configurar a tag).
 // Sem eles, só os eventos genéricos são enviados e o Ads não conta a conversão.
 const ADS_LABELS = {
-  lead: import.meta.env.VITE_GOOGLE_ADS_LEAD_LABEL || '',
-  whatsapp: import.meta.env.VITE_GOOGLE_ADS_WHATSAPP_LABEL || '',
+  lead: import.meta.env.GOOGLE_ADS_LEAD_LABEL || '',
+  whatsapp: import.meta.env.GOOGLE_ADS_WHATSAPP_LABEL || '',
 }
 
 const STORE = 'lemify:origem'

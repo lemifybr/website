@@ -42,7 +42,7 @@ function apiDev(env) {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
   plugins: [react(), apiDev(loadEnv(mode, process.cwd(), ''))],
-  // Além das VITE_*, só a site key do Turnstile vai para o navegador (ela é pública por natureza).
-  // O prefixo é o nome exato, então TURNSTILE_SECRET_KEY nunca entra no bundle.
-  envPrefix: ['VITE_', 'TURNSTILE_SITE_KEY'],
+  // Além das VITE_*, só a site key do Turnstile e os três valores do Google Ads vão para o navegador
+  // (todos públicos por natureza). Os prefixos são os nomes exatos, então TURNSTILE_SECRET_KEY nunca entra no bundle.
+  envPrefix: ['VITE_', 'TURNSTILE_SITE_KEY', 'GOOGLE_ADS_ID', 'GOOGLE_ADS_LEAD_LABEL', 'GOOGLE_ADS_WHATSAPP_LABEL'],
 }))
