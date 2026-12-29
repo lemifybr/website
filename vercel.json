@@ -45,6 +45,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/docs/rastreio",
+      "destination": "/index.html"
+    },
+    {
       "source": "/termos",
       "destination": "/index.html"
     },

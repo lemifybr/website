@@ -9,6 +9,7 @@ const STATIC = [
   ['/blog', 'daily', '0.8'],
   ['/docs', 'monthly', '0.7'],
   ['/docs/api', 'monthly', '0.7'],
+  ['/docs/rastreio', 'monthly', '0.6'],
   ['/termos', 'yearly', '0.3'],
   ['/privacidade', 'yearly', '0.3'],
   ['/lgpd', 'yearly', '0.3'],

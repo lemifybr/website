@@ -12,6 +12,7 @@ import termosIa from '../src/legal/termosIa.js'
 import google from '../src/legal/google.js'
 import lgpd from '../src/legal/lgpd.js'
 import { MODULES, GROUPS } from '../src/docs/modules.js'
+import { TRACKING_PAGE, TRACKING_SECTIONS } from '../src/docs/rastreio.js'
 import { AUTH, ENDPOINTS, LIMITS, LLMS, STATUS } from '../src/docs/api.js'
 import { FAQ } from '../src/institutional/faq.js'
 import { SITE, esc, setHead, jsonLd, addToHead, setRoot } from '../api/_html.js'
@@ -37,7 +38,18 @@ function docsBody() {
       .map((m) => `<article><h3>${esc(m.title)}</h3>${p(m.summary)}${p(m.description)}<ul>${m.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></article>`)
       .join('')}</section>`
   }).join('')
-  return `${nav}<main><article><h1>Documentação do Lemify</h1>${p(SEO['/docs'].description)}${groups}<section><h2>API</h2>${p('Mensagens, Agenda e CRM: autenticação, endpoints e exemplos.')}<a href="/docs/api">Documentação da API</a></section></article></main>`
+  return `${nav}<main><article><h1>Documentação do Lemify</h1>${p(SEO['/docs'].description)}${groups}<section><h2>API</h2>${p('Mensagens, Agenda e CRM: autenticação, endpoints e exemplos.')}<a href="/docs/api">Documentação da API</a></section><p><a href="/docs/rastreio">Como funciona o rastreio</a></p></article></main>`
+}
+
+function trackingBody() {
+  const items = (tag, list) => `<${tag}>${list.map((i) => `<li>${esc(i)}</li>`).join('')}</${tag}>`
+  const render = (b) => {
+    if (typeof b === 'string') return p(b)
+    if (b.list) return items('ul', b.list)
+    if (b.steps) return items('ol', b.steps)
+    return `<dl>${b.table.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>`
+  }
+  return `${nav}<main><article><h1>${esc(TRACKING_PAGE.title)}</h1>${p(TRACKING_PAGE.intro)}${TRACKING_SECTIONS.map((s) => `<section><h2>${esc(s.title)}</h2>${s.blocks.map(render).join('')}</section>`).join('')}</article></main>`
 }
 
 function apiBody() {
@@ -62,6 +74,7 @@ const pages = [
   ...[termos, privacidade, reembolso, termosIa, google, lgpd].map((d) => ({ route: d.path, body: legalBody(d), name: d.h1 })),
   { route: '/docs', body: docsBody(), name: 'Documentação do Lemify' },
   { route: '/docs/api', body: apiBody(), name: 'API do Lemify' },
+  { route: '/docs/rastreio', body: trackingBody(), name: TRACKING_PAGE.title },
   { route: '/manual/bling', body: blingBody(), name: 'Manual de integração com o Bling' },
 ]
 

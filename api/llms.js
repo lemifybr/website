@@ -87,6 +87,7 @@ Resolver de verdade; simples de usar; ninguém começa sozinho; dados com respon
 - [Blog](${SITE}/blog)
 - [Documentação: módulos](${SITE}/docs)
 - [Documentação da API: mensagens, agenda e CRM](${SITE}/docs/api)
+- [Como funciona o rastreio: do clique no anúncio à venda](${SITE}/docs/rastreio)
 - [API para LLMs (llms.txt da API)](${SITE}/api-llms/lemify-api-llms.txt)
 - [Referência completa da API (OpenAPI)](https://docs.lemify.com.br/api-docs/)
 - [Termos de uso](${SITE}/termos)

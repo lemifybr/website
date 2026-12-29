@@ -163,6 +163,10 @@ export default function DocsPage() {
               )
             })}
             <div className="docs__group">
+              <h3>Guias</h3>
+              <a href="/docs/rastreio">Como funciona o rastreio →</a>
+            </div>
+            <div className="docs__group">
               <h3>API</h3>
               <a href="/docs/api">Documentação da API →</a>
             </div>
@@ -185,6 +189,7 @@ export default function DocsPage() {
                   <p>{m.description}</p>
                   <h4>O que você faz aqui</h4>
                   <ul>{m.features.map((f) => <li key={f}>{f}</li>)}</ul>
+                  {m.guide && <p><a href={m.guide.href}>{m.guide.label} →</a></p>}
                 </article>
               ))}
             </section>

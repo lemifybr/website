@@ -19,11 +19,11 @@ const initialTheme = () => {
   try {
     const saved = localStorage.getItem(THEME_KEY)
     if (saved === 'light' || saved === 'dark') return saved
-  } catch { /* armazenamento bloqueado: segue a preferência do sistema */ }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  } catch { /* armazenamento bloqueado: fica o padrão */ }
+  return 'dark'
 }
 
-/** Tema claro/escuro da documentação: segue o sistema até a pessoa escolher, e lembra a escolha. */
+/** Tema da documentação da API: escuro por padrão; a escolha da pessoa é lembrada. */
 export function useDocsTheme() {
   const [theme, setTheme] = useState(initialTheme)
 
@@ -31,7 +31,7 @@ export function useDocsTheme() {
     // Fundo e controles nativos (rolagem, campos) acompanham o tema, inclusive fora do .docs
     const root = document.documentElement
     root.style.colorScheme = theme
-    root.style.background = theme === 'dark' ? '#0b1d1a' : ''
+    root.style.background = theme === 'dark' ? '#18181b' : ''
     return () => { root.style.colorScheme = ''; root.style.background = '' }
   }, [theme])
 

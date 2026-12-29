@@ -33,7 +33,7 @@ src/
 
 ## Rotas
 
-`/` · `/blog` · `/blog/:slug` · `/docs` · `/termos` · `/privacidade` · `/reembolso` · `/termos-ia` · `/google-disclosure` · `/lgpd` · `/manual/bling`. Qualquer outro caminho
+`/` · `/blog` · `/blog/:slug` · `/docs` · `/docs/api` · `/docs/rastreio` · `/termos` · `/privacidade` · `/reembolso` · `/termos-ia` · `/google-disclosure` · `/lgpd` · `/manual/bling`. Qualquer outro caminho
 retorna 404 na Vercel (ver `vercel.json`).
 
 ## SEO e AIO: o que mexer ao publicar

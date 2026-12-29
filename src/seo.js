@@ -32,6 +32,10 @@ export const SEO = {
     title: 'API do Lemify · Mensagens, Agenda e CRM',
     description: 'Integre seu sistema ao Lemify: envie mensagens pelo WhatsApp, gerencie a agenda e alimente o CRM com chaves de API, exemplos em curl e llms.txt para agentes de IA.',
   },
+  '/docs/rastreio': {
+    title: 'Rastreio no Lemify · Do clique no anúncio à venda no WhatsApp',
+    description: 'Como funciona o rastreio do Lemify: link rastreável, mensagem de gatilho, relatório do clique à venda e envio de conversões ao Google Ads e à Meta.',
+  },
   '/manual/bling': {
     title: 'Manual de integração com o Bling · Lemify',
     description: 'Passo a passo para conectar sua conta do Bling ao Lemify e alimentar os agentes de IA com dados reais.',

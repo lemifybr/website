@@ -124,12 +124,14 @@ export const MODULES = [
     group: 'Crescimento',
     summary: 'Anúncios que viram conversa e disparos para a sua base.',
     description:
-      'Em Campanhas ficam as ações de aquisição e de relacionamento. Os Anúncios acompanham a origem dos leads que chegam por anúncio, e os Disparos enviam mensagens para uma lista de contatos, respeitando consentimento e regras do canal.',
+      'Em Campanhas ficam as ações de aquisição e de relacionamento. Os Rastreios mostram de onde veio cada conversa, do clique no anúncio até a venda, e os Disparos enviam mensagens para uma lista de contatos, respeitando consentimento e regras do canal.',
     features: [
-      'Anúncios: origem e acompanhamento dos leads vindos de anúncios.',
+      'Rastreios: link rastreável, mensagem de gatilho e relatório do clique à venda.',
+      'Envio das vendas ao Google Ads e das conversões à Meta.',
       'Disparos: envio de mensagens para listas de contatos.',
       'Follow-up e retomada de oportunidades.',
     ],
+    guide: { href: '/docs/rastreio', label: 'Como funciona o rastreio' },
     video: '',
   },
   {

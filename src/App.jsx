@@ -15,6 +15,7 @@ const BlingManual = lazy(() => import('./components/Terms/BlingManual.jsx'))
 const LegalPage = lazy(() => import('./legal/LegalPage.jsx'))
 const DocsPage = lazy(() => import('./docs/DocsPage.jsx'))
 const ApiDocsPage = lazy(() => import('./docs/ApiDocsPage.jsx'))
+const TrackingDocsPage = lazy(() => import('./docs/TrackingDocsPage.jsx'))
 const BlogList = lazy(() => import('./blog/BlogList.jsx'))
 const BlogPost = lazy(() => import('./blog/BlogPost.jsx'))
 const ApiPage = lazy(() => import('./api-page/ApiPage.jsx'))
@@ -25,7 +26,7 @@ function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
   const doc = LEGAL_DOCS.find((d) => d.path === path)
   const post = path.match(/^\/blog\/([^/]+)$/)
-  const known = !!doc || path === '/manual/bling' || path === '/docs' || path === '/docs/api' || path === '/blog' || path === '/api' || !!post
+  const known = !!doc || path === '/manual/bling' || path === '/docs' || path === '/docs/api' || path === '/docs/rastreio' || path === '/blog' || path === '/api' || !!post
 
   useEffect(() => {
     const home = { title: tr(SEO['/'].title), description: tr(SEO['/'].description) }
@@ -54,6 +55,7 @@ function App() {
     if (path === '/manual/bling') return <BlingManual />
     if (path === '/docs') return <DocsPage />
     if (path === '/docs/api') return <ApiDocsPage />
+    if (path === '/docs/rastreio') return <TrackingDocsPage />
     if (path === '/api') return <ApiPage />
     if (path === '/blog') return <BlogList />
     if (post) return <BlogPost slug={decodeURIComponent(post[1])} />
