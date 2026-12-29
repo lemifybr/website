@@ -35,7 +35,7 @@ export function PlansSection({ plans, billing, onBillingChange, compareOpen, onT
               aria-pressed={billing === 'annual'}
               onClick={() => onBillingChange('annual')}
             >
-              Anual <em>30% OFF</em>
+              Anual {plans.annualDiscount > 0 && <em>{plans.annualDiscount}% OFF</em>}
             </button>
           </div>
         </div>
@@ -54,7 +54,9 @@ export function PlansSection({ plans, billing, onBillingChange, compareOpen, onT
                 <span>/mês</span>
               </div>
               <span className="lp-plan__note">
-                {billing === 'annual' ? 'no plano anual, com 30% de desconto' : `ou R$ ${plan.annual}/mês no anual`}
+                {billing === 'annual'
+                  ? plans.annualDiscount > 0 ? `no plano anual, com ${plans.annualDiscount}% de desconto` : 'no plano anual'
+                  : `ou R$ ${plan.annual}/mês no anual`}
               </span>
 
               <a

@@ -378,7 +378,7 @@ function MobilePlans() {
         <p className="m-p">Quer ver como o agente de IA atenderia na sua empresa antes de decidir? A gente mostra ao vivo.</p>
         <div className="m-bill" role="group" aria-label="Periodicidade de cobrança">
           <button type="button" className={billing === 'monthly' ? 'is-on' : undefined} aria-pressed={billing === 'monthly'} onClick={() => setBilling('monthly')}>Mensal</button>
-          <button type="button" className={billing === 'annual' ? 'is-on' : undefined} aria-pressed={billing === 'annual'} onClick={() => setBilling('annual')}>Anual <em>30% OFF</em></button>
+          <button type="button" className={billing === 'annual' ? 'is-on' : undefined} aria-pressed={billing === 'annual'} onClick={() => setBilling('annual')}>Anual {plans.annualDiscount > 0 && <em>{plans.annualDiscount}% OFF</em>}</button>
         </div>
       </div>
       <MobileCarousel label={tr('Planos e preços')} className="m-car--plans">
@@ -390,7 +390,7 @@ function MobilePlans() {
             </div>
             <p className="m-plan__desc">{plan.description}</p>
             <div className="m-plan__price"><small>R$</small><strong>{billing === 'annual' ? plan.annual : plan.monthly}</strong><span>/mês</span></div>
-            <p className="m-plan__note">{billing === 'annual' ? 'no plano anual, com 30% de desconto' : `ou R$ ${plan.annual}/mês no anual`}</p>
+            <p className="m-plan__note">{billing === 'annual' ? (plans.annualDiscount > 0 ? `no plano anual, com ${plans.annualDiscount}% de desconto` : 'no plano anual') : `ou R$ ${plan.annual}/mês no anual`}</p>
             <a className={`btn btn--lg m-full ${plan.featured ? 'btn--lime' : 'btn--dark'}`} href={SITE.demoFor(`Tenho interesse no plano ${plan.title}.`)} target="_blank" rel="noopener noreferrer">{tr('Agendar demonstração')}</a>
             <div className="m-plan__agents">
               <span aria-hidden="true">{plan.agents.map((ag) => <img key={ag.slug} src={ag.avatar} alt="" style={{ background: ag.bg }} loading="lazy" />)}</span>

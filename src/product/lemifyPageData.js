@@ -191,7 +191,14 @@ const cap = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : '')
 const titleCase = (n) => n.charAt(0) + n.slice(1).toLowerCase()
 const formatNum = (n) => Number(n).toLocaleString('pt-BR')
 const formatMoney = (v) => (v % 1 === 0 ? String(v) : v.toFixed(2).replace('.', ','))
-const annualPrice = (v) => Math.floor(v * 0.7)
+// Desconto do plano anual (%): definido no LCC e enviado pela API de planos. O padrão vale no prerender,
+// offline ou enquanto a API não traz o campo.
+const DEFAULT_ANNUAL_DISCOUNT = 20
+
+const annualDiscountOf = (plans) => {
+  const value = plans.find((p) => Number.isInteger(p?.annualDiscountPercent))?.annualDiscountPercent
+  return value >= 0 && value <= 99 ? value : DEFAULT_ANNUAL_DISCOUNT
+}
 
 export function buildPlansView(rawList) {
   const valid = (Array.isArray(rawList) ? rawList : DEFAULT_RAW_PLANS)
@@ -199,6 +206,8 @@ export function buildPlansView(rawList) {
     .sort((a, b) => a.value - b.value)
 
   const plans = valid.length ? valid : DEFAULT_RAW_PLANS
+  const annualDiscount = annualDiscountOf(plans)
+  const annualPrice = (v) => Math.floor((v * (100 - annualDiscount)) / 100)
   const modsOf = (p) => PLAN_MODS_META.filter(([k]) => p[k]).map(([, label]) => label)
   const agentsOf = (p) => PLAN_AGENTS_META.filter((a) => p[a.key])
 
@@ -247,7 +256,7 @@ export function buildPlansView(rawList) {
       group: null,
       rows: [
         { label: 'Preço mensal', values: plans.map((p) => `R$ ${formatMoney(p.value)}`) },
-        { label: 'No plano anual (30% OFF)', values: plans.map((p) => `R$ ${annualPrice(p.value)}/mês`) },
+        { label: annualDiscount ? `No plano anual (${annualDiscount}% OFF)` : 'No plano anual', values: plans.map((p) => `R$ ${annualPrice(p.value)}/mês`) },
         { label: 'Canais de atendimento', values: plans.map((p) => String(p.connections)) },
         { label: 'Usuários simultâneos', values: plans.map((p) => String(p.users)) },
         { label: 'Filiais', values: plans.map((p) => String(p.branches)) },
@@ -274,6 +283,7 @@ export function buildPlansView(rawList) {
   return {
     mainPlans,
     comparisonGroups,
+    annualDiscount,
     minPrice: formatMoney(plans[0].value),
     minAnnualPrice: String(annualPrice(plans[0].value)),
   }
