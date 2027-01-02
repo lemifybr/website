@@ -1,11 +1,11 @@
-import { COMPANY, IDENTIFICATION, UPDATED } from './common.js'
+import { COMPANY, IDENTIFICATION } from './common.js'
 
 export default {
   path: '/privacidade',
   h1: 'Política de privacidade',
   title: 'Política de privacidade · Lemify',
   description: 'Como o Lemify coleta, usa, compartilha e protege dados pessoais, e como titulares podem exercer seus direitos (LGPD).',
-  updated: UPDATED,
+  updated: '1º de janeiro de 2027',
   intro: `Esta Política de Privacidade explica como ${IDENTIFICATION} trata dados pessoais ao operar o site ${COMPANY.site} e a plataforma Lemify, em conformidade com a Lei nº 13.709/2018 (Lei Geral de Proteção de Dados, "LGPD"). Leia também os Termos de uso, os Termos de IA e a página Segurança e LGPD.`,
   sections: [
     {
@@ -111,6 +111,8 @@ export default {
       title: '10. Cookies e tecnologias semelhantes',
       blocks: [
         'Usamos cookies e armazenamento local para fazer o site e a plataforma funcionarem (autenticação, preferências e segurança), medir uso e melhorar a experiência. Você pode gerenciar ou bloquear cookies no navegador, mas algumas funções podem deixar de funcionar. Quando houver cookies não essenciais, eles serão ativados conforme a base legal aplicável.',
+        'A tag de anúncios do Google e a ferramenta de análise de uso do site só são acionadas se você clicar em "Aceitar" no aviso de cookies.',
+        'Origem da visita: quando você chega ao site por um anúncio ou link de campanha, o endereço pode trazer o identificador do clique no anúncio (como gclid, gbraid ou wbraid) e os parâmetros da campanha. Ao tocar em um botão de WhatsApp, esses dados seguem para a plataforma Lemify e ficam ligados à sua conversa, para sabermos qual anúncio gerou o contato. A base legal é o legítimo interesse em medir os nossos próprios anúncios. Se o contato virar uma venda, o identificador do clique e o valor da venda podem ser enviados ao Google. Para não ter o identificador repassado, clique em "Recusar" no aviso de cookies ou escreva para o e-mail indicado na seção 9.',
       ],
     },
     {

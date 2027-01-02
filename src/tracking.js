@@ -1,5 +1,6 @@
 // Conversões do site (formulário e cliques no WhatsApp) e origem da visita (UTMs e gclid).
-// Nada é enviado ao Google Ads nem ao PostHog sem o "Aceitar" do aviso de cookies.
+// Nada é enviado ao Google Ads nem ao PostHog sem o "Aceitar" do aviso de cookies. A origem da visita segue
+// no link rastreável do Lemify (legítimo interesse) para quem não tiver clicado em "Recusar".
 import { getConsent } from './consent.js'
 import { track } from './posthog.js'
 
@@ -66,10 +67,10 @@ function send(kind, gaEvent, posthogEvent, props = {}) {
 
 export const trackLead = () => send('lead', 'generate_lead', 'lead_enviado')
 
-/** Link rastreável com a origem da visita; os identificadores do anúncio só vão com o "Aceitar". */
+/** Link rastreável com a origem da visita; quem recusou o aviso de cookies não leva os identificadores. */
 function trackedUrl() {
   const url = new URL(TRACKED_LINK)
-  if (getConsent() === 'aceito') {
+  if (getConsent() !== 'recusado') {
     const origin = getAttribution()
     for (const [param, key] of Object.entries(PARAMS)) {
       if (origin[key]) url.searchParams.set(param, origin[key])
